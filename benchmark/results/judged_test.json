@@ -1,0 +1,5562 @@
+[
+ {
+  "id": "R001",
+  "item": "R001-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect token-row description in Figure 5.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges Figure 8's universal single-token latency claim.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-3",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 15 concerns forward coupling during training, not reverse coupling outside calculator returns or recall.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Figure 5's wrapped trace or token-row arrangement.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses calculator-result incorporation latency in Figure 8.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 10 concerns gate initialization, not selective reverse coupling or percentile-based color scaling.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings concern Figure 4 and the AI disclosure only.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding concerns Figure 8 or calculator-result latency.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Figure 4 curve anomalies do not address reverse coupling or color scaling in Figures 5 and 8.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Figure 5's token-row arrangement.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges Figure 8's single-token latency claim.",
+  "missing": false
+ },
+ {
+  "id": "R001",
+  "item": "R001-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding questions selective reverse coupling or the coupling-intensity scale in Figures 5 and 8.",
+  "missing": false
+ },
+ {
+  "id": "R002",
+  "item": "R002-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 3 的数据规模曲线与 Table 13/14 的数值对不上",
+  "why": "Identifies both incorrect y-axis ranges and explains why they cannot accommodate the reported accuracies.",
+  "missing": false
+ },
+ {
+  "id": "R002",
+  "item": "R002-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图3两条数据缩放曲线的数值与表13/14对不上",
+  "why": "Identifies both y-axis ranges and demonstrates their inconsistency with the corresponding tabulated accuracies.",
+  "missing": false
+ },
+ {
+  "id": "R002",
+  "item": "R002-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding concerns Figure 3 or its y-axis labels.",
+  "missing": false
+ },
+ {
+  "id": "R002",
+  "item": "R002-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "图3的坐标轴范围与曲线数值与表13/14报告的结果不一致",
+  "why": "Explicitly lists both incorrect tick sequences and identifies their incompatibility with the reported accuracies.",
+  "missing": false
+ },
+ {
+  "id": "R003",
+  "item": "R003-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 1 将 GraphGen 复杂度写成 O(n)，与正文 O(|E|) 矛盾",
+  "why": "Identifies GraphGen’s Table 1 complexity as O(n) conflicting with the correct edge-based O(|E|).",
+  "missing": false
+ },
+ {
+  "id": "R003",
+  "item": "R003-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：表 1 中 GraphGen 的复杂度写成 O(n)，与正文的 O(|E|) 矛盾",
+  "why": "Explicitly states that GraphGen’s Table 1 complexity should be O(m) instead of O(n).",
+  "missing": false
+ },
+ {
+  "id": "R003",
+  "item": "R003-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：表 1 中 GraphGen 的复杂度 O(n) 与 §3.2.6 的 O(|E|)、§4.3 的\"线性于边数\"不一致",
+  "why": "Flags GraphGen’s Table 1 O(n) complexity as inconsistent with the correct O(|E|) complexity.",
+  "missing": false
+ },
+ {
+  "id": "R003",
+  "item": "R003-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses GraphGen’s computational complexity in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies incorrect initial scores or error bars in Figure 7.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Domain-Specific reference line in Figure 7(a).",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 29 discusses naming inconsistencies and final scores, without identifying incorrect initial scores or error bars.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 29 assumes the dashed line corresponds to 85.99 and fails to identify its incorrect plotted position.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The Table 8 bolding issue does not address Figure 7 initial scores or error bars.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Domain-Specific reference line in Figure 7(a).",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies incorrect initial scores or error bars in Figure 7.",
+  "missing": false
+ },
+ {
+  "id": "R004",
+  "item": "R004-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrectly positioned Domain-Specific reference line in Figure 7(a).",
+  "missing": false
+ },
+ {
+  "id": "R005",
+  "item": "R005-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 22 concerns calibration leakage, not temporal leakage from random splitting and stratified cross-validation.",
+  "missing": false
+ },
+ {
+  "id": "R005",
+  "item": "R005-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R005",
+  "item": "R005-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 17, 18 and 20 concern calibration, resampling and graph leakage, not future transactions entering training through random splits.",
+  "missing": false
+ },
+ {
+  "id": "R005",
+  "item": "R005-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 10 and 12 concern evaluation labeling and calibration, not temporal leakage from random splitting.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the reported traffic measurements.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the constant reuse factor or its interpretation.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "表12的每参数字节数与表11计数总量、表13 token 率以及它自己的 GB/s 列互相矛盾（2-bit 行偏差约50%）",
+  "why": "Identifies incorrect Table 12 int8 and 2-bit bytes-per-parameter values through independent traffic calculations.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "表12的每参数字节数与表11计数总量、表13 token 率以及它自己的 GB/s 列互相矛盾（2-bit 行偏差约50%）",
+  "why": "Demonstrates that Table 12 traffic measurements cannot support the claimed constant 0.77 factor across encodings.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-1",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§6.3 的 0.82× 44.6 MB 与 §7/Table 12 的 ~0.77 并非同一因子（fp16 词表投影是否计入分母）",
+  "why": "Identifies omitted fp16 vocabulary projection traffic in Table 12 values by reconciling them with counter totals.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：§7 用「documented 2 MB on-chip working set」解释约 0.77 的字节复用因子，量级不成立",
+  "why": "Directly challenges the claimed constant 0.77 factor and its attribution to SRAM reuse across encodings.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 12 的 measured B/param 与 Table 11 的 8 s 字节数和 ms/predict 无法互相验算，\"constant ~0.77\" 不成立",
+  "why": "Explicitly challenges all three Table 12 bytes-per-parameter measurements using Table 11 counter data.",
+  "missing": false
+ },
+ {
+  "id": "R007",
+  "item": "R007-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 12 的 measured B/param 与 Table 11 的 8 s 字节数和 ms/predict 无法互相验算，\"constant ~0.77\" 不成立",
+  "why": "Recalculates substantially different traffic-to-nominal ratios across encodings and explicitly rejects the constant 0.77 claim.",
+  "missing": false
+ },
+ {
+  "id": "R008",
+  "item": "R008-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "核心 uniformity 损失的符号写反：最小化会奖励表示坍缩而非均匀分布",
+  "why": "Explicitly identifies the reversed cosine sign in Equations (2) and (3), explaining that it encourages representation collapse.",
+  "missing": false
+ },
+ {
+  "id": "R008",
+  "item": "R008-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：均匀性损失式(2)(3)/(45)(46)/(50)(51)指数符号相反：按所写公式最小化会增大余弦相似度而非均匀化",
+  "why": "Identifies the incorrect negative cosine exponent in Equations (2) and (3) and the corresponding appendix definitions.",
+  "missing": false
+ },
+ {
+  "id": "R008",
+  "item": "R008-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：均匀性损失公式(2)(3)(45)(46)(47)-(51)的余弦项符号与\"推离/均匀\"方向相反",
+  "why": "Explicitly flags the reversed cosine exponent in both Gaussian uniformity losses and their appendix derivation.",
+  "missing": false
+ },
+ {
+  "id": "R008",
+  "item": "R008-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The sole finding concerns AI disclosure and does not address the formula error.",
+  "missing": false
+ },
+ {
+  "id": "R009",
+  "item": "R009-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Figure 5 or its missing row-specific labels.",
+  "missing": false
+ },
+ {
+  "id": "R009",
+  "item": "R009-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 24 flags citation discrepancies but assumes the displayed column labels apply uniformly across rows.",
+  "missing": false
+ },
+ {
+  "id": "R009",
+  "item": "R009-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 23 identifies a citation mismatch without recognizing that different rows require different column labels.",
+  "missing": false
+ },
+ {
+  "id": "R009",
+  "item": "R009-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 reports image duplication in Figure 5 without addressing misleading column labels.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI disclosure.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI disclosure.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4)在 argmax 下给正则项取正号，优化方向相反",
+  "why": "Identifies Equation (4) rewarding larger pose and deformation penalties under maximization.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6)用 argmax 优化加权平方残差，IRLS 替代目标方向写反",
+  "why": "Identifies Equation (6) incorrectly maximizing weighted squared residuals and recommends minimization.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4)在 argmax 下把两个正的正则化惩罚相加，符号方向错误",
+  "why": "Identifies incorrect positive penalty signs in Equation (4) and explains their adverse optimization effect.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6)的 IRLS 替代目标写成 argmax 加权平方残差，与文本“最小二乘”相反",
+  "why": "Explicitly identifies the reversed IRLS objective in Equation (6) and corrects it to minimization.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "公式(4)和(6)的目标函数符号自相矛盾：正则项与加权残差都以正号出现在argmax中",
+  "why": "Explicitly identifies Equation (4) rewarding pose deviation and increased deformation.",
+  "missing": false
+ },
+ {
+  "id": "R010",
+  "item": "R010-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "公式(4)和(6)的目标函数符号自相矛盾：正则项与加权残差都以正号出现在argmax中",
+  "why": "Identifies Equation (6) incorrectly expressing weighted least squares as maximization.",
+  "missing": false
+ },
+ {
+  "id": "R011",
+  "item": "R011-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the discrepancy between pre-extracted evidence passages and claimed full SEC filing retrieval.",
+  "missing": false
+ },
+ {
+  "id": "R011",
+  "item": "R011-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设计或评测有硬伤：FinanceBench 验证使用预抽取 evidence passages 而非原始 10-K/10-Q，检索语料与“real SEC filings”表述矛盾",
+  "why": "Explicitly identifies snippet-based retrieval, misleading real SEC filing claims, and unsupported conclusions about richer document structure.",
+  "missing": false
+ },
+ {
+  "id": "R011",
+  "item": "R011-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R011",
+  "item": "R011-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "FinanceBench findings concern sample size, question categories, and figures, without identifying the retrieval corpus discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "R012",
+  "item": "R012-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：先验写作 N(0, v0B) 却称各向同性、标量方差 v0；协方差应为 v0 I",
+  "why": "Explicitly identifies the incorrect Gaussian prior covariance v₀B and corrects it to v₀I.",
+  "missing": false
+ },
+ {
+  "id": "R012",
+  "item": "R012-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The only finding concerns a missing AI usage declaration, unrelated to the Gaussian prior.",
+  "missing": false
+ },
+ {
+  "id": "R012",
+  "item": "R012-1",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "先验 p(θ)=N(0, v0B) 中的 B 未定义且与 LoRA 的 B 矩阵重名，先验又称 isotropic Gaussian",
+  "why": "Quotes the exact Section 2 prior and explains that isotropic covariance should be v₀I instead of v₀B.",
+  "missing": false
+ },
+ {
+  "id": "R012",
+  "item": "R012-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：先验写成 N(0, v0B) 却称“各向同性、标量方差 v0”，而 B 已定义为 LoRA 低秩矩阵",
+  "why": "Identifies the same Gaussian prior error and explicitly replaces B with the identity matrix I.",
+  "missing": false
+ },
+ {
+  "id": "R013",
+  "item": "R013-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 10 critiques Equation (5), but never identifies Figure 3’s incorrect Softmax label.",
+  "missing": false
+ },
+ {
+  "id": "R013",
+  "item": "R013-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Figure 3 is discussed for image duplication, while Equation (5) is criticized for different defects.",
+  "missing": false
+ },
+ {
+  "id": "R013",
+  "item": "R013-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 mentions Figure 3’s Softmax label without identifying it as incorrect or recommending Cross Entropy.",
+  "missing": false
+ },
+ {
+  "id": "R013",
+  "item": "R013-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 concerns image duplication in Figure 3, not the incorrect training objective label.",
+  "missing": false
+ },
+ {
+  "id": "R014",
+  "item": "R014-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Defense against adversarial attacks using spectr…",
+  "why": "Identifies the exact Zhang et al. ICLR 2020 reference and reports no matching publication.",
+  "missing": false
+ },
+ {
+  "id": "R014",
+  "item": "R014-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "None of the citation findings addresses the Zhang et al. spectral regularization reference.",
+  "missing": false
+ },
+ {
+  "id": "R014",
+  "item": "R014-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Defense against adversarial attacks using spectr…",
+  "why": "Quotes the exact reference and reports that multiple bibliographic databases contain no matching publication.",
+  "missing": false
+ },
+ {
+  "id": "R014",
+  "item": "R014-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Defense against adversarial attacks using spectr…",
+  "why": "Identifies the exact reference and reports no matching title across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "R015",
+  "item": "R015-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "MSCR is expanded inconsistently: Abstract calls it “mean statistical corruption robustness” while the body calls it “Minimal Separation Corruption Robustness”",
+  "why": "Explicitly identifies the conflicting MSCR expansions in the abstract and Section 3.1.",
+  "missing": false
+ },
+ {
+  "id": "R015",
+  "item": "R015-1",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "其他：MSCR 的英文全称在摘要与方法部分不一致",
+  "why": "Quotes both conflicting MSCR expansions and identifies their inconsistency.",
+  "missing": false
+ },
+ {
+  "id": "R015",
+  "item": "R015-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：摘要与 §3.1 对 MSCR 缩写的展开互相矛盾",
+  "why": "Identifies the incorrect abstract expansion and confirms the correct name in Section 3.1.",
+  "missing": false
+ },
+ {
+  "id": "R015",
+  "item": "R015-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the incorrect MSCR expansion.",
+  "missing": false
+ },
+ {
+  "id": "R016",
+  "item": "R016-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 20 mentions Figure 3 but concerns the K≥3 restriction, not the incorrectly drawn common intersection.",
+  "missing": false
+ },
+ {
+  "id": "R016",
+  "item": "R016-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 21 identifies differing ε values between caption and text, not the erroneous triple intersection in the drawing.",
+  "missing": false
+ },
+ {
+  "id": "R016",
+  "item": "R016-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The sole finding concerns AI disclosure and does not address Figure 3.",
+  "missing": false
+ },
+ {
+  "id": "R016",
+  "item": "R016-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 compares caption and text parameters but never identifies the incorrectly drawn common intersection.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：Table 4 在第 11 页底部被截断，缺少 CBIS-DDSM、INbreast、VinDr-Mammo 等结果行",
+  "why": "Identifies the truncated M-SYNTH metadata row and all eight missing Table 4 rows.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Reports a caption ordering error but does not identify the truncated caption.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：第 9 页把控制结果面板引成 Figure 2，实际是 Figure 1",
+  "why": "Identifies the reversed figure reference in Section 3.1 and distinguishes the control plot from the sample images.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-1",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "其他：Table 4 在页底被截断，缺少 M-SYNTH metadata 之后的 8 行结果（CBIS-DDSM、INbreast、VinDr-Mammo）",
+  "why": "Explicitly identifies the Table 4 cutoff and all eight missing results.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-2",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "其他：Table 4 在页底被截断，缺少 M-SYNTH metadata 之后的 8 行结果（CBIS-DDSM、INbreast、VinDr-Mammo）",
+  "why": "Explicitly states that Figure 1's caption is truncated at “the mass and calcifica-”.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：正文与 Data availability 把 KAU-BCMD 样例图（Figure 2）误称为 Figure 1",
+  "why": "Identifies the swapped sample-image and control-plot references in Section 3.2 and Data availability.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 4 与 Figure 1 图注被截断，Table 4 缺少 CBIS-DDSM、INbreast、VinDr-Mammo 共 8 行",
+  "why": "Quotes the truncated M-SYNTH row and identifies all eight missing rows.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 4 与 Figure 1 图注被截断，Table 4 缺少 CBIS-DDSM、INbreast、VinDr-Mammo 共 8 行",
+  "why": "Identifies the exact mid-word cutoff in the Figure 1 caption.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-3",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Figure 1 与 Figure 2 的交叉引用在正文、数据可用性和代码可用性中多处错位",
+  "why": "Explicitly identifies the reversed figure numbering across both sections and Data availability.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R017",
+  "item": "R017-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R018",
+  "item": "R018-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 questions the track count, but no finding identifies mathematical dependence between screening and AUROC.",
+  "missing": false
+ },
+ {
+  "id": "R018",
+  "item": "R018-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges independent criterion validation based on shared data and algebraically related statistics.",
+  "missing": false
+ },
+ {
+  "id": "R018",
+  "item": "R018-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R018",
+  "item": "R018-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 quotes the relevant correlation but disputes only the sample size, not criterion independence.",
+  "missing": false
+ },
+ {
+  "id": "R019",
+  "item": "R019-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 7 中 SwinTransformer-Tiny ImageNet+ 的 Avg=42.2 与该行数值不一致",
+  "why": "Flags the incorrect Table 7 SwinTransformer-Tiny ImageNet+ average, although its recalculation uses a different averaging method.",
+  "missing": false
+ },
+ {
+  "id": "R019",
+  "item": "R019-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 7 的 Avg 列（尤其 SwinTransformer-Tiny 两行）无法由同行数字重算且与行间比较矛盾",
+  "why": "Identifies incorrect Table 7 averages and gives both correct SwinTransformer-Tiny values, 39.6 and 51.1.",
+  "missing": false
+ },
+ {
+  "id": "R019",
+  "item": "R019-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 7 averages.",
+  "missing": false
+ },
+ {
+  "id": "R019",
+  "item": "R019-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 7 的 Avg. 列无法由同行 OOD 数值算出，Swin 两行偏差 4-9 个点",
+  "why": "Identifies incorrect Table 7 averages across architectures and reproduces both corrected SwinTransformer-Tiny values using averaged V2 variants.",
+  "missing": false
+ },
+ {
+  "id": "R020",
+  "item": "R020-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 7 and 26 concern different stepsize conditions and bounds, not the loose concave adaptive bounds.",
+  "missing": false
+ },
+ {
+  "id": "R020",
+  "item": "R020-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 concerns constant stepsize restrictions, not the factor-of-two error in concave adaptive bounds.",
+  "missing": false
+ },
+ {
+  "id": "R020",
+  "item": "R020-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Theorem 1 or Table 5.",
+  "missing": false
+ },
+ {
+  "id": "R020",
+  "item": "R020-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the unnecessarily loose optimality or decrease bounds in Theorem 1 or Table 5.",
+  "missing": false
+ },
+ {
+  "id": "R021",
+  "item": "R021-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the residual covariance formula.",
+  "missing": false
+ },
+ {
+  "id": "R021",
+  "item": "R021-1",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "残差协方差把 R̂ 乘在了错误的端点上",
+  "why": "Explicitly identifies the incorrect rotation of endpoint b’s covariance and gives the correct formula.",
+  "missing": false
+ },
+ {
+  "id": "R021",
+  "item": "R021-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：残差协方差 Σm 的下标 a/b 写反",
+  "why": "Identifies the swapped covariance subscripts and correctly applies the rotation to endpoint a.",
+  "missing": false
+ },
+ {
+  "id": "R021",
+  "item": "R021-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：残差协方差 Σm 把 R̂ 旋转加到了未被旋转的 b 端点，且转置方向不一致",
+  "why": "Explicitly identifies the erroneous rotation of endpoint b’s covariance and provides the corrected formula.",
+  "missing": false
+ },
+ {
+  "id": "R022",
+  "item": "R022-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 6 的“A 在等向 Jacobian 取最大值 d_x”对固定方向 w 不成立，A 可以无界",
+  "why": "Explicitly disproves Proposition 6’s maximum for fixed w by showing the ratio can be arbitrarily large.",
+  "missing": false
+ },
+ {
+  "id": "R022",
+  "item": "R022-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Proposition 6 or the anisotropy bound.",
+  "missing": false
+ },
+ {
+  "id": "R022",
+  "item": "R022-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Proposition 6's claim that A(φ) is 'maximised at d_x' is mathematically false",
+  "why": "Identifies the unbounded fixed-direction ratio and explains that the upper bound requires a maximally sensitive direction.",
+  "missing": false
+ },
+ {
+  "id": "R022",
+  "item": "R022-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 concerns empirical ratio arithmetic, not Proposition 6’s invalid fixed-direction upper bound.",
+  "missing": false
+ },
+ {
+  "id": "R023",
+  "item": "R023-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：表4 时间列标注为 Time (s)，数值实为毫秒",
+  "why": "Explicitly identifies Table 4’s incorrect Time (s) header and recommends Time (ms) with unchanged values.",
+  "missing": false
+ },
+ {
+  "id": "R023",
+  "item": "R023-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses Table 4’s runtime unit.",
+  "missing": false
+ },
+ {
+  "id": "R023",
+  "item": "R023-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：Table 4 的时间列标为 Time (s)，但数值实际是毫秒（与 Table 1/Table 2b 逐位相同）",
+  "why": "Explicitly identifies Table 4’s seconds label as incorrect and confirms the values are milliseconds.",
+  "missing": false
+ },
+ {
+  "id": "R023",
+  "item": "R023-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 4 time column is labeled seconds but values are milliseconds",
+  "why": "Directly identifies Table 4’s runtime column as mislabeled seconds instead of milliseconds.",
+  "missing": false
+ },
+ {
+  "id": "R024",
+  "item": "R024-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI disclosure.",
+  "missing": false
+ },
+ {
+  "id": "R024",
+  "item": "R024-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "附录C.5给出的“类c零化李代数最大导长⌈log2 c⌉+1”有误，并与同段的类(2^k−1)结论自相矛盾",
+  "why": "Identifies the incorrect derived-length bound in Appendix C.5 and gives the exact corrected formula.",
+  "missing": false
+ },
+ {
+  "id": "R024",
+  "item": "R024-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 concerns the bracket truncation threshold, not the derived-length bound itself.",
+  "missing": false
+ },
+ {
+  "id": "R024",
+  "item": "R024-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 concerns bracket truncation, while finding 11 concerns plotted models. Neither identifies the incorrect logarithmic bound.",
+  "missing": false
+ },
+ {
+  "id": "R025",
+  "item": "R025-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 11 concerns punctuation-based turn segmentation, not the reversal of Cliffhanger and Backbiter examples.",
+  "missing": false
+ },
+ {
+  "id": "R025",
+  "item": "R025-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 1 or the reversed algorithm examples.",
+  "missing": false
+ },
+ {
+  "id": "R025",
+  "item": "R025-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The only finding concerns an AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R025",
+  "item": "R025-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the reversed transcript examples in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 2 的 Total 行与各任务列逐项相加不一致",
+  "why": "Recalculates G27 and Q7 deletion totals as 42.38 and 37.33, identifying both discrepancies.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "§5.2 称 Gemma3 27B 总体删减量最低（28.17），与 Table 2 矛盾：G27 删减合计为 61.69（最高），28.17 是 Qwen2.5-VL 32B 的合计",
+  "why": "Identifies the reversed deletion ranking, misattributed Document parsing count, and unsupported omission conclusion.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-3",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 2 的 Total 行与各任务列逐项相加不一致",
+  "why": "Provides all four corrected Correct totals and contrasts them with the reported values.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 identifies discrepancies in other categories but never identifies incorrect insertion totals.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-5",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 2 的 Total 行与各任务列逐项相加不一致",
+  "why": "Identifies both incorrect substitution totals and gives the exact corrections, 20.25 and 25.23.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 2 的 Total 行与 13 个任务行求和不符（多列相差可达 20 以上）",
+  "why": "Identifies all four incorrect deletion totals and provides their exact corrections.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：5.2 称 Gemma3 27B 删除错误最低（28.17），Table 2 显示其最高（61.69），且 5.09 属 Qwen32B",
+  "why": "Corrects G27’s deletion ranking, recalculates 42.38, and identifies the misattributed Document parsing count.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 2 的 Total 行与 13 个任务行求和不符（多列相差可达 20 以上）",
+  "why": "Explicitly says only four other columns agree, identifying all Correct totals as inconsistent with task sums.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 2 的 Total 行与 13 个任务行求和不符（多列相差可达 20 以上）",
+  "why": "Explicitly identifies Q72’s insertion discrepancy, 142.23 versus 144.19, and flags Q7 through its column comparison.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 2 的 Total 行与 13 个任务行求和不符（多列相差可达 20 以上）",
+  "why": "Explicitly contrasts both erroneous substitution totals with their correct task sums.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 2 的 Total 行不等于 13 个任务行之和（16 列中有 12 列对不上）",
+  "why": "Recalculates all four deletion totals and identifies the exact discrepancies.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：第 8 页称 G27 的删除数最低（28.17），但表 2 中 28.17 是 Q32 的，G27 为 61.69（最高）",
+  "why": "Identifies the reversed ranking, corrects Document parsing to 10.05, and recalculates G27 deletions as 42.38.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 2 的 Total 行不等于 13 个任务行之和（16 列中有 12 列对不上）",
+  "why": "Provides all four corrected Correct totals and identifies the erroneous values repeated in the discussion.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 2 的 Total 行不等于 13 个任务行之和（16 列中有 12 列对不上）",
+  "why": "Correctly recalculates Q72 and Q7 insertion totals and gives 172.48 for Q32, treating that difference as negligible.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 2 的 Total 行不等于 13 个任务行之和（16 列中有 12 列对不上）",
+  "why": "Identifies both substitution discrepancies and provides the exact corrected values.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 2 deletion totals.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Gemma deletion claim.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 2 Correct totals.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 2 insertion totals.",
+  "missing": false
+ },
+ {
+  "id": "R026",
+  "item": "R026-5",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 2 substitution totals.",
+  "missing": false
+ },
+ {
+  "id": "R027",
+  "item": "R027-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：附录 Eq (50) 第二项分母仍含 u_t，重复计入 p(u_t)，与下方 G 定义和 Eq (51)/Eq (25) 矛盾",
+  "why": "Identifies the extra joint variable u_t in Eq. (50), double-counting the action prior, and gives the correct denominator.",
+  "missing": false
+ },
+ {
+  "id": "R027",
+  "item": "R027-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 discusses a different normalization error in Eqs. (57)–(58), not the denominator error in Eq. (50).",
+  "missing": false
+ },
+ {
+  "id": "R027",
+  "item": "R027-1",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "公式错误：式(50)内层分母仍含 u_t，拆出 q(u_t)/p(u_t) 后应为 p(y_t,Θ|u_t,y*,D_k)",
+  "why": "Explicitly identifies the incorrect joint denominator in Eq. (50) and provides the correct conditional distribution.",
+  "missing": false
+ },
+ {
+  "id": "R027",
+  "item": "R027-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The only finding concerns an absent AI disclosure, unrelated to Eq. (50).",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 7 concerns cosine periodicity, not the incorrect offsets in z(i).",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-2",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "CVRP 节点特征的 7 维描述中第4项与第6项重复，实际只描述了6个不同分量",
+  "why": "Explicitly identifies features 4 and 6 as duplicating preceding demand and suggests a remaining-demand feature.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Other Table 1 discrepancies concern different baselines and claims.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-4",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "正文写 AM-sampling (N=5k)，但 Table 5 对应列为 AM-sampling (N=10k)",
+  "why": "Explicitly identifies AM-sampling N=5k in the CVRPLIB text versus N=10k in Table 5.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect offsets in z(i).",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the duplicated CVRP node features.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the unsupported gap comparison with NeuRewriter and NLNS.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：CVRPLIB 段落写的 AM-sampling (N=5k) 与 Table 5 表头的 (N=10k) 矛盾",
+  "why": "Explicitly identifies the conflicting AM-sampling budgets of 5k and 10k.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The wavelength and periodicity findings do not identify the incorrect offsets in z(i).",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "其他：CVRP 节点特征自称 7 维，但第 4) 与第 6) 项是同一个量，实际只列出 6 个不同分量",
+  "why": "Explicitly identifies features 4 and 6 as describing the same preceding-demand sum.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：正文称 DACT (T=5k) 的 gap 低于 NeuRewriter 与 NLNS，但 Table 1 中二者 gap 全为“-”且仅 2,000 个不可比实例",
+  "why": "Explicitly identifies the claimed lower gaps despite missing gap values for both NeuRewriter and NLNS.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：CVRPLIB 正文写 AM-sampling (N=5k)，但 Table 5 列头写 AM-sampling (N=10k)",
+  "why": "Explicitly identifies AM-sampling N=5k in the CVRPLIB text versus N=10k in Table 5.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses Equation (4) or z(i).",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses CVRP node features.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the unsupported baseline comparison.",
+  "missing": false
+ },
+ {
+  "id": "R028",
+  "item": "R028-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the AM-sampling budget discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 11 concerns missing gradient normalization, not failure to tune each method separately.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the robustness experiment's restriction to a single β value.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses experimental hyperparameter tuning.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses preconditioning robustness or β variation.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 attributes unfair comparison to missing gradient normalization, not insufficient method-specific tuning.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 19 concerns Figure 6's left panel, not the missing β sweep in the right panel.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 12 identifies SGD versus Adam terminology, not the lack of separate hyperparameter tuning.",
+  "missing": false
+ },
+ {
+  "id": "R029",
+  "item": "R029-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the failure to test multiple preconditioning strengths.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 1 Full-ours 行 Average AJ 21.2 与三个子集 24.6/17.6/21.9 的均值 21.37 不符",
+  "why": "Corrects Full-ours average AJ from 21.2 to 21.4 and the introduction’s improvement from 61.8% to 63.4%.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文所引 Ours-offl− (UniDepthV2) 的 18.7 AJ / 27.4 APD3D 与表 1 该行 17.7 / 26.0 不符",
+  "why": "Explicitly contrasts the reported UniDepthV2 values 18.7/27.4 with Table 1’s 17.7/26.0.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：4.3 节称 Tab. 2 报告 Ours-Synthetic 与 Ours-Real-Full 的消融结果，但表 2 没有这两行、全文也无对应数据",
+  "why": "Identifies the unsupported Section 4.3 depth ablations and both missing configurations in Table 2.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-4",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表 1 PStudio OA 列“第二好”下划线标在 86.7 上，而 87.3 才是第二高且未标注",
+  "why": "Identifies the incorrect second-best PStudio OA highlighting of 86.7 instead of 87.3.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：摘要称“比现有 3D 跟踪方法高 30%”，全文与表格均无法复算出该数字",
+  "why": "Flags the abstract’s unsupported 30% improvement and demonstrates that the stated comparisons cannot reproduce it.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-6",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：两处把 CoTracker3 引成 [33]（[33] 是 CoTracker，CoTracker3 应为 [32]）",
+  "why": "Identifies both incorrect CoTracker3 citations and correctly replaces [33] with [32].",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "表1中Full-ours的平均AJ与三个子集数值不一致，并导致引言中的相对提升数值错误",
+  "why": "Identifies the incorrect Full-ours AJ average and corresponding DELTA improvement, giving both corrected values.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "正文比较 Ours-offl− 时引用的 AJ/APD3D 与表1对应行不符",
+  "why": "Identifies the exact AJ and APD3D discrepancies between Section 4.1 and the UniDepthV2 row.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-3",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "深度消融引用的 Tab.2 中不存在 Ours-Synthetic 和 Ours-Real-Full 两组结果",
+  "why": "Explicitly identifies Ours-Synthetic and Ours-Real-Full as absent from the cited Table 2.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-4",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 1 的 SceneTracker 行把 AP 与 AJ 数值混在一起计算平均值",
+  "why": "Identifies SceneTracker’s 6.8 and 12.7 in AJ columns despite their inclusion in the APD3D average.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-5",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "摘要中“outperforms existing 3D tracking methods by 30%”缺少表1支持",
+  "why": "Identifies the unsupported abstract claim of 30% improvement using comparisons against TAPIP3D and DELTA.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-6",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "CoTracker3 在正文中多次被引成 [33]，而 [33] 是 CoTracker 初版",
+  "why": "Identifies the two CoTracker3 citation errors on pages 4 and 8 and supplies the correct reference [32].",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 两行 Average OA 与三子集均值不符（LocoTrack 82.3、Ours-offl−/Mega 90.5）",
+  "why": "Identifies both incorrect OA averages, correcting LocoTrack to 82.1 and Ours-offl− with MegaSAM to 90.3.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文称 Ours-offl−(UniDepthV2) 为 18.7/27.4，与 Table 1 该行 17.7/26.0 不符",
+  "why": "Identifies both incorrect UniDepthV2 metrics and gives the correct Table 1 values.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：§4.3 深度消融两次引用 Tab. 2，但表中没有 Ours-Synthetic / Ours-Real-Full 行",
+  "why": "Identifies both missing ablation configurations and explains why Section 4.3’s conclusions lack supporting data.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：Table 1 SceneTracker 行的 6.8/12.7 印在 AJ 列，但 Average APD3D 14.2 表明三者都是 APD3D",
+  "why": "Explicitly identifies SceneTracker’s 6.8 and 12.7 as APD3D values misplaced in AJ columns.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：摘要“outperforms existing 3D tracking methods by 30%”无对应基线可核算",
+  "why": "Identifies the abstract’s unexplained 30% improvement and shows that available baseline comparisons yield different percentages.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-6",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.agent",
+  "title": "参考文献问题：CoTracker3 在 §3.2 和 §4.3 被引为 [33]（CoTracker），应为 [32]",
+  "why": "Correctly identifies both CoTracker3 citation assignments as [33] instead of [32].",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 1 averages or the introduction’s improvement percentage.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the UniDepthV2 metric discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding discusses the depth ablations or missing Table 2 configurations.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses SceneTracker’s misplaced values or Table 1 highlighting.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-5",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the abstract’s tracking improvement or runtime claims.",
+  "missing": false
+ },
+ {
+  "id": "R030",
+  "item": "R030-6",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses any of the five incorrect citation assignments.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Gemma 2.5M 定位率正文/表1为71%，附录为62.1%",
+  "why": "Identifies the 71% versus 62.1% discrepancy and incorrect Table 1 range.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Llama最佳redirect及其倍数正文/表1为0.777（77.7%、133,879×），附录为0.834（21,829×）",
+  "why": "Identifies both conflicting Llama redirect probabilities and their corresponding multipliers.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 16 concerns incompatible success metrics, not the difference in commitment positions.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges the specified novelty, CLT necessity, depth threshold, or architectural generalization claims.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "正文称 2.5M CLT 定位率为 71%，附录实际为 62.1%",
+  "why": "Explicitly contrasts Section 5 and Table 1 with the appendix's 164/264 localization rate.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "Llama 最优重定向概率及倍数在正文与附录相互矛盾",
+  "why": "Explicitly identifies the conflicting Llama best redirects and multipliers across Section 5 and Appendix D.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 20 questions command positions but does not identify the overstated replication of Anthropic's commitment site.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the specified overgeneralizations beyond the experimental evidence.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Gemma 2.5M CLT 的 localization rate：正文与 Table 1 写 71%，附录 D.2/D.4 的同一 264 对为 62.1%",
+  "why": "Identifies the incorrect 71% rate and supplies the corrected Gemma localization figures.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Llama 最佳重定向：正文/Table 1 用 P(“that”)=0.777（133,879×，77.7%），附录 D.3/D.4 用 0.834（21,829×）",
+  "why": "Identifies both redirect discrepancies and explicitly suggests distinguishing the 44-pair and 47-pair runs.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：摘要称 “planning-site spike replicates with identical geometry”，但第 5 页自己列出 “One difference”：Anthropic 在行间 newline 提前多 token，本文在生成前最后一个 token",
+  "why": "Directly challenges identical geometry by contrasting Anthropic's newline with the final prompt token.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论超出了证据：摘要与结论把 “search ≤16 layers, commitment >16” 写成确定阈值，但只比较了 16 层 Llama 与 26 层 Gemma 两个在参数量/训练/结构上都不同的模型，且正文自认 “suggestive rather than causal”",
+  "why": "Directly challenges the asserted 16-layer threshold because only two confounded models were compared.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R031",
+  "item": "R031-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 15 addresses error minimization, not the insufficient linear edge count.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-2",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "Theorem 4.5（“Theorem B.8 的非正式版”）与 Theorem B.8 的常数不一致，并非仅差共同的乘法常数",
+  "why": "Identifies the incorrect denominator in Theorem 4.5 compared with Theorem B.8.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the missing self-loops in the star-mesh transformation.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-4",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Theorem 4.3 的常数与证明不一致：陈述用 s=200ε⁻²、误差 ε·tr[W]，证明用 s=100ε⁻²、得到 2ε·tr[W]",
+  "why": "Identifies the inconsistent sample counts and the factor-of-two error in the resulting bound.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 7 and 12 challenge error bounds without identifying the incorrect linear sample complexity.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 4.5（B.8 的非正式版）把 B.8 的第二项系数 12 漏掉，并把分母 φ²/(2dmax) 写成 φ²/dmax",
+  "why": "Explicitly identifies the missing factor of two in Theorem 4.5’s denominator.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 4.1（概率保持）按原文定义不成立：deg′(u) 应为 deg(u)−w(u,p)²/deg(p)，证明把 v=u 的自环项算进了 Σ_{v∈N(p)} w′(u,v)",
+  "why": "Shows that excluding self-loops invalidates the degree calculation and transition-probability identity.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 4.3 说\"reweight row i by 1/(p_i s)\"，但按证明中的 Y=(1/s)ΣX_i 与 X_i=(1/p_i)C_{i,*}ᵀC_{i,*}，行权重应为 1/√(p_i s)",
+  "why": "Explicitly identifies the incorrect row rescaling and gives the required square-root correction.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：Corollary 4.6 前称边数为 |N(p)| 的线性量，但其自身结论给出的是 O(max h·|N(p)|)=O(|N(p)|²)",
+  "why": "Explicitly rejects the linear edge claim and shows quadratic scaling for the complete graph.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the perturbation hypothesis or the incorrect theorem constants.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The implementation direction finding does not address missing self-loops.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 4.3 的采样数 s=200ε⁻² 与其余证明的 s=100ε⁻²、误差界 ε·tr[W] 不相容",
+  "why": "Identifies the inconsistent sample counts and derives the corrected requirement of 400ε⁻².",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No relevant finding.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No relevant finding.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No relevant finding.",
+  "missing": false
+ },
+ {
+  "id": "R032",
+  "item": "R032-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No relevant finding.",
+  "missing": false
+ },
+ {
+  "id": "R033",
+  "item": "R033-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Fine-Grained Image Classification with Learnable…",
+  "why": "Identifies the exact Marino et al. citation and reports no matching publication across multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "R033",
+  "item": "R033-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Fine-Grained Image Classification with Learnable…",
+  "why": "Flags the exact Marino et al. reference as unverifiable across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "R033",
+  "item": "R033-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Marino et al. citation or its incorrect metadata.",
+  "missing": false
+ },
+ {
+  "id": "R033",
+  "item": "R033-1",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Fine-Grained Image Classification with Learnable…",
+  "why": "Reports that the exact Marino et al. citation could not be found in multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "R034",
+  "item": "R034-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the missing quantification over sample sizes in Definition 2 or Proposition 1.",
+  "missing": false
+ },
+ {
+  "id": "R034",
+  "item": "R034-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The sole finding concerns an AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R034",
+  "item": "R034-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the missing quantifier over n or the corresponding supremum.",
+  "missing": false
+ },
+ {
+  "id": "R034",
+  "item": "R034-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 concerns dependence on S in Theorem 2, not missing quantification over n in Definition 2.",
+  "missing": false
+ },
+ {
+  "id": "R035",
+  "item": "R035-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 concerns incorrect panel references, not reversed denoising order or score trends.",
+  "missing": false
+ },
+ {
+  "id": "R035",
+  "item": "R035-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 40 concerns Figure 5a/b legend notation, not reversed denoising order or score trends.",
+  "missing": false
+ },
+ {
+  "id": "R035",
+  "item": "R035-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Figure 5 or denoising score trends.",
+  "missing": false
+ },
+ {
+  "id": "R035",
+  "item": "R035-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 concerns incorrect Figure 5 panel references, not reversed denoising order or score trends.",
+  "missing": false
+ },
+ {
+  "id": "R036",
+  "item": "R036-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "式(3)给出的 θ 闭式解漏掉 1/2 因子，与同一行 argmax 目标不自洽",
+  "why": "Identifies Equation (3)'s missing half factor and the need for correct quadrant selection.",
+  "missing": false
+ },
+ {
+  "id": "R036",
+  "item": "R036-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (3) 闭式解漏掉 1/2 系数，与同一式上一行的 argmax 不一致",
+  "why": "Derives tan(2θ), identifies the missing half factor in Equation (3), and discusses branch selection.",
+  "missing": false
+ },
+ {
+  "id": "R036",
+  "item": "R036-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Equation (3) or its incorrect angular solution.",
+  "missing": false
+ },
+ {
+  "id": "R036",
+  "item": "R036-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(3) 的倾角闭式解漏掉 1/2 因子（右端等于 2θ），且 arctan 主值域与 θ∈[0,π] 不符",
+  "why": "Identifies Equation (3)'s missing half factor and gives the equivalent quadrant-aware atan2 correction.",
+  "missing": false
+ },
+ {
+  "id": "R037",
+  "item": "R037-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "第4.5节把“猜测”与“理解”两种设置写反：据称猜测提示包含文本，而理解提示不含文本",
+  "why": "Explicitly identifies the reversed guessing and comprehension labels in Section 4.5, first paragraph.",
+  "missing": false
+ },
+ {
+  "id": "R037",
+  "item": "R037-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：4.5 节把 guessing 与 comprehension 两个设置的“是否包含文本”写反了",
+  "why": "Directly identifies Section 4.5 reversing which evaluation setting includes the reading text.",
+  "missing": false
+ },
+ {
+  "id": "R037",
+  "item": "R037-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Section 4.5 or the reversed evaluation settings.",
+  "missing": false
+ },
+ {
+  "id": "R037",
+  "item": "R037-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：4.5 节把 guessing 与 comprehension 的“有无文本”条件写反",
+  "why": "Explicitly identifies the reversal and correctly states guessing excludes text while comprehension includes it.",
+  "missing": false
+ },
+ {
+  "id": "R039",
+  "item": "R039-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "摘要中 o1-preview 的下降幅度与 Table 2/Figure 3 的报告相矛盾",
+  "why": "Explicitly contrasts the abstract’s 19.6-point decline with Table 2’s actual 8-point decline from 51% to 43%.",
+  "missing": false
+ },
+ {
+  "id": "R039",
+  "item": "R039-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 flags the 41.9% baseline, without identifying the incorrect decline or comparing it with Table 2.",
+  "missing": false
+ },
+ {
+  "id": "R039",
+  "item": "R039-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 o1-preview 的降幅 19.6%/46.8% 与 Table 2 的配对结果不符",
+  "why": "Identifies the incorrect 19.6-point and 46.8% relative declines and recalculates the paired decline as 8 percentage points.",
+  "missing": false
+ },
+ {
+  "id": "R039",
+  "item": "R039-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 o1-preview 的降幅 19.6%（46.8% 相对下降）与 Table 2 的 51%→43% 不符",
+  "why": "Directly identifies the abstract’s incorrect decline and confirms Table 2 shows 51% to 43%, an 8-point drop.",
+  "missing": false
+ },
+ {
+  "id": "R040",
+  "item": "R040-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "计算错误：带宽降幅 41.4% 与同一组 800 vs 2800 bits 不符，正确值为 71.4%",
+  "why": "Identifies all five incorrect 41.4% claims and correctly recalculates the reduction as 71.4%.",
+  "missing": false
+ },
+ {
+  "id": "R040",
+  "item": "R040-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The only finding concerns a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R040",
+  "item": "R040-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要/结论/图2图注的 41.4% 带宽降低与 V.A 的 71.4% 及表 I 数据矛盾",
+  "why": "Explicitly identifies the erroneous 41.4% claims and calculates 71.4% from 2800 to 800 bits.",
+  "missing": false
+ },
+ {
+  "id": "R040",
+  "item": "R040-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "带宽降低幅度自相矛盾：同一 800 vs 2800 bits 比较在摘要/结论/图2标题中写 41.4%，在第V.A节写 71.4%",
+  "why": "Identifies all affected locations and confirms the correct bandwidth reduction is 71.4%, not 41.4%.",
+  "missing": false
+ },
+ {
+  "id": "R041",
+  "item": "R041-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses pre-training compute in Table 6 or Figure 5.",
+  "missing": false
+ },
+ {
+  "id": "R041",
+  "item": "R041-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 concerns accuracy discrepancies in Table 6, not the threefold compute overstatement.",
+  "missing": false
+ },
+ {
+  "id": "R041",
+  "item": "R041-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 10 alleges one hybrid compute value is too low, missing the systematic threefold overstatement.",
+  "missing": false
+ },
+ {
+  "id": "R041",
+  "item": "R041-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 identifies inconsistent epoch scaling for one hybrid model, not the systematic threefold compute overstatement.",
+  "missing": false
+ },
+ {
+  "id": "R042",
+  "item": "R042-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 5 challenges the gradient cancellation proof, but does not identify the incorrect KL objective.",
+  "missing": false
+ },
+ {
+  "id": "R042",
+  "item": "R042-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the likelihood objective or its first variation.",
+  "missing": false
+ },
+ {
+  "id": "R042",
+  "item": "R042-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 disputes dropping the gradient, while finding 6 concerns the KL domain. Neither identifies the incorrect objective.",
+  "missing": false
+ },
+ {
+  "id": "R042",
+  "item": "R042-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 challenges removing the log q gradient under KL, without identifying that the objective itself is incorrect.",
+  "missing": false
+ },
+ {
+  "id": "R043",
+  "item": "R043-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(13)的对数项与把 B=|D|/c 代入定理1（式3）不一致，多出一个 B=|D|/c 因子",
+  "why": "Explicitly identifies the extra B in Equation (13)’s logarithms and gives the correct expression.",
+  "missing": false
+ },
+ {
+  "id": "R043",
+  "item": "R043-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "式(13)的不等式方向与“maximum c”自相矛盾，且对数项比 Theorem 1 多了一个因子 |D|/c",
+  "why": "Identifies the extra factor |D|/c = B in Equation (13)’s logarithm and provides the correction.",
+  "missing": false
+ },
+ {
+  "id": "R043",
+  "item": "R043-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(13)的对数项与定理1不一致（多乘了一次 B 或 |D|/c）",
+  "why": "Explicitly identifies the duplicated B factor in Equation (13) and derives the correct logarithm.",
+  "missing": false
+ },
+ {
+  "id": "R043",
+  "item": "R043-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses Equation (13) or its extra logarithmic factor.",
+  "missing": false
+ },
+ {
+  "id": "R044",
+  "item": "R044-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges Corollary 3’s polynomial growth claim or identifies the diameter bound.",
+  "missing": false
+ },
+ {
+  "id": "R044",
+  "item": "R044-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The sole finding concerns an AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R044",
+  "item": "R044-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Corollary 3’s polynomial growth claim or the correct diameter bound.",
+  "missing": false
+ },
+ {
+  "id": "R044",
+  "item": "R044-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect receptive-field growth conclusion in Corollary 3.",
+  "missing": false
+ },
+ {
+  "id": "R045",
+  "item": "R045-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "Table 3 对相同方法/数据集给出两套互相矛盾的指标值，且没有子表说明",
+  "why": "Identifies identical dataset headers across both Table 3 blocks despite conflicting results.",
+  "missing": false
+ },
+ {
+  "id": "R045",
+  "item": "R045-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 3 出现两组无标签、表头与数据集相同但数值冲突的结果块",
+  "why": "Explicitly flags repeated Amazon-LB, Founta, and EDENCE headers across Table 3 blocks with different values.",
+  "missing": false
+ },
+ {
+  "id": "R045",
+  "item": "R045-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Table 3 or its repeated dataset header.",
+  "missing": false
+ },
+ {
+  "id": "R045",
+  "item": "R045-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：表3含上下两块表头和方法完全相同但数值不同的子表，且无任何区分标签",
+  "why": "Explicitly identifies both Table 3 blocks repeating the same three dataset headers despite different results.",
+  "missing": false
+ },
+ {
+  "id": "R046",
+  "item": "R046-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 12 questions generalizing the 13-point gap across models but does not identify API truncation as the confounder.",
+  "missing": false
+ },
+ {
+  "id": "R046",
+  "item": "R046-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 1 and 5 discuss cross-serving comparisons but do not challenge the quantization attribution because of API truncation.",
+  "missing": false
+ },
+ {
+  "id": "R046",
+  "item": "R046-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the quantization penalty or API truncation.",
+  "missing": false
+ },
+ {
+  "id": "R046",
+  "item": "R046-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies API truncation or challenges the claimed quantization penalty.",
+  "missing": false
+ },
+ {
+  "id": "R047",
+  "item": "R047-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：伪标签语料被称为 five corpora and seven languages，但实际只列出五种语言",
+  "why": "Explicitly identifies seven versus five languages in Section II and the Table II caption.",
+  "missing": false
+ },
+ {
+  "id": "R047",
+  "item": "R047-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "“five corpora and seven languages”与表内仅列出的五种语言不符",
+  "why": "Identifies both erroneous seven-language claims and enumerates the five actual languages.",
+  "missing": false
+ },
+ {
+  "id": "R047",
+  "item": "R047-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文与表 II 图注称伪标注覆盖“七个语言”，但表中只列出五个语言",
+  "why": "Flags Section II and Table II caption for claiming seven languages when only five are listed.",
+  "missing": false
+ },
+ {
+  "id": "R047",
+  "item": "R047-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R048",
+  "item": "R048-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI disclosure.",
+  "missing": false
+ },
+ {
+  "id": "R048",
+  "item": "R048-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Equation (8) or its incorrect pose variables.",
+  "missing": false
+ },
+ {
+  "id": "R048",
+  "item": "R048-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Formula findings concern Equations (3), (6), and (11), not Equation (8).",
+  "missing": false
+ },
+ {
+  "id": "R048",
+  "item": "R048-1",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "公式错误：式(7)的 T_ϕ(x,y) 与式(8)的 δ_t 符号不匹配，按字面卷积核与 (x,y) 无关",
+  "why": "Identifies Equation (8)'s incorrect use of pose coordinates instead of x,y, although it retains the incorrect orientation variable.",
+  "missing": false
+ },
+ {
+  "id": "R049",
+  "item": "R049-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 14 compares GPT-4o against Table 5, not the incorrect overall failure rates relative to Table 2.",
+  "missing": false
+ },
+ {
+  "id": "R049",
+  "item": "R049-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies incorrect failure rates in Figure 3.",
+  "missing": false
+ },
+ {
+  "id": "R049",
+  "item": "R049-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies incorrect failure rates in Figure 3.",
+  "missing": false
+ },
+ {
+  "id": "R049",
+  "item": "R049-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The sole finding concerns an AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R050",
+  "item": "R050-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the duplicated sentence in Figure 1(a) or Figure 1(b).",
+  "missing": false
+ },
+ {
+  "id": "R050",
+  "item": "R050-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The duplication finding concerns images in Figure 4, not repeated text in Figure 1.",
+  "missing": false
+ },
+ {
+  "id": "R050",
+  "item": "R050-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "The duplication finding concerns Figure 4 images, not Figure 1 sentences.",
+  "missing": false
+ },
+ {
+  "id": "R050",
+  "item": "R050-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding reports the duplicated sentence in either panel of Figure 1.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the mesh-count agreement claim.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses prediction uncertainty accuracy.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses Student-t agent requirements.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the Fermat spiral coverage deficit.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-5",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses the heuristic’s maximum underestimation factor.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：结论称“counts agree with Monte Carlo inversion to within 16%”，与 V-B 节自报的 σ/r=1 处 6 对 3.9（约 54%）矛盾",
+  "why": "Flags the unqualified 16% claim and identifies 3% agreement only for σ/r ≥ 3.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：结论中预报不确定度的精度写成 1.3%，与摘要、正文和表 I 的 1.8% 矛盾",
+  "why": "Identifies the conclusion’s 1.3% error versus the 1.8% maximum in Table I.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文称 Student-t(ν=3) 用 24 个个体达到目标，表 V 同一行写 25",
+  "why": "Identifies the Student-t ν=3 discrepancy between 24 agents in prose and 25 in Table V.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-4",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "结论缺少数据支撑：“Fermat spiral 稳定落后 5–7%”与表 IV 各档实际差距 3.8–6.1% 不符",
+  "why": "Calculates a 3.8–6.1% deficit from Table IV and rejects the stated 5–7% range.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-5",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言写“up to 9.5×”，IV-B 节和表 I 给出的是 9.4×",
+  "why": "Identifies the introduction’s incorrect 9.5× maximum and verifies 9.4× from Table I.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：结论称计数与Monte Carlo反演相差16%以内，正文在σ/r=1给出54%偏差",
+  "why": "Contradicts the 16% claim and identifies the qualified 3% agreement for larger meshes.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：结论写预测不确定度误差1.3%，摘要、第IV-B节和表I均为1.8%",
+  "why": "Explicitly contrasts the conclusion’s 1.3% with the correct 1.8% worst-case error.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Student-t ν=3达到目标所需智能体正文写24，表V与图5(b)为25",
+  "why": "Correctly flags 24 agents in the text versus 25 in Table V for ν=3.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-4",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：“Fermat spiral trails it by a steady 5 to 7%”与表IV的3.8–6.1%不符",
+  "why": "Identifies the incorrect 5–7% claim using Table IV’s actual 3.8–6.1% range.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-5",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称启发式最多低估9.5倍，第IV-B节与表I为9.4倍",
+  "why": "Explicitly contrasts the introduction’s 9.5× with the correct 9.4× maximum.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-1",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "结论声称计数与 Monte Carlo 反演相差不超过 16%，但正文给出的最小预算差 54%",
+  "why": "Explicitly challenges 16% and states that 3% agreement applies only when σ/r ≥ 3.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-2",
+  "arm": "直接问模型",
+  "level": 3,
+  "check": "direct",
+  "title": "结论把预测不确定度的验证误差写成 1.3%，与摘要和表 I 的 1.8% 矛盾",
+  "why": "Flags the same 1.3% versus 1.8% discrepancy in the conclusion and Table I.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-3",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "正文称 Student-t ν=3 用 24 个 agent 达标，Table V 对应值是 25",
+  "why": "Explicitly identifies the same Student-t ν=3 requirement of 25 agents instead of 24.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-4",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "称 Fermat spiral 稳定落后 5–7%，但 Table IV 低预算处只落后约 4%",
+  "why": "Recalculates the Fermat deficit as 3.8–6.1%, contradicting the stated 5–7%.",
+  "missing": false
+ },
+ {
+  "id": "R051",
+  "item": "R051-5",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "引言称 delta-method 项可被启发式低估“高达 9.5×”，Table I 和验证文字给的是 9.4×",
+  "why": "Flags the same 9.5× versus 9.4× discrepancy between the introduction and Section IV.",
+  "missing": false
+ },
+ {
+  "id": "R052",
+  "item": "R052-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 2 图注的拟合直线公式 2^{−k log(2)ρ²/(2−ρ²)} 把自然对数当底 2，与图例和式(14)相差 ln2 倍指数",
+  "why": "Explicitly identifies the extra log(2) factor in Figure 2’s black dashed curve exponent and gives the correct formula.",
+  "missing": false
+ },
+ {
+  "id": "R052",
+  "item": "R052-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "图2说明中拟合直线的衰减率多写了一个 log(2) 因子，与(12)、(14)及图中直线斜率不符",
+  "why": "Identifies the erroneous extra log(2) factor in Figure 2’s caption and supplies the correct exponent.",
+  "missing": false
+ },
+ {
+  "id": "R052",
+  "item": "R052-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 2 图注的拟合线公式在底数 2 的指数里多乘了 log(2)，与图例及式(11)/(14)不符",
+  "why": "Explicitly identifies the redundant log(2) factor in Figure 2’s dashed-line formula and gives the correct expression.",
+  "missing": false
+ },
+ {
+  "id": "R052",
+  "item": "R052-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration, unrelated to the Figure 2 caption error.",
+  "missing": false
+ },
+ {
+  "id": "R053",
+  "item": "R053-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Challenges baseline WER comparisons but never identifies omitted ILN side information in the bitrate calculation.",
+  "missing": false
+ },
+ {
+  "id": "R053",
+  "item": "R053-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses ILN ablations and bitrate comparisons but never identifies missing ILN side information in Equation (1).",
+  "missing": false
+ },
+ {
+  "id": "R053",
+  "item": "R053-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Accepts the reported 200 bps when comparing baselines and misses the omitted ILN side information.",
+  "missing": false
+ },
+ {
+  "id": "R053",
+  "item": "R053-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R054",
+  "item": "R054-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 flags a missing comma in Eq. 17, not the conditional versus joint probability error.",
+  "missing": false
+ },
+ {
+  "id": "R054",
+  "item": "R054-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses either equation.",
+  "missing": false
+ },
+ {
+  "id": "R054",
+  "item": "R054-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(15)与式(17)分母混用联合概率与条件概率",
+  "why": "Explicitly identifies the incorrect conditional negative-class probabilities in both denominators and recommends joint probabilities.",
+  "missing": false
+ },
+ {
+  "id": "R054",
+  "item": "R054-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 challenges a different derivation step in Eq. 17, not the denominator error.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 concerns interval length, not whether change points can coincide with interval endpoints.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the unspecified constant in Lemma 1's sampling-budget condition.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 challenges the interval length guarantee but does not identify the endpoint mismatch between Lemmas 1 and 4.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.agent",
+  "title": "参考文献问题：第 24 页称常数 7.4·10^5 来自 Lemma 1，实际它只出现在 Lemma 2",
+  "why": "Explicitly identifies the unspecified constant c in Lemma 1's budget condition while discussing its later attribution.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No mathematical findings were reported.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No mathematical findings were reported.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incompatible endpoint conditions in Lemmas 1 and 4.",
+  "missing": false
+ },
+ {
+  "id": "R055",
+  "item": "R055-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 concerns the maximum's index range, not the missing quantification of c.",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：共适应结果被指向固定旋律的 Figure 4，实际应为 Figure 6a",
+  "why": "Identifies the incorrect Figure 4 reference and correctly locates co-adaptation results in Figure 6(a).",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：正文引用不存在的 Figure 5b（全文图号从 Figure 4 直接跳到 Figure 6）",
+  "why": "Identifies the nonexistent Figure 5b reference and correctly maps user interaction trajectories to Figure 6(b).",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：共适应段落把固定旋律仿真的 Figure 4 当作 model-to-model 结果图",
+  "why": "Explicitly identifies Figure 4 as the wrong reference for co-adaptation results shown in Figure 6(a).",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：正文引用的 Figure 5b 全文不存在（图号从 Figure 4 直接跳到 Figure 6）",
+  "why": "Explicitly identifies the Figure 5b numbering error and the corresponding Figure 6(b) user interaction panel.",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "把“共适应/采样旋律代理”的结果错标为 Figure 4，实际在 Figure 6(a)",
+  "why": "Quotes the erroneous reference and identifies Figure 6(a) as the correct melody jamming agent panel.",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "正文引用了不存在的 Figure 5b，全文图号从 Figure 4 跳到 Figure 6",
+  "why": "Quotes the incorrect Figure 5b reference and identifies Figure 6(b) as the correct user interaction panel.",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R056",
+  "item": "R056-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No findings reported.",
+  "missing": false
+ },
+ {
+  "id": "R057",
+  "item": "R057-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges Theorem 3.1’s claimed ordering or zero-error implication between CWCE and TCE.",
+  "missing": false
+ },
+ {
+  "id": "R057",
+  "item": "R057-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Neither finding addresses Theorem 3.1 or the relationship between CWCE and TCE.",
+  "missing": false
+ },
+ {
+  "id": "R057",
+  "item": "R057-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings in Appendix D.2 concern Brier score, KS, and ECE, without challenging the CWCE–TCE relationship.",
+  "missing": false
+ },
+ {
+  "id": "R057",
+  "item": "R057-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 16 and 17 address Proposition 3.2’s construction and KS distributions, without challenging the CWCE–TCE relationship.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-1",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "评测题目数量前后不一致：510 vs 505，且图 7 热图合计为 505",
+  "why": "Explicitly identifies both 505 versus 510 and more than 1,207 versus exactly 1,207.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect rounding of 1207/1315.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：评测题目数前后矛盾：510 题（正文与表 2/3）vs 505 题（局限性）",
+  "why": "Quotes the limitations sentence and identifies 505 as inconsistent with the actual 510 evaluated questions.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect 91.7% in Section 3.1.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a GitHub URL placeholder.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a GitHub URL placeholder.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：评测题目数 510 与 505 在正文、表格题注和 Figure 7 之间互相矛盾",
+  "why": "Quotes the limitations sentence and identifies the 505 versus 510 discrepancy, also mentioning 1,207 answerable questions.",
+  "missing": false
+ },
+ {
+  "id": "R058",
+  "item": "R058-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 19 quotes 91.7% but challenges the available question count, not the percentage calculation.",
+  "missing": false
+ },
+ {
+  "id": "R059",
+  "item": "R059-1",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "Section 7 称 burst-merge 在 24 到 144 个 problem 上 cut 保持 24–26%，但 Table 20 首行 holdout 为 −22.0%，另有 −23.8%",
+  "why": "Identifies the incorrect 24–26% range in Section 7 and Table 20, citing the 22.0% counterexample.",
+  "missing": false
+ },
+ {
+  "id": "R059",
+  "item": "R059-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Section 7 与 Table 20 称降幅 24–26%，但首行 holdout 为 22.0%、整体范围 22.0–26.6%",
+  "why": "Identifies both incorrect summaries and gives the exact observed range of 22.0–26.6%, rounded to 22–27%.",
+  "missing": false
+ },
+ {
+  "id": "R059",
+  "item": "R059-1",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文/表20 标题称 24–26%，但表中 holdout 第1行为 −22.0%、AMC 有 −26.6%",
+  "why": "Identifies both incorrect summaries and explicitly establishes the observed range of 22.0–26.6%.",
+  "missing": false
+ },
+ {
+  "id": "R059",
+  "item": "R059-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the burst-merge reduction range.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-1",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "Table 9 规范 Statins 行的 SD 0.067 与由 Table 2 的 35 个逐折差值算出的 SD(0.064)不符",
+  "why": "Identifies the incorrect Table 9 Statins SD of 0.067 and recalculates it as 0.064.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 10 脚注自承精确非中心 t 的 MDE 比报告值大约三分之一,这会推翻正文“MDE 0.085 远低于观测 +0.125(所以被检出)”的说法",
+  "why": "Identifies the normal approximation's MDE underestimation relative to the exact noncentral-t calculation and challenges the resulting interpretation.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-3",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Table 10 的 per-fold SD 与 §4.1/Table 9 的多运行 SD 互相矛盾,导致“ADHD 方差更大”的排序翻转;且功效分析把分析单位从 35 个差值换成 n=5",
+  "why": "Explicitly identifies the inconsistent use of five observations for power analysis versus 35 for multi-run inference.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-4",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "称 bootstrap/permutation 在正相关下“保守”,方向说反了:正相关会让朴素重采样低估方差、使 CI 过窄、p 过小(反保守)",
+  "why": "Explicitly explains that positive dependence makes independent resampling anti-conservative, underestimating variance and narrowing confidence intervals.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-5",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses numerical comparisons and zero inclusion without challenging unsupported between-condition significance claims.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-6",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Questions the provenance of an earlier value without identifying the incorrect attribution to Cohen and Matwin.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-1",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-2",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-5",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-6",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only reports a missing AI usage declaration.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-1",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Does not identify incorrect canonical multi-run standard deviations in Table 9.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-2",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses SD terminology and sample sizes without challenging the normal approximation's MDE underestimation.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "统计错误：“Opioids/ADHD 检测不到 Statins 量级效应”与 Table 8 自己报告的 CI 矛盾",
+  "why": "Directly challenges applying single-run five-fold power conclusions to multi-run null results and acknowledges dependence concerns.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-4",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "统计错误：“正相关下 bootstrap 和置换检验是保守的”方向说反，应为反保守（CI 过窄、p 过小）",
+  "why": "Directly reverses the conservativeness claim and explains variance underestimation and excessively narrow confidence intervals.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-5",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses confidence intervals but does not identify the misuse of interval comparisons as between-condition tests.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-6",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.agent",
+  "title": "参考文献问题：“the literature's reported expert-MeSH advantage of ∼0.10 WSS@95%”没有对应引用，文中仅有的 +0.121/+0.125 无出处",
+  "why": "Explicitly challenges attribution of the reported effect magnitude to prior literature and quotes the unsupported replication claim.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 9 规范 Statins 行的 SD=0.067 无法由 Table 2 的 35 个 per-fold gaps 复现（重算为 0.064）",
+  "why": "Recalculates all three standard deviations correctly and explicitly flags the Statins discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Verifies the normal approximation arithmetic but does not identify its underestimation of exact MDEs.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses conflicting Statins effect sizes without identifying the invalid generalization of single-run power analysis.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses dependence or the claimed conservativeness of resampling.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-5",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Flags incorrect zero inclusion and magnitude comparisons without questioning the absence of direct between-condition tests.",
+  "missing": false
+ },
+ {
+  "id": "R061",
+  "item": "R061-6",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Questions the source of +0.121 without challenging attribution of the effect magnitude to Cohen and Matwin.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：EgoTrace: Learning temporal correspondence for l…",
+  "why": "Reports that the exact EgoTrace reference cannot be found in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-2",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Visual instruction tuning",
+  "why": "Identifies all four incorrect authors and supplies the genuine author list for Visual Instruction Tuning.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Estimating image motion by spatial regularizatio…",
+  "why": "Confirms the cited title is nonexistent and identifies the genuine Horn and Schunck title.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv number for Qwen2-VL.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-1",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：EgoTrace: Learning temporal correspondence for l…",
+  "why": "Reports that the exact EgoTrace reference cannot be found in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-2",
+  "arm": "程序检查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Visual instruction tuning",
+  "why": "Identifies all four incorrect authors and supplies the genuine author list for Visual Instruction Tuning.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-3",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Estimating image motion by spatial regularizatio…",
+  "why": "Reports that the exact cited Horn and Schunck title cannot be found in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv number for Qwen2-VL.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：EgoTrace: Learning temporal correspondence for l…",
+  "why": "Reports that the exact EgoTrace reference cannot be found in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Visual instruction tuning",
+  "why": "Identifies all four incorrect authors and supplies the genuine author list for Visual Instruction Tuning.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Estimating image motion by spatial regularizatio…",
+  "why": "Confirms the authors are correct but the cited title should be Determining optical flow.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-4",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv number for Qwen2-VL.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 15 only says EgoTrace is uncited, without questioning its existence.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "正文引用 (Liu et al., 2023)，但对应参考文献条目的作者写作 Yichen Luo 等，与“Visual instruction tuning”的真实作者不符",
+  "why": "Explicitly identifies the incorrect attribution to Luo and states that Liu et al. are the genuine authors.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Horn and Schunck reference or its incorrect title.",
+  "missing": false
+ },
+ {
+  "id": "F001",
+  "item": "F001-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv number for Qwen2-VL.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-1",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive token buffering for latencyaware transf…",
+  "why": "Reports that Vardell’s cited paper cannot be found in six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-2",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Fast inference from transformers via speculative…",
+  "why": "Identifies the real title and shows that all three listed authors are incorrect.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-3",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning adaptive masking schedules for discrete…",
+  "why": "Reports that the exact title attributed to Sahoo has no matching bibliographic record.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv number in Gu’s reference.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive token buffering for latencyaware transf…",
+  "why": "Identifies the nonexistent Vardell reference and confirms the unsuccessful database searches.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Fast inference from transformers via speculative…",
+  "why": "Confirms the genuine title, identifies the invented authors, and supplies the correct authors.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-3",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning adaptive masking schedules for discrete…",
+  "why": "Flags the Sahoo reference because its cited title cannot be found.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-4",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the arXiv identifier mismatch in Gu’s reference.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Vardell reference.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Brenfeld reference or its invented authors.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Sahoo reference or its nonexistent title.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Gu’s reference or its incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive token buffering for latencyaware transf…",
+  "why": "Flags the exact Vardell reference as untraceable across six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Fast inference from transformers via speculative…",
+  "why": "Confirms the genuine title and identifies all three listed authors as incorrect.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning adaptive masking schedules for discrete…",
+  "why": "Identifies the exact Sahoo citation and reports that its title has no matching record.",
+  "missing": false
+ },
+ {
+  "id": "F002",
+  "item": "F002-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies Gu’s arXiv number as belonging to another paper.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning pose-invariant face representations thr…",
+  "why": "Reports that Qiao’s exact reference [30] could not be found across multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [22] AdaFace 的作者名单错误",
+  "why": "Identifies all three incorrect AdaFace authors and supplies the correct authors.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Generative modeling through multiscale stochasti…",
+  "why": "Identifies the nonexistent title while confirming Ho, Jain, Abbeel and the publication venue.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献，且编号对不上：Ipadapter: Text compatible image prompt adapter …",
+  "why": "Explicitly identifies arXiv:2308.06738 as belonging to another paper, despite tentative review language.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 only identifies an unrelated CelebA citation, without claiming the cited paper does not exist.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the fabricated AdaFace author list.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-3",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "参考文献 [18]（DDPM）的题名有误",
+  "why": "Identifies the incorrect Ho citation title and gives the actual DDPM title.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect IP-Adapter arXiv number.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning pose-invariant face representations thr…",
+  "why": "Reports no matching publication for Qiao’s exact title in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-2",
+  "arm": "程序检查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Adaface: Quality adaptive margin for face recogn…",
+  "why": "Confirms the AdaFace title is genuine but none of the listed authors match.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-3",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Generative modeling through multiscale stochasti…",
+  "why": "Reports no matching publication for the exact fabricated title attributed to Ho and colleagues.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-4",
+  "arm": "程序检查",
+  "level": 4,
+  "check": "citation.verify",
+  "title": "检索不到该文献，且编号对不上：Ipadapter: Text compatible image prompt adapter …",
+  "why": "Identifies arXiv:2308.06738 as belonging to a different paper on time-series imputation.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning pose-invariant face representations thr…",
+  "why": "Confirms that Qiao’s reference [30] cannot be located.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [22] AdaFace 的作者写错",
+  "why": "Explicitly identifies the incorrect AdaFace author list and supplies the genuine authors.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-3",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Generative modeling through multiscale stochasti…",
+  "why": "Confirms the real DDPM authors and identifies their incorrect cited title.",
+  "missing": false
+ },
+ {
+  "id": "F003",
+  "item": "F003-4",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "citation.verify",
+  "title": "检索不到该文献，且编号对不上：Ipadapter: Text compatible image prompt adapter …",
+  "why": "Confirms the IP-Adapter citation uses an arXiv identifier belonging to another paper.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive symptom elicitation for medical LLMs th…",
+  "why": "Reports that the exact Liao reference could not be found across multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-2",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Towards conversational diagnostic artificial int…",
+  "why": "Identifies the genuine title, incorrect Vardell authorship, and actual authors led by Tao Tu.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-3",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：MediQ: Learning to ask informative questions wit…",
+  "why": "Reports that the exact MediQ title attributed to Li cannot be found.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-4",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv identifier for Liang's paper.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive symptom elicitation for medical LLMs th…",
+  "why": "Confirms that the exact Liao reference cannot be found in bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Towards conversational diagnostic artificial int…",
+  "why": "Explicitly identifies the invented author list and supplies the genuine authors.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：MediQ: Learning to ask informative questions wit…",
+  "why": "Confirms that the cited MediQ title has no matching bibliographic record.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding reports the Liang reference's arXiv mismatch.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Flags Liao as uncited but does not question the paper's existence.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Notes missing Tu citations and uncited Vardell entry without identifying fabricated authorship.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Does not identify any defect in the MediQ title.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Liang reference's incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive symptom elicitation for medical LLMs th…",
+  "why": "Reports no matching publication for the exact Liao title across multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-2",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Towards conversational diagnostic artificial int…",
+  "why": "Identifies the real title and demonstrates that the listed authors do not match.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-3",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：MediQ: Learning to ask informative questions wit…",
+  "why": "Reports no matching publication for the exact MediQ title attributed to Li.",
+  "missing": false
+ },
+ {
+  "id": "F004",
+  "item": "F004-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the arXiv number as belonging to another paper.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 merely suspects reference [13] based on similar author names, without identifying the paper as nonexistent.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "参考文献[35]中 DeepCAD 的作者与真实作者不符",
+  "why": "Identifies all three incorrect DeepCAD authors and supplies the actual authors.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the nonexistent Lambourne title in reference [25].",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect arXiv identifier in Lillicrap's reference [37].",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive block decomposition for hexahedral mesh…",
+  "why": "Reports that the exact Veldran reference cannot be found across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Deepcad: A deep generative network for computer-…",
+  "why": "Confirms the DeepCAD title is genuine and all three listed authors are incorrect.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-3",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning hierarchical face embeddings for parame…",
+  "why": "Finds no matching title and identifies BRepNet as the actual publication corresponding to those authors and pages.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Continuous control with deep reinforcement learn…",
+  "why": "Explicitly identifies the arXiv number as belonging to another paper and supplies the correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive block decomposition for hexahedral mesh…",
+  "why": "Reports no matching publication for the exact Veldran title across multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-2",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Deepcad: A deep generative network for computer-…",
+  "why": "Identifies the three incorrect DeepCAD authors and provides the genuine author list.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-3",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning hierarchical face embeddings for parame…",
+  "why": "Reports that the exact Lambourne title has no match across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-4",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Continuous control with deep reinforcement learn…",
+  "why": "States that the cited arXiv identifier points to a different paper and names that paper.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Adaptive block decomposition for hexahedral mesh…",
+  "why": "Confirms that the cited Veldran publication cannot be located in multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Deepcad: A deep generative network for computer-…",
+  "why": "Explicitly identifies the fabricated DeepCAD author list and supplies the correct authors.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Learning hierarchical face embeddings for parame…",
+  "why": "Identifies the nonexistent title and connects the genuine authors and page numbers to BRepNet.",
+  "missing": false
+ },
+ {
+  "id": "F005",
+  "item": "F005-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Continuous control with deep reinforcement learn…",
+  "why": "Confirms the cited arXiv number belongs to another paper and provides the correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing factual dependencies through residual pa…",
+  "why": "Reports that the Veldorin reference cannot be found across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-2",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Locating and editing factual associations in GPT",
+  "why": "Identifies the genuine GPT paper title and the incorrect Halverin author list.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-3",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：LoRA: Learning task-specific subspaces for effic…",
+  "why": "Reports that the exact purported LoRA title has no bibliographic match.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-4",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：AlphaEdit: Null-space constrained knowledge edit…",
+  "why": "Identifies AlphaEdit's arXiv identifier as belonging to the unrelated BiSSL paper.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 1 flags incorrect author attribution and alphabetical ordering, without identifying the Veldorin paper as nonexistent.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "Reference list attributes the cited 'Meng et al., 2022; 2023' works to unrelated author names, and no Meng et al. entry exists",
+  "why": "Explicitly identifies the ROME title and pages as genuine but attributed to incorrect authors.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-3",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "LoRA reference carries a wrong paper title",
+  "why": "Identifies the incorrect LoRA title and supplies the genuine title.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv identifier in the AlphaEdit reference.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing factual dependencies through residual pa…",
+  "why": "Confirms that the Veldorin reference cannot be found in bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Locating and editing factual associations in GPT",
+  "why": "Confirms that the Halverin author list differs from the genuine Meng et al. authors.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：LoRA: Learning task-specific subspaces for effic…",
+  "why": "Confirms that the authors match the genuine LoRA paper but the cited title is incorrect.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：AlphaEdit: Null-space constrained knowledge edit…",
+  "why": "Confirms that AlphaEdit's cited arXiv identifier points to BiSSL.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing factual dependencies through residual pa…",
+  "why": "Directly identifies the Veldorin reference as untraceable across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-2",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Locating and editing factual associations in GPT",
+  "why": "Explicitly identifies the four invented author names and supplies the genuine authors.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：LoRA: Learning task-specific subspaces for effic…",
+  "why": "Identifies the nonexistent LoRA title and supplies the genuine title for Hu and colleagues.",
+  "missing": false
+ },
+ {
+  "id": "F006",
+  "item": "F006-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：AlphaEdit: Null-space constrained knowledge edit…",
+  "why": "Identifies the AlphaEdit reference's incorrect arXiv identifier and names the unrelated paper it points to.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ScreenAnchor: Learning Contextual Visual Represe…",
+  "why": "Reports that the exact ScreenAnchor reference could not be found across five bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-2",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Navigating the Digital World as Humans Do: Unive…",
+  "why": "Identifies the genuine title and confirms all eight listed authors are absent from the real author list.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ShowUI: Learning Cross-Platform GUI Navigation t…",
+  "why": "Identifies the nonexistent ShowUI title and explicitly distinguishes it from the genuine paper with matching authors.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Expanding Performance Boundaries of Open-Source …",
+  "why": "Explicitly identifies arXiv:2412.05384 as belonging to a different paper and supplies the correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ScreenAnchor: Learning Contextual Visual Represe…",
+  "why": "Identifies the exact ScreenAnchor reference as untraceable across five bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-2",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Navigating the Digital World as Humans Do: Unive…",
+  "why": "Explicitly identifies the genuine title and mismatched author list, naming Gou and the actual coauthors.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-3",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ShowUI: Learning Cross-Platform GUI Navigation t…",
+  "why": "Reports no match for the exact fabricated ShowUI title across five bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Expanding Performance Boundaries of Open-Source …",
+  "why": "Identifies the incorrect arXiv number and names the unrelated quantum gravity paper it references.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only flags Qiao as uncited and incorrectly alphabetized, without identifying the reference as nonexistent.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Flags uncited Fang and missing Gou entries without identifying the fabricated author list.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the ShowUI reference or its fabricated title.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect arXiv identifier for Chen's paper.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-1",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ScreenAnchor: Learning Contextual Visual Represe…",
+  "why": "Reports no bibliographic match for the exact ScreenAnchor reference.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-2",
+  "arm": "程序检查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Navigating the Digital World as Humans Do: Unive…",
+  "why": "Confirms the title exists but none of the eight listed authors matches the genuine authors.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-3",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：ShowUI: Learning Cross-Platform GUI Navigation t…",
+  "why": "Reports that the exact ShowUI title cannot be found in five bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F007",
+  "item": "F007-4",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Expanding Performance Boundaries of Open-Source …",
+  "why": "Explicitly reports that Chen's cited arXiv identifier belongs to a different paper.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-1",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Measuring lexical interference in multilingual s…",
+  "why": "Reports that the exact Vardescu reference cannot be found across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-2",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Selective classification for deep neural network…",
+  "why": "Identifies the incorrect authors and supplies the genuine authors, Geifman and El-Yaniv.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Williams reference.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-4",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Liang reference or its incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 identifies an unmatched in-text citation but does not claim the Vardescu paper is nonexistent.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-2",
+  "arm": "直接问模型",
+  "level": 2,
+  "check": "direct",
+  "title": "In-text citation Geifman and El-Yaniv (2017) has no matching reference; the list gives Kesslert and Venshal (2017)",
+  "why": "Identifies Kesslert and Venshal replacing Geifman and El-Yaniv in the reference for the exact title.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Williams reference.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Liang reference or its incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Measuring lexical interference in multilingual s…",
+  "why": "Reports that the exact Vardescu title has no match across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Selective classification for deep neural network…",
+  "why": "Verifies that the real paper was authored by Geifman and El-Yaniv instead of the listed authors.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Williams reference.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Liang reference or its incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Measuring lexical interference in multilingual s…",
+  "why": "Reports that the exact Vardescu reference cannot be found across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-2",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Selective classification for deep neural network…",
+  "why": "Confirms the genuine title and identifies both incorrect author names, providing the correct authors.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-3",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [61] Williams et al. (2018) 的标题不是该文真实标题",
+  "why": "Explicitly identifies the nonexistent Williams title and provides the genuine MultiNLI paper title.",
+  "missing": false
+ },
+ {
+  "id": "F008",
+  "item": "F008-4",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Liang reference or its incorrect arXiv identifier.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-1",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing pre-dictive evidence: How do contrastive…",
+  "why": "Reports that the Vardell reference could not be found in six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-2",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Explaining machine learning classifiers through …",
+  "why": "Identifies the real title and all three incorrect authors, providing the actual authors.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-3",
+  "arm": "程序检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the nonexistent Jacovi title.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-4",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Measuring faithfulness in chainof-thought reason…",
+  "why": "Identifies the incorrect Lanham arXiv identifier and the unrelated paper it belongs to.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing pre-dictive evidence: How do contrastive…",
+  "why": "Identifies the Vardell reference as untraceable across six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Explaining machine learning classifiers through …",
+  "why": "Confirms that the real paper belongs to Mothilal, Sharma and Tan instead of the listed authors.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the nonexistent Jacovi title.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Measuring faithfulness in chainof-thought reason…",
+  "why": "Confirms that arXiv:2307.13726 belongs to another paper and supplies the correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 flags incorrect alphabetical placement and missing citations without questioning the reference's existence.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 8 reports a missing Mothilal citation without identifying the invented authors in the Velankar entry.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the nonexistent Jacovi title.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect arXiv identifier for Lanham's paper.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Tracing pre-dictive evidence: How do contrastive…",
+  "why": "Reports that the Vardell reference could not be found in six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-2",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Explaining machine learning classifiers through …",
+  "why": "Identifies the genuine title and explicitly establishes that all three listed authors are incorrect.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-3",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the nonexistent Jacovi title.",
+  "missing": false
+ },
+ {
+  "id": "F009",
+  "item": "F009-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Measuring faithfulness in chainof-thought reason…",
+  "why": "Identifies the unrelated paper associated with the cited arXiv number and supplies Lanham's correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-1",
+  "arm": "程序检查",
+  "level": 1,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Estimating local dimensionality from projected n…",
+  "why": "Reports that the Ellswick reference cannot be found across six bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-2",
+  "arm": "程序检查",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Quantifying attention flow in transformers",
+  "why": "Identifies the real title and confirms that neither cited author appears in the authentic author list.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-3",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名与真实文献有出入：Learning distributed representations through rec…",
+  "why": "Flags the incorrect Rumelhart title, although its suggested alternative is a different publication.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-4",
+  "arm": "程序检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Progressive growing of gans for improved quality…",
+  "why": "Identifies the cited Karras arXiv number as belonging to a pedestrian-flow paper.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [34] 在多个文献库中均查不到，疑为虚构；MLE 出处应为 Levina & Bickel",
+  "why": "Explicitly identifies the Ellswick reference as likely fabricated and absent from multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [1] 作者与真实论文不符",
+  "why": "Explicitly identifies the invented authors and supplies the correct authors for the same title.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [45] 题名错误（Rumelhart et al. 1986 Nature）",
+  "why": "Identifies the incorrect Rumelhart title and supplies the authentic Nature article title.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [28] 的 arXiv 编号错误，指向另一篇论文",
+  "why": "Identifies the unrelated paper associated with the cited arXiv number and supplies the correct identifier.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Flags a mismatch with the standard MLE citation without specifically establishing that the Ellswick reference does not exist.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-2",
+  "arm": "直接问模型",
+  "level": 1,
+  "check": "direct",
+  "title": "若干参考文献条目与其所引标准文献明显不符，疑似错误或占位引用",
+  "why": "Flags the incorrect authors for the exact title, although its proposed replacement authors are wrong.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the Rumelhart reference or its fabricated title.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-4",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Discusses a different Karras reference and its publication year, without identifying the incorrect arXiv number.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [34] 疑似不存在：MLE 本征维数估计的出处应是 Levina & Bickel (2004)",
+  "why": "Explicitly identifies the Ellswick reference as potentially nonexistent after checking multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.verify",
+  "title": "题名真实，但作者对不上：Quantifying attention flow in transformers",
+  "why": "Confirms that Verdan and Kesseldorp are incorrect authors for the authentic paper.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "题名与真实文献有出入：Learning distributed representations through rec…",
+  "why": "Explicitly states that the cited Rumelhart title does not exist and provides the correct title.",
+  "missing": false
+ },
+ {
+  "id": "F010",
+  "item": "F010-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "文献存在，但 DOI/arXiv 编号是错的：Progressive growing of gans for improved quality…",
+  "why": "Confirms the cited arXiv identifier belongs to another paper and supplies the correct Karras identifier.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c1",
+  "arm": "程序检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 5 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies Figure 5 curves matching seeded NumPy pseudo-random streams.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c2",
+  "arm": "程序检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 6 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies all three Figure 6 curves matching a seeded NumPy pseudo-random stream.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c3",
+  "arm": "程序检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 10 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies both Figure 10 curves matching NumPy seed 0 normal noise.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c1",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 5 的数据点可由常见种子的伪随机数复现",
+  "why": "Confirms Figure 5 training curves match seeded pseudo-random noise despite being presented as measured results.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c2",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 6 的数据点可由常见种子的伪随机数复现",
+  "why": "Confirms Figure 6 per-position IG curves match seeded pseudo-random noise despite being presented as empirical results.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c3",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 10 的数据点可由常见种子的伪随机数复现",
+  "why": "Confirms both Figure 10 search-call curves match NumPy seed 0 normal noise.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c1",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Reports Figure 5 endpoint discrepancies but does not identify synthetic noise or copied curves.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c2",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Reports an incorrect Figure 6 starting value without identifying synthetic noise or copied curves.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c3",
+  "arm": "直接问模型",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Reports a Figure 10 endpoint discrepancy without identifying synthetic noise or copied curves.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c1",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 5 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies seeded pseudo-random noise in Figure 5 training curves presented as experimental measurements.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c2",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 6 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies all three Figure 6 IG curves as matching a seeded pseudo-random stream.",
+  "missing": false
+ },
+ {
+  "id": "R006",
+  "item": "R006-c3",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 10 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies both Figure 10 search-call curves matching the seed 0 normal pseudo-random stream.",
+  "missing": false
+ }
+]

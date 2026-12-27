@@ -1,0 +1,13 @@
+import { S, api, busy, h, modal, toast, topbar, when, render } from './lib.js';
+
+export async function settings() {
+  const [P, A] = await Promise.all([api('/people'), api('/admin')]);
+  const link = async b => { const { token } = await api('/people/invite', b), u = `${location.origin}/#/invite/${token}`, i = h('input', { type: 'text', value: u, readOnly: true, onclick: e => e.target.select() });
+    modal(b.user_id ? '重设密码链接' : '邀请链接', h('div.col', h('p.sub', b.user_id ? '发给本人，2 天内有效，只能用一次。' : '发给要加入的人，7 天内有效，只能用一次。'), i), close => h('button.btn.pri', { type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(u); } catch { i.select(); document.execCommand('copy'); } toast('已复制'); close(); } }, '复制链接')); };
+  const edit = (p, b) => api('/people/' + p.id, b).then(settings, e => toast(e.message, true));
+  render(topbar('settings'), h('main.page', h('div.row.wrap', h('h1.grow', '成员'), h('button.btn', { onclick: e => busy(e.target, () => link({ role: 'advisor' })) }, '邀请导师'), h('button.btn.pri', { onclick: e => busy(e.target, () => link({ role: 'member' })) }, '邀请学生')),
+    h('div.card', { style: 'margin-top:1.2rem;overflow-x:auto' }, h('table.t', h('tr', ['姓名', '用户名', '身份', '加入时间', ''].map(x => h('th', x))), P.map(p => h('tr', { style: p.active ? '' : 'opacity:.5' }, h('td', p.name, p.admin ? h('span.sub.small', '　管理员') : ''), h('td.sub', p.login), h('td', h('select', { style: 'width:auto', 'aria-label': p.name + ' 的身份', onchange: e => edit(p, { role: e.target.value }) }, [['member', '学生'], ['advisor', '导师']].map(([v, z]) => h('option', { value: v, selected: p.role === v }, z)))), h('td.sub.num', when(p.created).slice(0, 10)),
+      h('td', { style: 'text-align:right;white-space:nowrap' }, h('button.btn.quiet.sm', { onclick: e => busy(e.target, () => link({ user_id: p.id })) }, '重设密码'), p.id !== S.me.id && h('button.btn.quiet.sm', { onclick: () => edit(p, { active: p.active ? 0 : 1 }) }, p.active ? '停用' : '恢复')))))),
+    h('h2', { style: 'margin:2.4rem 0 .7rem' }, '误报反馈'), h('div.card', { style: 'overflow-x:auto' }, A.feedback.length ? h('table.t', h('tr', ['问题', '检查项', '反馈'].map(x => h('th', x))), A.feedback.map(f => h('tr', h('td', f.title, h('div.sub.small', f.paper)), h('td.mono', f.check), h('td', f.note || '（没有写原因）', h('div.sub.small', `${f.who}，${when(f.ts)}`))))) : h('div.empty', { style: 'padding:2rem' }, '还没有人反馈误报。')),
+    h('h2', { style: 'margin:2.4rem 0 .7rem' }, '运行情况'), h('div.card', { style: 'padding:1rem 1.2rem' }, h('p', `AI 审读：${A.llm || '未启用'}${A.llm_model ? '（' + A.llm_model + '）' : ''}`), h('p', `同时审核 ${A.workers} 篇，队列中 ${A.queue} 篇`), h('p.sub', '数据目录 ', h('span.mono', A.data)))));
+}

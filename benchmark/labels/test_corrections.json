@@ -1,0 +1,68 @@
+[
+ {
+  "iid": "R006-1",
+  "action": "replaced",
+  "reason": "论文版本与举报针对的版本不同，原答案描述的是图号出入；改为本版本实际对应的图 5、6、10",
+  "old_desc": "GRPO is cited as [1], but reference [1] in the paper is Self-RAG (Asai et al.), not GRPO; GRPO is [26]."
+ },
+ {
+  "iid": "R006-2",
+  "action": "replaced",
+  "reason": "论文版本与举报针对的版本不同，原答案描述的是图号出入；改为本版本实际对应的图 5、6、10",
+  "old_desc": "Figure 3 is described as a training-dynamics plot with 8 synthetic curves at p. 8; in the paper, Figure 3 is 'Comparison of counterfactual baseline designs across seven benchmarks' (p. 9), not training dynamics."
+ },
+ {
+  "iid": "R006-3",
+  "action": "replaced",
+  "reason": "论文版本与举报针对的版本不同，原答案描述的是图号出入；改为本版本实际对应的图 5、6、10",
+  "old_desc": "Figure 9 is described as an Appendix lambda search-avoidance training-dynamics plot at p. 26; in the paper, Figure 9 is the all-failure batch case study (p. 15), not lambda search avoidance."
+ },
+ {
+  "iid": "R006-4",
+  "action": "replaced",
+  "reason": "论文版本与举报针对的版本不同，原答案描述的是图号出入；改为本版本实际对应的图 5、6、10",
+  "old_desc": "Figure 11 is described as a per-position IG separation plot with 3 curves over 200 steps at p. 28; in the paper, Figure 11 is 'Average EM at step 200 across four Qwen2.5 model sizes' (p. 22), not per-position IG."
+ },
+ {
+  "iid": "R006-5",
+  "action": "replaced",
+  "reason": "论文版本与举报针对的版本不同，原答案描述的是图号出入；改为本版本实际对应的图 5、6、10",
+  "old_desc": "The annotation claims 13 training curves (2,090 vertices) across Figures 3, 9, and 11 match synthetic np.random.seed patterns; those figures are not the described training-dynamics curves, so the 13-curve/2,090-vertex count is unsupported."
+ },
+ {
+  "iid": "R038-1",
+  "action": "removed",
+  "reason": "需要与另一篇论文已发表的表格对比，单篇 PDF 无法判断",
+  "old_desc": "Offset-derived result tables: main Tables 1-2 (p. 7) repeat the offset pattern against AdaMerging's published non-private merging rows. Table 1's 'DP + Task Arithmetic' is AdaMerging's non-private ViT-B/32 row minus exactly 10 or 20 on all 8/8 tasks; Task Arithmetic and TIES-Merging differ by exactly 10, 20, or 30 in 6 of 8 tasks each; TIES-Merging leaves GTSRB unchanged at 72.1."
+ },
+ {
+  "iid": "R038-2",
+  "action": "removed",
+  "reason": "答案没有指出具体错误",
+  "old_desc": "Table 4 is listed with Tables 1, 2, and Appendix Table 12 as showing DP-merging baseline rows that are compared with published non-private merging tables."
+ },
+ {
+  "iid": "R060-1",
+  "action": "removed",
+  "reason": "需要与另一篇投稿的曲线对比，单篇 PDF 无法判断",
+  "old_desc": "Figure 3(a,c) (Local SOAP) supplies the same four ViT-Tiny/CIFAR-100 drift and accuracy curves shown as #7985 Figure 1(c,d) (Local GaLore); neither figure is marked illustrative."
+ },
+ {
+  "iid": "R060-2",
+  "action": "removed",
+  "reason": "需要与另一篇投稿的曲线对比，单篇 PDF 无法判断",
+  "old_desc": "In #7985 Fig. 1(c), all four drift curves from Figure 3(a) (y-axis 0–45) are divided by 44.9 to fit y-axis 0–1; the annotation reports non-IID r=0.994–0.998, wiggle r=0.88–0.95 vs control 0.29."
+ },
+ {
+  "iid": "R060-3",
+  "action": "removed",
+  "reason": "需要与另一篇投稿的曲线对比，单篇 PDF 无法判断",
+  "old_desc": "In #7985 Fig. 1(d), the 200-round accuracy curves are squeezed onto 150 rounds, with r ≥ 0.9996 and a 43.9% peak at round 119 mapped to round 89."
+ },
+ {
+  "iid": "R060-4",
+  "action": "removed",
+  "reason": "需要与另一篇投稿的曲线对比，单篇 PDF 无法判断",
+  "old_desc": "The same curves are captioned in #7981 as SOAP spectral-norm preconditioner drift and in #7985 as GaLore projection-matrix fragmentation."
+ }
+]

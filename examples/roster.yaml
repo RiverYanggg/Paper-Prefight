@@ -1,0 +1,5 @@
+# 组内成员名册。配置到 preflight.yaml 的 roster: 后，签名与放行必须带对应 SSH 私钥的签名。
+# key 为各人 ~/.ssh/id_ed25519.pub 的内容（只放公钥）。建议由导师维护，放在成员只读的共享目录。
+members:
+  - {name: 导师姓名, role: [advisor, auditor], key: "ssh-ed25519 AAAA..."}
+  - {name: 学生姓名, role: first_author, key: "ssh-ed25519 AAAA..."}

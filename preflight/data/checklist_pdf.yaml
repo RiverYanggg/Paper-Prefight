@@ -1,0 +1,43 @@
+# 只审 PDF 阶段的一作自查清单：系统看不到代码和数据，这里由一作确认并承担责任。
+# level: L0 红线（必须为“是”） / L1 规范（“是”，或“不适用”+理由） / L2 重点论文加选
+version: 1
+scope: pdf
+tiers:
+  quick: {name: 草稿自查, levels: [L0]}
+  standard: {name: 标准投稿, levels: [L0, L1]}
+  full: {name: 重点论文, levels: [L0, L1, L2]}
+sections:
+  - id: A
+    name: 原始数据与归档
+    items:
+      - {id: A1, level: L0, text: 论文里每张图、每个表的原始实验数据都在，并已只读归档, evidence: 归档位置（服务器路径或网盘链接）}
+      - {id: A2, level: L0, text: 没有遗留的模拟数据或占位数据；确有仿真的，论文中已明确标注, auto: [randomness, text.placeholder]}
+      - {id: A3, level: L0, text: 没有为了结果好看而剔除样本、失败的运行或随机种子；所有排除标准都写进了论文}
+      - {id: A4, level: L2, text: 至少一位合作者独立打开过原始数据，抽查了 3 个以上数字, evidence: 抽查人和抽查的数字}
+  - id: B
+    name: 图表与文字原创
+    items:
+      - {id: B1, level: L0, text: 没有未说明的图片复用、裁剪、翻转、拼接，也没有误贴其他实验或其他论文的图, auto: [figure.duplicate, figure.agent, randomness.shared_noise, logic.figure_review]}
+      - {id: B2, level: L0, text: 实验结果图全部由真实数据生成，没有用 AI 生成或修改, auto: [figure.metadata, figure.garbled_text, randomness.prng_figure]}
+      - {id: B3, level: L1, text: 全文已用正式查重工具检查，引用他人文字都注明了出处, evidence: 查重工具和相似度, auto: [text.tortured]}
+  - id: C
+    name: 代码与复现
+    items:
+      - {id: C1, level: L0, text: 产生论文结果的代码已归档到固定版本, evidence: 仓库地址和 commit}
+      - {id: C2, level: L0, text: 核心图表和指标能用脚本从原始日志重新生成，没有手工改表, auto: [numeric]}
+      - {id: C3, level: L0, text: 没有数据泄露：没有用测试集做归一化、选特征、调参或挑模型}
+      - {id: C4, level: L1, text: 论文写的方法、超参数、种子数和误差棒含义，与代码实际执行的一致, auto: [logic.consistency]}
+      - {id: C6, level: L0, text: 摘要、正文、图表、附录里的数字、实验设置和结论互相一致；提升幅度、平均值和合计都重新算过, auto: [logic, numeric.agent, numeric.table_mean, numeric.abstract_trace]}
+      - {id: C5, level: L2, text: 组内另一位同学按说明独立复现过至少一个主要结果, evidence: 复现人和结果}
+  - id: D
+    name: AI 使用与数据安全
+    items:
+      - {id: D1, level: L0, text: 下方 AI 参与环节已如实勾选；AI 参与过的核心代码、数据和文字，我都逐项复核过, auto: [text.llm_residue, text.agent, text.ai_disclosure]}
+      - {id: D2, level: L0, text: 每条参考文献我都确认真实存在、内容支持文中的说法，且没有误引已撤稿论文, auto: [citation]}
+      - {id: D3, level: L0, text: 没有把保密数据、他人未公开的稿件或个人隐私上传给未经许可的 AI 服务}
+      - {id: D4, level: L1, text: 已按目标会议或期刊的政策写明 AI 使用情况, auto: [text.ai_disclosure]}
+  - id: E
+    name: 投稿确认
+    items:
+      - {id: E1, level: L1, text: 所有作者都有实质贡献，看过这一版并同意投稿}
+ai_stages: [文献检索, 想法讨论, 代码编写, 自动跑实验, 数据分析, 作图脚本, 示意图生成, 初稿写作, 润色翻译, 公式推导, 整理参考文献, 投稿前检查, 未使用 AI]

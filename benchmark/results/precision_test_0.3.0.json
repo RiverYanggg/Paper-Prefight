@@ -1,0 +1,902 @@
+[
+ {
+  "id": "R004",
+  "check": "numeric.agent",
+  "severity": "MEDIUM",
+  "title": "数据异常：Table 9 SEED-KD-Sparse 行 D2–D4 下游指标与 Table 2 Logit-KD 行逐格相同（含标准差）",
+  "location": "p.17",
+  "verdict": "correct",
+  "why": "All six D2–D4 downstream means and standard deviations match exactly despite different D1 and MLM results. Appendix F describes distinct training procedures without explaining this duplication."
+ },
+ {
+  "id": "R030",
+  "check": "citation.agent",
+  "severity": "MEDIUM",
+  "title": "参考文献问题：表 3 标题把 Lightspeed 标成 [12]（[12] 是 ScanNet），正文同一数据集用 [62]",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Table 3 cites Lightspeed as [12], while Section 4.2.2 cites [62] for the same dataset. The citation inconsistency is directly visible and warrants correction."
+ },
+ {
+  "id": "R001",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：附录 B 称翻译网络为 3-hidden-layer，与 16M/21M 参数量及 C.6 的 2 隐藏层结构矛盾",
+  "location": "p.14",
+  "verdict": "correct",
+  "why": "C.6 explicitly shows two hidden layers per MLP. Translation weights alone total 15.73M/20.97M, whereas three hidden layers require 24.12M/29.36M, exceeding reported totals."
+ },
+ {
+  "id": "R008",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：表 6 中 Uni-Gauss τ′=0.2 的 RSNA Lin. Seg. 10% 为 48.8±0.1，与表 3/4/5 的 48.5 矛盾",
+  "location": "p.15",
+  "verdict": "correct",
+  "why": "Tables 3–5 report 48.5, while Table 6 reports 48.8±0.1 for the same configuration. The unexplained 0.3 discrepancy exceeds the confidence interval. Copying remains speculative."
+ },
+ {
+  "id": "R058",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "合计/平均/样本数不符：表 2 “Total” token 行与上方 Input/Reasoning/Output 各行的加总不符",
+  "location": "p.9",
+  "verdict": "wrong",
+  "why": "Table 2 reports per-run medians across questions. Medians are not additive, so even the extrema of run-level medians need not satisfy the claimed bounds."
+ },
+ {
+  "id": "R002",
+  "check": "numeric.row_reuse",
+  "severity": "MEDIUM",
+  "title": "不同名称的 1 对结果行数值完全相同",
+  "location": "p.5 Table 2 与 p.17 Table 12",
+  "verdict": "cannot_tell",
+  "why": "表2的六项数值与报警一致，但未提供第17页，无法独立核实“all”行及其表注，或判断不同训练策略是否复用了结果。"
+ },
+ {
+  "id": "R048",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "结论缺少数据支撑：序贯实验正文称“two baselines”，表 3 中只有一个基线 LASER",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Table 3 supports a 59.0% relative improvement over LASER alone. Table 4 explicitly excludes PF-net from filtering, leaving the second baseline unsupported."
+ },
+ {
+  "id": "R005",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：Table II 的 ULB 行 Accuracy 98.5% 与 ULB 0.172% 正类率及 Precision/Recall 不相容",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "At ULB’s original prevalence, the reported precision and recall imply 99.969% accuracy. Achieving 98.5% requires approximately 8.44% prevalence, which the paper does not explain."
+ },
+ {
+  "id": "R061",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：§5.4 把 +0.125 称为“canonical Statins effect size”，与全文的 canonical 值 +0.096 直接矛盾",
+  "location": "p.11",
+  "verdict": "wrong",
+  "why": "Table 10 explicitly distinguishes the canonical single-run estimate (+0.125) from the seven-run mean (+0.096). Section 5.4 appropriately uses the single-run estimate for power analysis."
+ },
+ {
+  "id": "R053",
+  "check": "logic.agent",
+  "severity": "HIGH",
+  "title": "文字结论与数据相反：结论/引言称在≥2倍码率基线上全面胜出，但SAC与FlexiCodec的WER更低",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "The conclusion overgeneralizes. SAC (2.625× bitrate) and FlexiCodec (3.2×) achieve lower WER on both subsets. ClariCodec outperforms only some higher-bitrate baselines."
+ },
+ {
+  "id": "R043",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "合计/平均/样本数不符：Porto Seguro 声称选 7 个离散特征，但正文只列出 6 个",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "Porto Seguro lists only six discrete features despite claiming seven. The discretized prediction is explicitly an additional calibration feature. Avazu correctly lists seven."
+ },
+ {
+  "id": "R016",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：附录 E.1 把分数集装问题 FP 定义成 conv(Q(H)) 上的最大化，与式 (8) 的松弛定义矛盾且会退化为 IP",
+  "location": "p.29",
+  "verdict": "correct",
+  "why": "Maximizing a linear objective over conv(Q(H)) yields IP. Equation (8) instead gives FP=3/2 versus IP=1 for the unit-weight triangle, confirming the inconsistency."
+ },
+ {
+  "id": "R030",
+  "check": "citation.agent",
+  "severity": "MEDIUM",
+  "title": "参考文献问题：两处把 CoTracker3 引成 [33]（[33] 是 CoTracker，CoTracker3 应为 [32]）",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Page 4 cites CoTracker3 as [33], whereas page 5 cites it as [32], confirming a citation inconsistency. The reported page 8 occurrence cannot be independently verified."
+ },
+ {
+  "id": "R011",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图5图注称 Domain×Tier 热图并给出0.50/1.00等数值，实际图不是热图，相关数值全文无有效出处",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "Figure 5 duplicates Figure 6’s FinanceBench panels and contains no Domain × Tier heatmap or medical scores. Their absence elsewhere cannot be verified from these pages."
+ },
+ {
+  "id": "R011",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图2图注称三领域对比，实际图是 FinanceBench 三联图，不含领域数据",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Figure 2 displays FinanceBench overall quality, question-type scores, and latency versus quality. Only Table 3 provides the financial, legal, and medical domain comparison claimed in the caption."
+ },
+ {
+  "id": "R013",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：4.2 节“从 100% 到 50% 差距增幅在 CC-FGSBIR 更大”的结论与表 1 相反",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "CL-SBIR’s mAP ratio increases from 2.02 to 3.00 (+48%), versus CC-FGSBIR’s Acc.@1 ratio from 1.37 to 1.86 (+36%), contradicting the stated conclusion."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Corollary 2 把交叉熵的∆写成 I(n;y|x)，正确应为 I(n;y|s)；按 x=(s,n) 该量恒为 0",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Since x=(s,n), I(n;y|x)=0 identically. The expected KL divergence equals I(n;y|s). Both pages repeat the incorrect conditioning, invalidating the claimed positive lower bound."
+ },
+ {
+  "id": "R055",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Lemma 1 证明用下取整定义 d_i*，却推出相反方向的不等式 2^{-d_i*} ≤ s_i/2",
+  "location": "p.15",
+  "verdict": "wrong",
+  "why": "第15页式(9)明确使用上取整⌈log₂(2/sᵢ)⌉，因此2⁻ᵈⁱ*≤sᵢ/2成立。sᵢ=0.3时深度为3，区间长度0.125≤0.15。"
+ },
+ {
+  "id": "R040",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：表 I 表题对 p 值比较基准的两句话互相矛盾，且与图 1 注释及正文的 GVQ vs 无通信报告不一致",
+  "location": "p.3",
+  "verdict": "correct",
+  "why": "Table I identifies conflicting comparison baselines, while Figure 1 specifies GVQ. Assuming independent samples and reported standard deviations, Full Communication versus GVQ gives t≈2.51, p≈0.025."
+ },
+ {
+  "id": "R027",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：附录 Eq (50) 第二项分母仍含 u_t，重复计入 p(u_t)，与下方 G 定义和 Eq (51)/Eq (25) 矛盾",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "Eq. (50) retains the joint density after extracting p(u_t), double-counting the control prior. Its second denominator should condition on u_t, consistent with G and Eq. (51)."
+ },
+ {
+  "id": "R049",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Appendix A 的敏感数据/敏感度定义中 (ri, pi) 与 PA⊆P×R 的元素顺序相反，且 ¬authi(d) 误用会话下标 i",
+  "location": "p.12",
+  "verdict": "correct",
+  "why": "The tuple order contradicts PA ⊆ P × R. The session-indexed authorization predicate also lacks an explicit definition over individual permission assignments, making the sensitivity calculation ambiguous."
+ },
+ {
+  "id": "R038",
+  "check": "numeric.row_reuse",
+  "severity": "HIGH",
+  "title": "1 对行之间逐格相差整数（小数位相同）",
+  "location": "p.16 Table 10 与 p.18 Table 11",
+  "verdict": "correct",
+  "why": "All eight task differences are exactly 10, 30, 16, 27, 34, 36, 23, and 36. Identical decimal digits across unrelated benchmarks warrant verification, though coincidence remains possible."
+ },
+ {
+  "id": "R033",
+  "check": "citation.verify",
+  "severity": "MEDIUM",
+  "title": "题名真实，但作者名单有出入：Towards open world object detection",
+  "location": "参考文献 [20] (p.11)",
+  "verdict": "correct",
+  "why": "Page 11 incorrectly lists Pal and Rajanala instead of Salman Khan and Fahad Shahbaz Khan for Towards Open World Object Detection (arXiv:2103.02603)."
+ },
+ {
+  "id": "R035",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：正文引用Figure 5子图编号与图注不一致（5d应为5c，5e应为5d）",
+  "location": "p.12",
+  "verdict": "correct",
+  "why": "Figure 5 labels linear WRMSE as (c) and nonlinear WRMSE as (d). Pages 12 and 14 incorrectly cite (d) and nonexistent (e), respectively."
+ },
+ {
+  "id": "R041",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：同一模型 ViT-H/14（JFT-300M，14 epochs）在表 5 与表 6 中 6 项指标有 5 项数值不同",
+  "location": "p.15",
+  "verdict": "correct",
+  "why": "Five of six ViT-H/14 metrics differ by 0.03–0.45 percentage points. Other corresponding ViT models match exactly. The supplied pages do not explain these discrepancies."
+ },
+ {
+  "id": "R061",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：Table 9 规范 Statins 行的 SD=0.067 无法由 Table 2 的 35 个 per-fold gaps 复现（重算为 0.064）",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Table 2’s 35 gaps yield sample SD 0.06412 and population SD 0.06320. Neither reproduces Table 9’s 0.067, even allowing for rounding."
+ },
+ {
+  "id": "R016",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：附录 C.1 引理 C.4 的 p 距离算错：边 {i,j} 的分项应为 deg_i+deg_j−2（得 (2n−2)^{1/p}），不是 deg_i+deg_j−1",
+  "location": "p.25",
+  "verdict": "correct",
+  "why": "The shared edge contributes twice to the degree sum but zero to the distance. Thus the distance is (2n−2)^(1/p), and the stated scaling gives strictly less than 2ε."
+ },
+ {
+  "id": "R036",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：正文称 SNE-RoadSeg+ 在精度和效率上都优于所有方法，但 AP 低于 SNE-RoadSeg 和 PLARD",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "SNE-RoadSeg+ leads in MaxF and runtime, but its AP ranks third, trailing SNE-RoadSeg and PLARD by 0.09 and 0.05 percentage points. The accuracy claim needs qualification."
+ },
+ {
+  "id": "R036",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：补充材料把平面方程中的 d 定义成“q 到 S 的距离”，但 q 在 S 上",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "q lies on S, so its distance to S is zero. The plane offset d = −n·q is generally nonzero, and equation (8) divides by d."
+ },
+ {
+  "id": "R040",
+  "check": "logic.agent",
+  "severity": "HIGH",
+  "title": "数字前后矛盾：摘要/结论/图2图注的 41.4% 带宽降低与 V.A 的 71.4% 及表 I 数据矛盾",
+  "location": "p.1",
+  "verdict": "correct",
+  "why": "The reduction is (2800−800)/2800 = 71.43%, matching Section V.A. Figure 2 explicitly reports 41.4% for those same values, contradicting the arithmetic."
+ },
+ {
+  "id": "R005",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：V.C 称 GNN 的 CV PR-AUC 在单模型中最高，但 LSTM 0.6586 更高",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "LSTM’s CV PR-AUC (0.6586) exceeds GNN’s (0.6194) by 0.0392, directly contradicting the claim that GNN ranks highest among individual models."
+ },
+ {
+  "id": "R058",
+  "check": "numeric.agent",
+  "severity": "MEDIUM",
+  "title": "数据异常：图 7 三张热力图合计均为 505，且边际计数与表 3 三次运行的范围不一致",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "All three heatmaps total 505 instead of 510. Multiple marginal counts fall below Table 3’s reported minima, and the paper provides no explanation."
+ },
+ {
+  "id": "R029",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：Table 1 表注写 Precision，但表中列是 Density 与 Coverage",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Table 1 reports Density and Coverage, but its caption twice mentions Precision and omits Coverage. This discrepancy requires correction or clarification."
+ },
+ {
+  "id": "R011",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图1图注和§4.2称按复杂度分层，实际图是 FinanceBench 总览、题型和延迟散点",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Figure 1 shows three FinanceBench panels covering overall quality, question types, and latency versus quality. Neither tier-specific scores nor recall appear, contradicting the caption and §4.2."
+ },
+ {
+  "id": "R040",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "统计错误：8 个随机种子、d=0.8、α=0.01 的功效不可能超过 0.95，论文的功效分析结论不成立",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "With eight observations per group, d=0.8 and two-sided α=0.01, noncentral t-test power is approximately 0.12, far below the claimed 0.95."
+ },
+ {
+  "id": "R018",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：“Valid models 准确率随覆盖率降低单调上升”与表1中 Gemini 2.5 Pro、Gemini 3 Flash 的Δ值相反",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Six of fourteen Valid models violate monotonicity. Gemini 2.5 Pro accuracy declines from .950 to .946 to .943 as coverage decreases from 80% to 50%."
+ },
+ {
+  "id": "R024",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：附录C.6称“长度≥T的括号都消失”，与 g=𝔏/𝔏^T 是 class T 幂零李代数矛盾（应为长度≥T+1）",
+  "location": "p.24",
+  "verdict": "correct",
+  "why": "Class T requires brackets of length T+1 and above to vanish. Killing length T gives class at most T−1, contradicting the stated class and Witt’s formula."
+ },
+ {
+  "id": "R039",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "统计错误：Table 2/Figure 3 图注称“nearly all models”显著下降，但摘要只说 10 个模型 CI 不重叠且图中大量 CI 重叠",
+  "location": "p.14",
+  "verdict": "correct",
+  "why": "Only 18 of 21 models show declines. Overlapping intervals do not preclude significance, but no reported statistical tests substantiate significant declines for nearly all models."
+ },
+ {
+  "id": "R042",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：式(38) 括号位置错误：λ/ρ² 只乘了 D(E(x0))，−x0 落在括号外",
+  "location": "p.11",
+  "verdict": "correct",
+  "why": "式(38)确实在D(E(x₀))后提前闭合方括号，且−x₀后又有未配对的右括号，导致−λ/ρ²未作用于整个重构残差。"
+ },
+ {
+  "id": "R030",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：正文所引 Ours-offl− (UniDepthV2) 的 18.7 AJ / 27.4 APD3D 与表 1 该行 17.7 / 26.0 不符",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "Table 1 reports 17.7 AJ and 26.0 APD3D for Ours-offl− with UniDepthV2, contradicting page 7’s 18.7 and 27.4. The claimed improvement is overstated."
+ },
+ {
+  "id": "R050",
+  "check": "figure.duplicate",
+  "severity": "MEDIUM",
+  "title": "p.8 Figure 4 有 4 对图像重复",
+  "location": "p.8 Figure 4",
+  "verdict": "wrong",
+  "why": "Figure 4 shows successive frames from two videos. Shared backgrounds and local feature matches are expected, while visible changes in subjects’ poses undermine the duplication claim."
+ },
+ {
+  "id": "R060",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "其他：C.2 节“we impose the following global-centered noise condition:”之后没有给出该条件",
+  "location": "p.16",
+  "verdict": "correct",
+  "why": "C.2 ends with a colon promising the condition. C.3 begins immediately and assumes only locally centered stochastic variance, leaving the promised global-centered condition unstated."
+ },
+ {
+  "id": "R057",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "合计/平均/样本数不符：UCI Residential Building 划分后的样本数之和为 373，与全文所称的 372 个样本不符",
+  "location": "p.39",
+  "verdict": "correct",
+  "why": "Page 39 states 372 instances, but the reported split sizes sum to 100 + 100 + 173 = 373, exceeding the stated total by one."
+ },
+ {
+  "id": "R009",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：Table 5 的 Intra/Inter 勾选与 §4.3 正文、表格标题及方法描述相反（疑似两行对调）",
+  "location": "p.6",
+  "verdict": "wrong",
+  "why": "The page image clearly shows Inter-only checked for 65 s and Intra-only for 103 s. The reported 20.39% time and 9.52% memory reductions are correct."
+ },
+ {
+  "id": "R004",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：Tweet stream 训练步数正文写 4k 步、附录写 8,000 步，前后矛盾",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Section 4.1 specifies 4,000 steps per Tweet domain, while Appendix A specifies 8,000 per task. This twofold discrepancy remains unexplained and affects reproducibility."
+ },
+ {
+  "id": "R039",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：A.4 把原始数据集规模写成 262 题，与全文 522 题矛盾",
+  "location": "p.24",
+  "verdict": "correct",
+  "why": "A.4 reports 262 original questions, contradicting Sections 3.1, 3.3 and Table 1’s 522. No subset is explained. The binary proportions are 9.9% versus 5.0%."
+ },
+ {
+  "id": "R060",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：“FedPAC Sophia improves Fed-Sophia/FedPM under (IID/Dir-0.5/Dir-0.1)”在 Tiny-ImageNet IID 不成立",
+  "location": "p.27",
+  "verdict": "correct",
+  "why": "Table 12 shows Tiny-ImageNet IID accuracy of 49.30 for FedPAC Sophia, below Fed-Sophia by 0.56 and FedPM by 0.33 percentage points, contradicting the claimed improvement."
+ },
+ {
+  "id": "R035",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Eq. (18)及算法中的协方差传播写成 JᵀΣJ / FᵀΣF，与Eq. (17)的维度不匹配",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "Eq. (17) requires covariance JΣJᵀ + Σd. Eq. (18) reverses the transposes, making multiplication undefined when m ≠ n. The algorithms are not provided for verification."
+ },
+ {
+  "id": "R034",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：式(5)中 Σ=(1/2)I_d 与“得到标准高斯、L_t 退化为 B_t”不符",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Equation (5) gives ψ(ξ)=‖ξ‖²/4, corresponding to covariance I_d/2. Standard Brownian motion requires Σ=I_d."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：Table A1 题注“PMH produces the lowest drift at every noise level”不成立：T01 @0.20 时 B0 0.929 < PMH 0.935",
+  "location": "p.13",
+  "verdict": "correct",
+  "why": "At T01 σ=0.20, B0 has the lowest drift (0.929), beating PMH (0.935) by 0.006. Both the caption and bold formatting are incorrect."
+ },
+ {
+  "id": "R010",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：式(3)与式(4)(6)中 c 的变换顺序不一致，且 c 全文未定义",
+  "location": "p.3",
+  "verdict": "correct",
+  "why": "Equation (3) subtracts c before calibration, whereas (4) and (6) subtract it afterward. These are generally inequivalent, and the supplied pages never define c or its coordinate frame."
+ },
+ {
+  "id": "R058",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：是否做了人工验证前后矛盾：4.3 节称“without human validation”，局限性称“limited human validation was conducted”",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "Section 4.3 explicitly denies human validation, while Section 5 reports limited validation and cites 4.3. The authors should clarify what was manually checked and when."
+ },
+ {
+  "id": "R056",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：共适应结果被指向固定旋律的 Figure 4，实际应为 Figure 6a",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Figure 4 reports fixed-melody simulations. Figure 6(a) explicitly presents the melody jamming agent results, confirming that the co-adaptation paragraph cites the wrong figure."
+ },
+ {
+  "id": "R059",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：正文称最强标量臂完全停止输出</think>，但表8该臂 closed=0.61",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Table 8 confirms the strongest arm’s projection, accuracy, and 43% length increase. Its </think> emission rate fell from 95% to 61%, contradicting “stopped emitting altogether.”"
+ },
+ {
+  "id": "R005",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：V.C 称 GNN 的 CV AUC-ROC 在单模型中最高，但 LSTM 0.9183 更高",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "Table III reports LSTM CV AUC-ROC of 0.9183, exceeding GNN’s 0.9161 by 0.0022, contradicting the claim that GNN ranks highest among individual models."
+ },
+ {
+  "id": "R017",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：正文与 Code availability 把控制结果森林图（Figure 1）误称为 Figure 2",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Figure 1 plots Table 4’s control results, while Figure 2 shows sample mammograms. Section 3.1 clearly misreferences Figure 2, and the gate-panel script citation appears similarly outdated."
+ },
+ {
+  "id": "R045",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：∆I 的定义在正文与 Table 3 表注中相反（绝对增量 vs 相对增量）",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Section 4.4 defines ∆I as an absolute increase, while Table 3 explicitly defines it as relative. The reported values alone cannot resolve this inconsistency."
+ },
+ {
+  "id": "R059",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：边界加权 SFT 的 \"roughly one point per point / ~1:1\" 与其给出的 4/13 与 24/49 不符",
+  "location": "p.14",
+  "verdict": "correct",
+  "why": "The reported accuracy costs per percentage point of compression are 4/13 ≈ 0.31 and 24/49 ≈ 0.49, both substantially below the claimed 1:1 ratio."
+ },
+ {
+  "id": "R059",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：附录C 把 457 同时当作构造集与 held-out 样本",
+  "location": "p.16",
+  "verdict": "correct",
+  "why": "480−11−12=457 usable rollouts total. A nonempty construction split leaves fewer than 457 held-out rollouts, yet the paper explicitly reports all 457 as held out."
+ },
+ {
+  "id": "R023",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "合计/平均/样本数不符：表12 实际列出 39 个众包源模型，与正文“33 个模型 / 总计 65 / 423 条转移”不符",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Table 12 lists 26 Detectron and 13 VISSL models, totaling 39 rather than 33. The paper does not explain the six-model discrepancy."
+ },
+ {
+  "id": "R031",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：Gemma 426K的“Best redirect”被写成around 0.483，但附录D.1/D.4的最佳是at 0.986",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Page 4 calls 0.483 the best redirect across 136 pairs, but Appendix D.1 reports 0.986 for “at” in the same sweep, exceeding 0.483."
+ },
+ {
+  "id": "R051",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：结论中预报不确定度的精度写成 1.3%，与摘要、正文和表 I 的 1.8% 矛盾",
+  "location": "p.11",
+  "verdict": "correct",
+  "why": "Section IV-B reports 1.8% worst-case error, whereas the conclusion claims 1.3% for the same Monte Carlo validation, without explaining the discrepancy."
+ },
+ {
+  "id": "R038",
+  "check": "numeric.row_reuse",
+  "severity": "HIGH",
+  "title": "1 对行之间逐格相差整数（小数位相同）",
+  "location": "p.8 Table 2 与 p.18 Table 11",
+  "verdict": "correct",
+  "why": "All eight task scores differ by exactly 5, 24, 10, 21, 28, 29, 18, and 31. Table 10 repeats the decimal pattern, warranting explanation."
+ },
+ {
+  "id": "R018",
+  "check": "figure.agent",
+  "severity": "MEDIUM",
+  "title": "图像异常：图1把 Gemma 3 1B 画成 Invalid（红色），与表1和正文的 Indeterminate 分类矛盾",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Figure 1 colors Gemma 3 1B red (Invalid), contradicting Table 1 and pages 3 and 7. The figure shows four Invalid and two Indeterminate models instead of three each."
+ },
+ {
+  "id": "R032",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：附录稳态实验出现未介绍的第5个数据集 MBREAD",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Section 5.1 lists four datasets, but Appendix E.2, Table 4, and Figure 6 consistently include a fifth, MBREAD, without explaining its source, size, or dimensionality."
+ },
+ {
+  "id": "R039",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：A.4 把变体数据集规模写成 60 题，与全文 100 题矛盾",
+  "location": "p.24",
+  "verdict": "correct",
+  "why": "Section 3.2 specifies 37+63=100 variants, confirmed by Table 2. Appendix A.4 reports 60 without explaining a subset, making the binary proportion ambiguous (13.3% versus 8%)."
+ },
+ {
+  "id": "R021",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "其他：移动类查询路由到的 schema 字段前后不一致（observed_motion vs motion class）",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Figure 1 routes “the door that opens” to observed_motion, whereas Section II-E explicitly predicates the same query on fused motion_class. Equation 11 distinguishes these fields."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：主结果所用默认 σ_train 写成 0.1，而 Table 3/Table A15 又把 0.12 标为 default，且两套 σ=0.12 行数值不同",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "Main experiments specify σ=0.10, while Table 3 and Appendix call 0.12 default. Tables 3 and A15 differ by 0.23 and 0.41 percentage points without explanation."
+ },
+ {
+  "id": "R043",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：E_bias 定义式(15)绝对值在期望外，估计式(16)却把绝对值放在平均内",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "Equation (15) defines absolute bias, whereas Equation (16) estimates mean absolute error. They generally differ because positive and negative deviations cancel only in Equation (15)."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：Table A15 题注“Clean accuracy is stable (≤0.05 pp variation)”与表不符：四行极差 0.56 pp",
+  "location": "p.29",
+  "verdict": "correct",
+  "why": "The Clean accuracy range is 81.36−80.80=0.56 pp, exceeding the caption’s stated maximum variation of 0.05 pp."
+ },
+ {
+  "id": "R047",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图 1 图注的 Stage 1/Stage 2 与 §III.C 的三阶段训练命名冲突",
+  "location": "p.4",
+  "verdict": "wrong",
+  "why": "图1明确将三阶段对比训练嵌套在整体流程的第二阶段。两套编号描述不同层级，Track 4/3也分别标明对应模块，逻辑并不冲突。"
+ },
+ {
+  "id": "R003",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：表 1 中 GraphGen 的复杂度 O(n) 与 §3.2.6 的 O(|E|)、§4.3 的\"线性于边数\"不一致",
+  "location": "p.1",
+  "verdict": "correct",
+  "why": "Table 1 reports O(n), but page 6 establishes O(m) for both modeling and generation. Without a sparsity assumption, m can be Θ(n²)."
+ },
+ {
+  "id": "R004",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：Appendix F 称稀疏蒸馏 “decreased and does not outperform ER”，但 Logit-KD-Sparse 在 4/8 列高于 ER 且 D4 高于原 Logit-KD",
+  "location": "p.15",
+  "verdict": "correct",
+  "why": "Logit-KD-Sparse beats ER on 4/8 tasks and averages 79.64 versus 79.05 for both ER and original Logit-KD. The blanket conclusion needs qualification."
+ },
+ {
+  "id": "R031",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：Figure 2/3与第9页称Llama“4 prompts across 3 rhyme groups”，但面板与E.3为4个rhyme group（-ee、-ore、-oo、-at）",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "Figure 2 panels and page 8 explicitly identify four distinct rhyme groups (-ee, -ore, -oo, -at), contradicting the three groups reported in Figure 2’s caption and page 9."
+ },
+ {
+  "id": "R049",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "合计/平均/样本数不符：Table 8 中 Grok-2 的 Name 行三项之和仅 92.30%，与其余行 100% 及 Table 3 的 0.981% 手动评分不符",
+  "location": "p.17",
+  "verdict": "cannot_tell",
+  "why": "The 7.70% gap is real, but feature sample sizes are unspecified. Table 8 omits Role, and other models also have gaps, invalidating the checker’s denominator assumptions."
+ },
+ {
+  "id": "R033",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：消融文字自相矛盾：先说 No.3 降幅最大，后说 No.4 影响最大，表中 No.4 降幅确实最大",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Table 4 confirms No. 4 causes the largest drops (8.9 and 8.2), exceeding No. 3 (7.7 and 5.9). The text contradictorily describes both as largest."
+ },
+ {
+  "id": "R039",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：Figure 3 的模型清单与 Table 2 不一致：多出 DeepSeek-R1-Distill-Llama-70B，缺少 Gemma-2B/7B-Instruct",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Figure 3 lists 20 models versus Table 2’s 21, omits both Gemma-Instruct models, includes an additional DeepSeek-R1-Distill-Llama variant, and labels Mistral versions differently."
+ },
+ {
+  "id": "R029",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Eq 15 符号错误：Eq 14 方括号是 −L_ELBO，不应等于 +∇L_ELBO",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Under the stated Eq. 6 definition, Eq. 14 equals the negative ELBO gradient. Eq. 15 therefore omits a minus sign."
+ },
+ {
+  "id": "R042",
+  "check": "logic.agent",
+  "severity": "HIGH",
+  "title": "文字结论与数据相反：表1 中 Ours 的 Inpainting LPIPS=0.184 与正文“PSNR 和 LPIPS 相当”的结论矛盾",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Inpainting LPIPS is 2.24× PSLD’s and 2.33× RLSD’s. Lower is better, so the unqualified claim of comparable LPIPS obscures substantial underperformance despite superior super-resolution results."
+ },
+ {
+  "id": "R028",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：Table 4 中 Wu et al. (T=3k) 的两个区间平均 gap 与表内逐实例值及总平均不符",
+  "location": "p.17",
+  "verdict": "correct",
+  "why": "The two interval means recompute to 16.37% and 20.31%, contradicting 9.69% and 12.76%. The individual values correctly yield the reported overall mean of 15.56%."
+ },
+ {
+  "id": "R016",
+  "check": "citation.agent",
+  "severity": "MEDIUM",
+  "title": "参考文献问题：参考文献中 \"Graham, F. C., Cleve, R., and Dagum, P. (1993)\" 与 Chung et al. (1993) 是同一篇论文（作者、题名、卷期页码全同），第一作者错误且重复列出",
+  "location": "p.10",
+  "verdict": "correct",
+  "why": "Both entries share the title, coauthors, year, journal, volume, and pages. They clearly duplicate one publication under inconsistent first-author names."
+ },
+ {
+  "id": "R011",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：FinanceBench 题量前后矛盾：§2.4写10,231题，摘要/§1/§3.5/§6写150题",
+  "location": "p.4",
+  "verdict": "wrong",
+  "why": "The 10,231 original questions and 150 publicly available questions are compatible. Section 3.5 explicitly distinguishes the public benchmark from the 50-question evaluation sample."
+ },
+ {
+  "id": "R039",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：Table 1 中 Claude-3.5 Sonnet 的百分比 15.96% 与 83/522 不符",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "83/522 × 100 = 15.9004%, which rounds to 15.90%. Table 1 incorrectly reports 15.96%, a discrepancy that rounding cannot explain."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：Pert-A“synonym paraphrase drift”在两处相差 76.9% 与 26.0%：§7.8/Fig A4(b) 为 4.38→1.01，Table A3/Fig A4(a) 为 0.641→0.474",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Raw CLS displacement decreases 76.9%, while Table A3’s Pert-A TDI decreases approximately 26.1%. The paper does not adequately distinguish these metrics despite calling both paraphrase drift."
+ },
+ {
+  "id": "R035",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：实验变差函数所用实现数量正文前后为60与100个不一致",
+  "location": "p.26",
+  "verdict": "correct",
+  "why": "第26页正文和图10图注均写60个实现，第27页正文却写100个TI样本，未解释同一变差函数分析的样本数差异。"
+ },
+ {
+  "id": "R019",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：ImageNet+-Small 生成时间“约为 FKD (200 samples) 的一半”与表 9 的 551 vs 904 GPUh 不符",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Table 9 gives 551/904 = 60.95%, whereas half would be 452 GPUh. The text overstates the generation-time savings by approximately 11 percentage points."
+ },
+ {
+  "id": "R030",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：正文称相机位姿“与 MegaSAM 相当（on par）”，但表 3 中 MegaSAM 在 Lightspeed 与 Sintel 上明显更好",
+  "location": "p.8",
+  "verdict": "correct",
+  "why": "Ours wins all TUM metrics but loses two Lightspeed metrics and has 2.35×, 3.38×, and 4.8× MegaSAM’s Sintel errors. Unqualified parity is misleading."
+ },
+ {
+  "id": "R029",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：Algorithm 1 的 ϕ 更新方向与 L_AR/L_AF 的散度定义相反",
+  "location": "p.6",
+  "verdict": "cannot_tell",
+  "why": "Algorithm 1 indeed uses gradient ascent, but Equations 11, 12, 15 and 16 are absent, preventing independent verification of the objectives’ sign conventions."
+ },
+ {
+  "id": "R048",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：式(3)观测模型的条件概率方向写反：p(s_t|o_t) 应为 p(o_t|s_t)",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Equation (3) reverses the observation likelihood explicitly labeled p(o_t|s_t) in Figures 1–2. A posterior additionally requires a prior and normalization."
+ },
+ {
+  "id": "R034",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：SDE(4)的布朗系数为 Σ1 时，symbol 中的 Σ(w) 应为 Σ1Σ1ᵀ，而非 2Σ1(w)",
+  "location": "p.4",
+  "verdict": "correct",
+  "why": "Standard Brownian noise with coefficient Σ₁ contributes covariance Σ₁Σ₁ᵀ to equation (6). Both pages 4 and 15 incorrectly state 2Σ₁, which need not even be symmetric."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：Table A15 正文称 σ=0.05 模型取得“best TDI@0 (0.891)”并把 0.891 加粗，但同表 0.858 与 0.870 更低",
+  "location": "p.28",
+  "verdict": "correct",
+  "why": "Lower TDI is better. Table A15 ranks 0.858 < 0.870 < 0.891 < 0.937, so the bolded 0.891 ranks third, contradicting the text."
+ },
+ {
+  "id": "R011",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图4图注称T3跨引用召回100% vs 91.7%，实际图不含任何Tier 3或召回数据",
+  "location": "p.6",
+  "verdict": "correct",
+  "why": "Figure 4 duplicates Figure 6’s FinanceBench plots and contains no Tier 3 cross-reference recall results supporting the caption’s 100% versus 91.7% comparison."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：§7.7 与 Table 5 题注称非高斯扰动下 PMH 与 E1 no PMH “within 0.5 pp on every type”，实际 Blur 差 1.75 pp 等",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Table 5 shows gaps of 1.75, 0.55, and 0.61 pp for blur, brightness×1.3, and contrast×0.7, contradicting the claimed 0.5 pp bound."
+ },
+ {
+  "id": "R038",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "数字前后矛盾：表7 中默认 λ=0.05 的 62.3 与全文同设置的 62.1 不符，λ=0 的 60.8 与表5 w/o Alignment 的 60.7 不符",
+  "location": "p.9",
+  "verdict": "correct",
+  "why": "Table 7 exceeds Tables 4–6 by 0.2 points at default λ=0.05 and Table 5 by 0.1 at λ=0. Neither discrepancy is explained."
+ },
+ {
+  "id": "R003",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "文字结论与数据相反：\"GraphGen 在所有数据集上 uniqueness 至少 98%\"与表 4 中 Citeseer 的 95% 矛盾",
+  "location": "p.7",
+  "verdict": "correct",
+  "why": "Table 4 reports GraphGen uniqueness of 95% on Citeseer, the minimum across all six datasets, contradicting the stated lower bound of 98%."
+ },
+ {
+  "id": "R043",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "公式错误：式(13)的对数项与把 B=|D|/c 代入定理1（式3）不一致，多出一个 B=|D|/c 因子",
+  "location": "p.5",
+  "verdict": "cannot_tell",
+  "why": "Equation (13) indeed contains ln(3B²/α) after substitution, but Equation (3) is absent from the supplied page, preventing independent verification of the claimed inconsistency."
+ },
+ {
+  "id": "R019",
+  "check": "logic.agent",
+  "severity": "HIGH",
+  "title": "数字前后矛盾：摘要/引言的检测 mAP 提升（0.8%、0.6-0.8）与表 6 不一致",
+  "location": "p.1",
+  "verdict": "correct",
+  "why": "Table 6 shows ResNet-50 gaining 42.5−42.2=0.3 mAP points, contradicting the abstract’s 0.8%. Across all three models, gains range from 0.3 to 0.7 points."
+ },
+ {
+  "id": "R045",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "实验设置前后矛盾：Amazon-LB 在 Table 1 与 Table 3 中被归入不同任务",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Table 1 explicitly places Amazon-LB under Disinformation, while Table 3 places it under Misinformation. The paper provides no explanation for this discrepancy."
+ },
+ {
+  "id": "R022",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "计算错误：Q3 的“penalty ratio … ≈13×”把不同 eval 列的 TDI 混算，且把 σ=0.20 优于 multi-scale 的 0.067 当作“cost”",
+  "location": "p.29",
+  "verdict": "correct",
+  "why": "The ratio equals 13.24, but its numerator mixes evaluation levels, and its denominator measures an improvement for σ=0.20, not an over-suppression penalty."
+ },
+ {
+  "id": "R018",
+  "check": "logic.agent",
+  "severity": "MEDIUM",
+  "title": "图注/正文与图不符：图2中 Indeterminate 的70%覆盖率平均增益标为 +0.015，按表1应为 +0.028",
+  "location": "p.5",
+  "verdict": "correct",
+  "why": "Table 1 gives (0.045 + 0.049 − 0.009)/3 = 0.0283 for Indeterminate models at 70% coverage. Figure 2 shows +0.015, well beyond rounding error."
+ }
+]

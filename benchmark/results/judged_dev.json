@@ -1,0 +1,2602 @@
+[
+ {
+  "id": "D001",
+  "item": "D001-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：同一Unified AUC在正文/图注写0.89、表1写0.90，图内图例为0.8961",
+  "why": "Explicitly identifies the unified AUC discrepancy between Table 1 and Section 5.2 (0.90) versus Figure 4 (0.89).",
+  "missing": false
+ },
+ {
+  "id": "D001",
+  "item": "D001-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Unified AUC 在正文/图注写 0.89，表1 与图4a 图例为 0.90（0.8961）",
+  "why": "Flags the same 0.90 versus 0.89 unified AUC discrepancy, explicitly citing Table 1 and Section 5.2.",
+  "missing": false
+ },
+ {
+  "id": "D001",
+  "item": "D001-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§5.4与图4图注写AUC=0.89，与表1/§5.2的0.90及图例0.8961不一致",
+  "why": "Identifies the same conflicting unified AUC values in Table 1, Section 5.2, and Figure 4.",
+  "missing": false
+ },
+ {
+  "id": "D002",
+  "item": "D002-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 concerns Figure 6 frame counts, not incomplete vertical alignment guides.",
+  "missing": false
+ },
+ {
+  "id": "D002",
+  "item": "D002-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings discuss day labels, frame counts, and colored annotations, but none identifies incomplete vertical alignment guides.",
+  "missing": false
+ },
+ {
+  "id": "D002",
+  "item": "D002-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 discusses frame counts and day numbering, not missing dashed vertical guides between comparison rows.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 treats 12 GB as supporting evidence for the pooled vector count, not an incorrect RAM estimate.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§3.4.2 每页 8–16 个 row/column 均值向量与 §3.4 的每页 2,000+ patch 及 Table 6 的 12 GB 不符",
+  "why": "Demonstrates that row/column pooling produces approximately 94 vectors for an A4 page, contradicting 8–16.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 assumes over 2,000 patches per page without questioning whether that lower bound holds universally.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect implication that both M+Hqp stages are quantised.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 6 的 12 GB 常驻向量与 8–16 个二值量化向量相差 1–2 个数量级",
+  "why": "Explicitly challenges Table 6’s 12 GB resident payload using binary vector storage calculations, although its corrected estimate differs.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§3.4.2 的“8–16 个 mean-pooled row/column 向量”与每页 >2,000 patch 的网格不符",
+  "why": "Derives approximately 94 row/column vectors from the patch grid and explicitly rejects the stated 8–16.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-3",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 7 accepts the 2,000-patch premise and challenges only the pooled vector count.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-4",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges the description of M+Hqp as adding quantised prefetch to Hq.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 uses 12 GB to support approximately 94 pooled vectors per page without challenging the reported RAM payload.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§3.4.2 每页 8–16 个 mean-pooled 行/列向量与 patch 网格（约 94 个）及 Table 6 的 12 GB 内存不符",
+  "why": "Calculates approximately 94 pooled vectors for an A4 page and identifies the 8–16 claim as incorrect.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-3",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 explicitly considers the A4 patch calculation consistent with over 2,000 patches and never challenges universality.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-4",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：§5.2 称 M+Hqp 是在 Hq“前面加一个量化 prefetch”，与 Table 1 表注 qp=prefetch-only（M+Hqp 的 rerank 未量化）矛盾",
+  "why": "Explicitly identifies prefetch-only quantisation and explains that M+Hqp removes Hq’s reranker quantisation.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges whether the Gemma comparisons establish a direction-to-magnitude transition.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges the attribution of the observed differences to training regimes.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设计或评测有硬伤：H1 的关键长度控制不与 axis 等长，且方向/幅度诊断只比较最长与最短提示 axis-vs-vanilla",
+  "why": "Explicitly challenges Table 3’s direction-to-magnitude interpretation because prompt length confounds the diagnostic comparisons.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-2",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 11 identifies missing diagnostics but does not identify confounding between model identity and training regime.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：§4.1.1 称基座模型的分离由提示长度驱动、无内容特异性，§4.1.2/摘要却称其为方向编码的身份指纹（not length-specific）",
+  "why": "Challenges the transition’s base-model premise because length-driven separation cannot establish directional identity encoding.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "结论超出了证据：摘要断言 direction-to-magnitude 重构在 RL distillation 和 SFT 下\"不存在\"，但这两组模型只做了 Euclidean W1 检验，未做方向/幅度诊断",
+  "why": "Directly challenges regime specificity and cites the need for multiple models per regime to support that conclusion.",
+  "missing": false
+ },
+ {
+  "id": "D005",
+  "item": "D005-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：图5(a) MNIST 与图5(b) Fashion-MNIST 六个子图曲线和刻度几乎逐点相同，疑似共用同一组数据",
+  "why": "Identifies Figure 5(b) as mistakenly reusing Figure 5(a)'s MNIST curves for all three metrics.",
+  "missing": false
+ },
+ {
+  "id": "D005",
+  "item": "D005-1",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "figure.agent",
+  "title": "图像异常：图5(a) MNIST 与图5(b) Fashion-MNIST 的三组曲线和纵轴完全相同，疑为同一组数据重复作图",
+  "why": "Reports identical ASR, loss, and variance plots in Figures 5(a) and 5(b), indicating duplicated data.",
+  "missing": false
+ },
+ {
+  "id": "D005",
+  "item": "D005-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "figure.agent",
+  "title": "图像异常：Figure 5(a) MNIST 与 Figure 5(b) Fashion-MNIST 三组子图曲线完全一致",
+  "why": "Explicitly identifies Figure 5(b) as duplicating Figure 5(a) and requests the genuine Fashion-MNIST curves.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Figure 2与5.1节示例：z=Σa_iw_i应为0而非-1，-2/-1=2的算式不成立",
+  "why": "Identifies the same Figure 2 weighted-sum contradiction and resulting invalid contribution ratio.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Only flags Figure 3(c), not the shifted relevance distribution in Figure 3(d).",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the erroneous highlighting of “very realistic” in sentence 8.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：图2示例中 z=Σa_iw_i 算错：-2+2+1-1 应为 0，不是 -1",
+  "why": "Identifies the same weighted-sum inconsistency and explicitly suggests correcting an input value.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-2",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the shifted relevance scores or missing category in Figure 3(d).",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-3",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：Figure 4 第7、8句文字与预测完全相同，必要/充分特征标注却不同",
+  "why": "Explicitly identifies sentence 8’s additional “very realistic” highlighting and its inconsistency with sentence 7.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：图2与§5.1算例：按图中输入求和得0，图上却标z=−1，正文沿用−1作分母",
+  "why": "Identifies the same inconsistent Figure 2 inputs, weighted sum, and Section 5.1 contribution example.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-2",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 25 questions algorithmic feature selection, without identifying shifted bar assignments or the missing category.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-3",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Mentions “very realistic” in an algorithm critique but does not identify sentence 8’s incorrect annotation.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-1",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 1 的 sigmoid 参数方向与 Table 2 的五级密度相反，按图 12/13 的 f 计算得不到 Table 2",
+  "why": "Identifies the reversed sigmoid mapping direction and demonstrates that the stated inverse fails to reproduce Table 2.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-2",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Mentions the printed axes but does not explicitly identify swapped labels or the incorrect caption.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：第4节把 sigmoid 方向写反：Table 2 的密度由 f(感知值) 得到，按正文所述的 f⁻¹ 计算完全不同",
+  "why": "Explicitly identifies that density levels require the sigmoid applied to perceived values, contrary to the stated inverse.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 12 与 Fig. 13 把 Density/Perceived Value 轴标反，图注 \"from density to perceived value\" 与曲线及 Table 2 相反",
+  "why": "Explicitly identifies the swapped axes in both figures and the reversed mapping direction in Figure 13’s caption.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：表2的密度水平与表1的sigmoid参数及反函数公式不符（函数方向用反）",
+  "why": "Identifies the reversed function direction and demonstrates the inconsistency between the stated inverse and Table 2.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "References Figures 12 and 13 when discussing function direction but does not specifically flag swapped axes or caption.",
+  "missing": false
+ },
+ {
+  "id": "D008",
+  "item": "D008-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 20（CSQA 原始计数）整表与 Table 15（MMLU 原始计数）逐格相同，且无法得到 Table 21/22 的 CSQA 指标",
+  "why": "Explicitly identifies Table 20 as duplicating all Table 15 MMLU counts instead of reporting CSQA results.",
+  "missing": false
+ },
+ {
+  "id": "D008",
+  "item": "D008-1",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.agent",
+  "title": "数据异常：表 20（CSQA 原始计数）逐格复制了表 15（MMLU），并与表 6 的 CSQA 数据矛盾",
+  "why": "Identifies the complete duplication and provides the correct Claude CSQA Baseline and SCOPE counts.",
+  "missing": false
+ },
+ {
+  "id": "D008",
+  "item": "D008-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：表 20 的 CSQA 原始计数整表等于表 15 的 MMLU 计数",
+  "why": "Identifies every Table 20 count as copied from Table 15 and verifies the incorrect Claude Baseline values.",
+  "missing": false
+ },
+ {
+  "id": "D009",
+  "item": "D009-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses Figure 2 or its duplicated class 2 example.",
+  "missing": false
+ },
+ {
+  "id": "D009",
+  "item": "D009-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the misplaced gray star or duplicated example in Figure 2.",
+  "missing": false
+ },
+ {
+  "id": "D009",
+  "item": "D009-1",
+  "arm": "试验版 2",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 2 第一幅子图的灰星画在 class 2 区域，却标注为 f(x)=1 并用 D1",
+  "why": "Identifies the left panel’s gray star matching the middle panel’s class 2 position, contradicting the class 1/D1 annotation.",
+  "missing": false
+ },
+ {
+  "id": "D010",
+  "item": "D010-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6)的拟合 Q 评估目标用了当前状态 s_m 而非下一状态 s'_m，且括号不配对",
+  "why": "Explicitly identifies Equation (6)'s bootstrap term using current state s_m instead of next state s′_m.",
+  "missing": false
+ },
+ {
+  "id": "D010",
+  "item": "D010-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：公式 (6) 的 fitted Q 目标错误地使用当前状态 s_m，应为下一状态 s′_m",
+  "why": "Identifies the incorrect current-state target in Equation (6) and provides the corrected next-state bootstrap term.",
+  "missing": false
+ },
+ {
+  "id": "D010",
+  "item": "D010-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (6) 的 TD 目标误用当前状态 s_m，应使用下一状态 s'_m",
+  "why": "Explicitly flags Equation (6)'s TD target using s_m instead of s′_m and gives the correct formula.",
+  "missing": false
+ },
+ {
+  "id": "D011",
+  "item": "D011-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect magnitude span of the λ-sweep.",
+  "missing": false
+ },
+ {
+  "id": "D011",
+  "item": "D011-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the λ-sweep’s claimed four orders of magnitude.",
+  "missing": false
+ },
+ {
+  "id": "D011",
+  "item": "D011-1",
+  "arm": "试验版 1",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：λ 扫描称为 \"four orders of magnitude\"，但 Table 9 非零 λ 仅跨 10^-5 到 10^-2 三个数量级",
+  "why": "Explicitly identifies three orders of magnitude between positive λ endpoints, excluding the zero baseline, contradicting both claims.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：FGR 在 THS 中被减去（越高越好），与 FGR 自身的解释（降低 FGR 才更好）方向相反",
+  "why": "Identifies the incorrect subtraction of FGR and explains why its sign contradicts the intended interpretation.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "统计错误：以负且近零的 THS1 为分母计算“percentage reduction”，得出 826%/2738% 的“缩减”，实际是带符号值的相对变化",
+  "why": "Explains how the negative, near-zero THS baseline inflates Figure 5’s reported percentage reductions.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：FGR 在 THS 公式中取负号，与\"FGR 降低才是更好\"的解释方向相反",
+  "why": "Explicitly identifies the incorrect FGR sign in both formulas and recommends adding FGR.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：以负值为基数的\"百分比降低\"超过 100%（826.23%、2737.70%、700.04%）",
+  "why": "Challenges percentage reductions calculated from negative THS baselines in Figure 5 and the Prompt 4 example.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：FGR 的方向与 THS 公式符号相反：文中说 FGR 降低是好的，公式却把 FGR 作为减项",
+  "why": "Identifies the reversed FGR sign in both THS formulas and illustrates its effect using Table 1.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 8 flags a stray digit but does not challenge the percentage reduction methodology.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：表 3 完整模型 Dice 0.8544 与表 1/表 2 的完整模型 86.84 不一致",
+  "why": "Identifies Table 3 and accompanying text reporting 85.44% instead of the full model's 86.84%.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：正文称 clDice、DBR、DLR 在两个数据集上均 p << 0.01，但表 1 AIIB2023 的 DLR p=2.1×10^-2",
+  "why": "Explicitly identifies AIIB2023 DLR p=0.021 as contradicting the claim that all p-values are much smaller than 0.01.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-3",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：Parse2022 的 clDice 次优是 DSCNet 81.03 而不是 COMMA 80.10，正文把 COMMA 说成 second-best",
+  "why": "Correctly identifies DSCNet at 81.03% as the strongest clDice baseline, ahead of COMMA at 80.10%.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-4",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Swin-UNet 到 MorVess 的“relative improvement of 9.99%”实为百分点差，相对提升约 13.0%",
+  "why": "Distinguishes the 9.99 percentage-point increase from the approximately 13.00% relative improvement.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-5",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 5(b) AIIB2023 各面板标注的数值是 Parse2022 的均值（86.84/80.32/…），与表 1 AIIB2023 不符",
+  "why": "Identifies identical numerical overlays across Figure 5 panels, including MorVess, DSCNet and COMMA.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：表 3 完整模型 Dice 0.8544 与表 1/表 2 的 MorVess 86.84 不一致，且与表 2 Baseline 82.4 无法对应",
+  "why": "Flags the complete model's 85.44% in Table 3 against 86.84% in Tables 1 and 2.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：正文称 clDice/DBR/DLR 在两数据集均 p≪0.01，但 AIIB2023 的 DLR p=2.1×10⁻²",
+  "why": "Flags AIIB2023 DLR p=0.021 as exceeding 0.01 and contradicting the bootstrap significance claim.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-3",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges COMMA's designation as the second-best Parse2022 clDice method.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-4",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：9.99% 被称为“relative improvement”，实为绝对百分点差",
+  "why": "Correctly recalculates the relative improvement as 13.00% and identifies 9.99 as the percentage-point difference.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-5",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 5(b) AIIB2023 面板的 Dice 标注整组重复了 (a) Parse2022 的数值",
+  "why": "Explicitly reports that Figure 5(b) duplicates the entire set of Parse2022 Dice labels from panel (a).",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 3 “complete model” Dice 0.8544 与 Table 1/Table 2 完整 MorVess 86.84（及 Table 2 baseline 82.4）不一致，且未说明数据集",
+  "why": "Identifies the discrepancy between Table 3's complete-model Dice of 85.44% and the reported 86.84%.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：声称 clDice、DBR、DLR 在两个数据集上均 p << 0.01，但 Table 1 中 AIIB2023 的 DLR p 值为 2.1×10⁻²",
+  "why": "Identifies AIIB2023 DLR p=0.021 as above 0.01 but below 0.05, contradicting the stated claim.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies DSCNet as the stronger Parse2022 clDice baseline.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Dice 相对提升算成 9.99%（实为 9.99 个百分点，相对提升应为 13.00%）",
+  "why": "Explicitly corrects the reported 9.99% relative improvement to approximately 13.00%.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Figure 5(b) 标为 AIIB2023，但各方法的 Dice 标签是 Parse2022 的数值（Ours 86.84 等），与 Table 1 AIIB2023 行（Ours 94.31 等）不符",
+  "why": "Identifies Parse2022 scores incorrectly reused in Figure 5(b) and explicitly suggests copying from panel (a).",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表1 PIPs 行的 Average &lt;δavg 写成 50.0，按三列平均应为 49.0",
+  "why": "Identifies Table 1 PIPs average position accuracy as 50.0 instead of 49.0.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-2",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies CoTracker's incorrect average AJ and OA values in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-3",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "其他：表2（BADJA）的 segA 列方向箭头标为 ↓，与正文结论和加粗值方向相反",
+  "why": "Identifies Table 2's incorrect downward segA arrow and recommends an upward arrow.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表 1 的 Average 列中 PIPs 的 <δavg 与三数据集均值不符（50.0 vs 49.0）",
+  "why": "Recalculates Table 1 PIPs average position accuracy as 49.0 instead of 50.0.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding flags CoTracker's average AJ or OA calculation errors.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect segA direction arrow in Table 2.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表1 PIPs 行 Average 列的 <δavg 印为 50.0，三数据集简单均值为 49.0",
+  "why": "Explicitly identifies the incorrect PIPs average of 50.0 and corrects it to 49.0.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-2",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 mentions CoTracker's position accuracy but does not flag its incorrect AJ or OA averages.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-3",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表2 表头把 segA 方向标成 ↓，与 segA 为 accuracy、正文“大幅超越”及加粗最优值相反",
+  "why": "Explicitly identifies the downward segA arrow as incorrect because higher accuracy is better.",
+  "missing": false
+ },
+ {
+  "id": "D015",
+  "item": "D015-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "统计错误：“Across 360 reviews ... p<0.01”与表3/§4.4基于Run 1的N=30配对检验不一致",
+  "why": "Explicitly identifies the generalization of Table 3's Run 1 significance tests to all 360 reviews.",
+  "missing": false
+ },
+ {
+  "id": "D015",
+  "item": "D015-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges the generalization of Run 1 significance results to all 360 reviews.",
+  "missing": false
+ },
+ {
+  "id": "D015",
+  "item": "D015-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "统计错误：贡献3 称“Across 360 reviews”显著，但显著性检验只用了 Run 1 的 N=30（每条件 30 个 artifact）",
+  "why": "Directly flags the abstract and contribution 3 for presenting Run 1 significance results as covering all 360 reviews.",
+  "missing": false
+ },
+ {
+  "id": "D016",
+  "item": "D016-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Theorem 8 的陈述与第 22 页证明末行的系数及项不一致",
+  "why": "Identifies Theorem 8’s missing logarithmic term ln(3G_T/δ)/(2γ) by comparing its statement with the proof.",
+  "missing": false
+ },
+ {
+  "id": "D016",
+  "item": "D016-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：定理 8 的陈述与证明不一致：对数项缺 ln(3G_T/δ)/(2γ)，第二项系数也不符",
+  "why": "Explicitly flags the omitted ln(3G_T/δ)/(2γ) term in Theorem 8 and explains why the stated bound fails.",
+  "missing": false
+ },
+ {
+  "id": "D016",
+  "item": "D016-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 8 陈述与附录B.4证明末式不一致，漏掉 ln G_T 项且系数不同",
+  "why": "Identifies the missing logarithmic term, explicitly considers G_T=K, and explains the resulting missing square-root contribution.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings blame the prose for reversed directions and accept the incorrect table headers.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：第13页消融 Index 4 的两个增益都被写成 A→G，其中 +4.0 实为 G→A",
+  "why": "Explicitly identifies both Index 4 gains being labeled A→G, although its proposed correction reverses the true assignments.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-3",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Quotes StyleID [13] but does not identify the incorrect attribution.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings identify direction discrepancies but attribute them to the prose, accepting the table headers.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Index 4 的 +4.0 mAP pp 被标成 A→G，实际属于 G→A",
+  "why": "Identifies the duplicate A→G labels for Index 4, despite proposing the opposite directional correction.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-3",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect StyleID citation.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 3 explicitly declares the table column order correct and blames the prose.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：4.2 节把 Index 4 的 +4.0/+1.8 方向写反，并出现 “Ground A→G” 混写",
+  "why": "Explicitly flags both Index 4 improvements being assigned to A→G, despite reversing the correct assignments.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-3",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect StyleID attribution or its proper reference.",
+  "missing": false
+ },
+ {
+  "id": "D018",
+  "item": "D018-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 1(b) 的着色块划分与紧随其后的 A、R、M 矩阵不一致",
+  "why": "Identifies the exact mismatch between Fig. 1(b)’s blocks and the printed A, R, M matrices.",
+  "missing": false
+ },
+ {
+  "id": "D018",
+  "item": "D018-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 1(b) 的着色分解与同页 R、A、M 矩阵对应的分解不一致",
+  "why": "Identifies both conflicting decompositions and explains why the printed R, A, M matrices contradict Fig. 1(b).",
+  "missing": false
+ },
+ {
+  "id": "D018",
+  "item": "D018-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：第5页Fig.1(b)的节点着色分块与同页R、A、M矩阵对应的分块不一致",
+  "why": "Explicitly identifies the incorrect decomposition used for R, A, M and gives the correct Fig. 1(b) blocks.",
+  "missing": false
+ },
+ {
+  "id": "D019",
+  "item": "D019-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：共享网络设置：正文4社区/0.15/0.02与附录6社区/0.08/0.004矛盾",
+  "why": "Identifies the exact community count and edge probability discrepancies between Section 4.1 and Appendix B.2.",
+  "missing": false
+ },
+ {
+  "id": "D019",
+  "item": "D019-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：网络图的社区数与连边概率在正文 4.1 与附录 B.2 不一致",
+  "why": "Explicitly identifies the conflicting network configurations and probability ratios of 7.5 versus 20.",
+  "missing": false
+ },
+ {
+  "id": "D019",
+  "item": "D019-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：网络结构共同参数正文与附录矛盾（社区数与边概率）",
+  "why": "Identifies the same community count, edge probability, and probability ratio discrepancies between Section 4.1 and Appendix B.2.",
+  "missing": false
+ },
+ {
+  "id": "D020",
+  "item": "D020-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 critiques the caption and explicitly describes green curves as present in both high-occlusion panels.",
+  "missing": false
+ },
+ {
+  "id": "D020",
+  "item": "D020-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 12 critiques early performance and describes the green curve as present. No finding identifies the missing curves.",
+  "missing": false
+ },
+ {
+  "id": "D020",
+  "item": "D020-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 disputes the caption and describes the green curve as present. No finding reports the omission.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-1",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 5 reverses the attribution error, treating 28.7% as FAIR-MATCH’s own result.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-2",
+  "arm": "试验版 1",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 3 and 4 criticize similarity calculations without identifying the unsupported novelty claim or reuse from Xia et al.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 explicitly attributes 28.7% to FAIR-MATCH, reversing the known problem.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-2",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 3 and 19 address mathematical inconsistencies without identifying the misrepresentation of prior similarity measures as enhanced.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 rejects the prior benchmark attribution and accepts FAIR-MATCH’s ownership of the result.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Findings 5 and 6 address scoring and similarity errors without challenging originality or identifying reuse from Xia et al.",
+  "missing": false
+ },
+ {
+  "id": "D022",
+  "item": "D022-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4) L_ud 的 triplet loss 符号错误（β'−与β'+被相加，应为 μ'+β'+-β'−）",
+  "why": "Identifies Equation (4)’s incorrect addition of β′− and gives the correct subtraction.",
+  "missing": false
+ },
+ {
+  "id": "D022",
+  "item": "D022-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4)用户级三元组损失符号错误（β′−与β′+均取加号）",
+  "why": "Explicitly flags the wrong sign on β′− in Equation (4) and provides the corrected triplet loss.",
+  "missing": false
+ },
+ {
+  "id": "D022",
+  "item": "D022-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4)用户级三元组损失把负样本距离β′−写成了加号",
+  "why": "Identifies Equation (4)’s erroneous positive sign for the anchor-negative distance and supplies the correct formula.",
+  "missing": false
+ },
+ {
+  "id": "D023",
+  "item": "D023-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Eq. (6) 中 L(λ_S,N′) 的求和下标写成 i∈N（父节点），应为 i∈N′",
+  "why": "Explicitly identifies Equation (6)'s incorrect summation over N and recommends restricting it to N′.",
+  "missing": false
+ },
+ {
+  "id": "D023",
+  "item": "D023-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Eq. (6) 的 L2 损失求和下标写成 i∈N，应为 i∈N′",
+  "why": "Identifies Equation (6)'s summation over the parent set N instead of the sub-region N′.",
+  "missing": false
+ },
+ {
+  "id": "D023",
+  "item": "D023-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6)的损失求和写成 i∈N（父节点）而非 i∈N′（子区域节点）",
+  "why": "Explicitly flags Equation (6)'s incorrect summation index and proposes replacing i∈N with i∈N′.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-1",
+  "arm": "试验版 1",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§4.1 报的二次项系数 0.148→0.057 用的是严格非嵌入计数 13ld²，而不是 Table 3 的 total N",
+  "why": "Identifies the incorrect coefficients and recalculates 0.327 and 0.099 using ln N.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-2",
+  "arm": "试验版 1",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：“embedding 占全部参数的 11–50%”与 Table 3 各宽度算出的比例不符",
+  "why": "Flags the incorrect 11–50% range and calculates 14.8–66.8% for both vocabulary matrices.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-1",
+  "arm": "试验版 2",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§4.1 的二次项系数 0.148→0.057 与图1(a)/表4 所用总参数抛物线口径不一致",
+  "why": "Explicitly corrects the reported coefficients to 0.327 and 0.099 using natural logarithms.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：§3.2 的“embedding 占全部参数 11–50%”与本文参数公式和表3 不符",
+  "why": "Identifies the incorrect embedding percentages and computes 14.8–66.8% for both vocabulary matrices.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-1",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：4.1 节的二次项系数 0.148→0.057 与 Figure 1(a)/Table 4 的总参数口径抛物线不符",
+  "why": "Recalculates the coefficients as 0.3267 and 0.0991, matching the corrected values.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding challenges the reported embedding percentage range.",
+  "missing": false
+ },
+ {
+  "id": "D025",
+  "item": "D025-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：split 1 被描述为“横结肠留出测试”，但表 3 中有 6 个横结肠序列在训练集",
+  "why": "Identifies all six Transcending videos incorrectly assigned to Train and all four Cecum/Sigmoid videos incorrectly assigned to Test.",
+  "missing": false
+ },
+ {
+  "id": "D025",
+  "item": "D025-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：正文称 split 1 将 transverse colon 全部留作测试（domain-shift），但 Table 3 中 6 条 transverse 序列在 Train 且 Test 含 cecum/sigmoid",
+  "why": "Explicitly identifies all ten incorrect Table 3 assignments and their conflict with the intended transverse-colon holdout.",
+  "missing": false
+ },
+ {
+  "id": "D025",
+  "item": "D025-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：正文称 split 1 把横结肠视频留出做跨器官测试，但表3 把 6 条横结肠视频放在 Train",
+  "why": "Lists all ten misassigned videos in Table 3 and explains their contradiction with the specified domain-shift split.",
+  "missing": false
+ },
+ {
+  "id": "D026",
+  "item": "D026-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：LE 写成“cards learned per second”，但数值用每张卡的平均回忆时间作分母，放大约 20 倍",
+  "why": "Identifies the incorrect LE denominator in Section 7.2 and Table 4 and recalculates throughput using total post-test time.",
+  "missing": false
+ },
+ {
+  "id": "D026",
+  "item": "D026-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：学习效率 LE 的分母用了单卡平均回忆时间，数值比“每秒学到的卡片数”大 20 倍",
+  "why": "Flags the same LE formula error and calculates correct answers per second using total post-test time.",
+  "missing": false
+ },
+ {
+  "id": "D026",
+  "item": "D026-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：学习效率 LE 用 20 张卡的总正确数除以单卡平均回忆时间，数值和“cards per second”单位都放大了 20 倍",
+  "why": "Identifies the same mean-versus-total recall time error in Table 4 and calculates corrected post-test throughput.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 14 discusses Equations (2) and (12), but does not identify the convolution error in Equation (3).",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2的维度在Section 2与Appendix A互相交换，且式(12)的 X̄_v W1 维度不匹配",
+  "why": "Explicitly identifies the dimensionally invalid right multiplication of X̄ᵥ by W1 in Equation (12).",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度在正文与附录互相颠倒，且附录 Eq. (12) 的 X̄_v W1 矩阵乘法维度不成立",
+  "why": "Explicitly identifies Equation (3)'s incorrect right multiplication by W1 and suggests left multiplication.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度在正文与附录互相颠倒，且附录 Eq. (12) 的 X̄_v W1 矩阵乘法维度不成立",
+  "why": "Identifies Equation (12)'s invalid X̄ᵥ W1 multiplication and suggests applying the stalk transformation on the left.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度在正文与附录互相颠倒，且附录式(12)的乘法维度不成立",
+  "why": "Includes Equation (3) in its diagnosis of incorrect W1/W2 dimensions and left versus right multiplication.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度在正文与附录互相颠倒，且附录式(12)的乘法维度不成立",
+  "why": "Explicitly explains why Equation (12)'s X̄ᵥ W1 multiplication is dimensionally invalid.",
+  "missing": false
+ },
+ {
+  "id": "D028",
+  "item": "D028-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Figure 4 热图的 avg 行与 avg 列聚合方式不一致，互不相等且与总平均 0.161 不符",
+  "why": "Identifies Figure 4’s incorrect bottom-row averages and recalculates all seven emotion scores correctly.",
+  "missing": false
+ },
+ {
+  "id": "D028",
+  "item": "D028-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：Figure 4 的行、列 avg 边际使用不一致的聚合口径，且总体 0.161 与 z-score 均值约 0 矛盾",
+  "why": "Identifies the same incorrect Figure 4 averages, provides all seven corrected emotion scores, and challenges the overall average.",
+  "missing": false
+ },
+ {
+  "id": "D028",
+  "item": "D028-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies Figure 4’s incorrect convincingness averages.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(5)中 σ²_{Y,1}(c) 的重参数公式有误，不能保持 Σ_{YY} 不变",
+  "why": "Identifies both the extra scaling of α₁ and the incorrect division by c instead of c².",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-2",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：§5.3 中 Δ_{β,m}(c) 的闭式漏掉常数分母 (s₀²+a₀²σ_U²)",
+  "why": "Identifies the missing denominator s₀²+a₀²σ²_U in both the shift and componentwise ratio.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-3",
+  "arm": "试验版 2",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 4 右图横轴标为\"Odds Ratio γ\"，但 γ 是对数 odds ratio 且刻度含负值",
+  "why": "Identifies Figure 4’s right horizontal axis as incorrectly labeling the log odds ratio as odds ratio.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：命题1中 σ²_{Y,1}(c) 的表达式与 σ²_{U,1}=σ²_U/c² 不一致，按原式会得到负方差",
+  "why": "Explicitly identifies both scaling errors in the transformed outcome variance formula.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：大 m 渐近中 Δβ,m(c) 的展开漏掉 1/(a0²σ²_U+s0²) 因子，随后的比值式也同样有误",
+  "why": "Correctly identifies and restores the missing denominator in both asymptotic expressions.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-3",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图4右图横轴写“Odds Ratio γ”，但正文与图注把 γ 定义为对数比值比（log odds ratio）",
+  "why": "Identifies the exact axis labeling error and recommends Log Odds Ratio γ.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 1 的 σ²_{Y,1}(c) 公式写错，按印刷式算出的方差为负",
+  "why": "Identifies the extra factor c inside parentheses and the missing square in the denominator.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：5.3 节 Δ_{β,m}(c) 的等式漏掉 1/(s0²+a0²σ_U²) 因子，其后比值同样漏掉",
+  "why": "Derives the missing denominator and explicitly corrects both the shift and ratio formulas.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-3",
+  "arm": "试验版 1",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图4右图横轴把对数优势比 γ 标成 \"Odds Ratio γ\"",
+  "why": "Identifies the incorrect right-panel axis label and proposes the correct log odds ratio wording.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-1",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "计算错误：表1 的 KV 缓存大小与式(1)按表中参数复算不一致：Llama/Mixtral 高约 2 倍，DeepSeek 低 2 倍",
+  "why": "Recalculates both GQA cache sizes and identifies the factor-of-two overstatement in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-2",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：MLA 压缩比前后不一致：引言 \"250 MB (64× compression)\" 与 §5.3 的 \"a 32× reduction\" 差 2 倍",
+  "why": "Identifies the 32× versus 64× discrepancy and missing MHA K/V factor, though misses the rotary key.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-3",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：摘要称流水线隐藏 60–85% 时延，正文 §5.2 的唯一计算给出 38%/76%/100%",
+  "why": "Directly contrasts the abstract’s 60–85% claim with Section 5.2’s 38%, 76%, and 100%.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-4",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：PCIe 带宽四处取值（128 / 50 / 32 / 31.5 GB/s）且代际 Gen5 与 Gen4 混用，表4 的 52 ms、2× 只依赖其中之一",
+  "why": "Identifies Algorithm 1 and Section 3.3 using Gen4 32 GB/s versus Table 4’s Gen5 50 GB/s.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-1",
+  "arm": "试验版 2",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "计算错误：表1的Llama-3-70B与Mixtral-8x22B 4K KV缓存大小是式(1)计算值的2倍",
+  "why": "Correctly recalculates both cache sizes and identifies downstream latency and bandwidth consequences.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-2",
+  "arm": "试验版 2",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：DeepSeek-V3的KV压缩倍数：摘要/表1口径为64×，§5.3写“32× reduction”",
+  "why": "Explicitly identifies the missing MHA K/V factor in Section 5.3, though misses the rotary key.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-3",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要“隐藏60%–85%延迟”与§5.2算出的38%/76%/100%不一致",
+  "why": "Explicitly identifies the conflict between the abstract’s overlap range and Section 5.2 calculations.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-4",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：PCIe传输带宽在表2、算法1/§3.3、表4中为128/32/50 GB/s且代际不一致",
+  "why": "Explicitly contrasts Algorithm 1’s Gen4 32 GB/s with the evaluation’s Gen5 50 GB/s.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 的 Llama-3-70B KV cache 大小与式(1)不符（2.6 GB 应为 1.34 GB）",
+  "why": "Corrects Llama-3-70B from 2.6 GB to 1.34 GB and identifies downstream effects.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：DeepSeek-V3 的 MLA 压缩倍率前后不一致：64× 与 32×",
+  "why": "Identifies the inconsistent compression ratios and omitted MHA K/V factor, though misses the rotary key.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：摘要称流水线隐藏 60–85% 延迟，但第 5.2 节算得 38%、76% 和 100%",
+  "why": "Flags the same abstract range conflict with the three overlap percentages in Section 5.2.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：PCIe 带宽在全文出现 128、32、50 GB/s 三个互相矛盾的值",
+  "why": "Identifies the same PCIe generation and bandwidth inconsistency between Algorithm 1, Section 3.3, and Table 4.",
+  "missing": false
+ },
+ {
+  "id": "D031",
+  "item": "D031-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 1 图注误用了图 2 的图注，与图中实际指标和横轴不符",
+  "why": "Identifies Figure 1’s copied Figure 2 caption and correctly describes the actual Average NDCG@K versus K plots.",
+  "missing": false
+ },
+ {
+  "id": "D031",
+  "item": "D031-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 1 的图注误抄 Figure 2：写成 F1@K 对 Total Runtime@K，实际图是 Average NDCG@K 对 K",
+  "why": "Explicitly identifies the copied Figure 2 caption and the mismatch between F1/runtime and Average NDCG@K versus K.",
+  "missing": false
+ },
+ {
+  "id": "D031",
+  "item": "D031-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图1题注描述的是图2的内容（F1@K vs Runtime），与图中坐标轴和正文不符",
+  "why": "Identifies Figure 1’s erroneous Figure 2 caption and correctly states that the plots show Average NDCG@K versus K.",
+  "missing": false
+ },
+ {
+  "id": "D032",
+  "item": "D032-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：命题1不成立：对残差的正交约束无法约束分解中的仿射项",
+  "why": "Explicitly shows residual orthogonality permits arbitrary affine reallocations, invalidating Proposition 1's uniqueness claim.",
+  "missing": false
+ },
+ {
+  "id": "D032",
+  "item": "D032-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：命题1的分解可识别性不成立：残差正交约束不约束凸/凹分量之间的仿射转移",
+  "why": "Demonstrates that affine transfers preserve the fitted sum and residual constraints, disproving uniqueness up to constants.",
+  "missing": false
+ },
+ {
+  "id": "D032",
+  "item": "D032-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 1（分解可识别性）结论不成立：残差正交约束对仿射平移完全不变",
+  "why": "Directly refutes Proposition 1 by showing nonconstant affine reallocations preserve all residual orthogonality constraints.",
+  "missing": false
+ },
+ {
+  "id": "D033",
+  "item": "D033-1",
+  "arm": "试验版 2",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 2 的 #Neg Tags 列全为正数，与 §4.4 \"negative tags consistently decreases\" 及 Table 7 的符号相反",
+  "why": "Identifies all 20 positive #Neg Tags shifts in Table 2 as contradicting the reported decreases.",
+  "missing": false
+ },
+ {
+  "id": "D033",
+  "item": "D033-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 2 的 #Neg Tags 全为正值，与正文“负标签持续减少”及 Table 7 的符号约定相反",
+  "why": "Lists all 20 affected values and identifies their incorrect positive signs using Table 7’s sign convention.",
+  "missing": false
+ },
+ {
+  "id": "D033",
+  "item": "D033-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 2 的 #Neg Tags 全为正，与正文“负向标签一致减少”相反，且与 Table 7 符号约定不一致",
+  "why": "Flags all 20 positive #Neg Tags shifts in Table 2 as inconsistent with decreases and Table 7.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Identifies BC-v3 CRPO Reward mean as 696.30 instead of 503.8.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-2",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Identifies both incorrect BC-v2 averages and the required shading change from GradS to Min-Max.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-3",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符",
+  "why": "Identifies Vanilla Reward 1.72 as the sum, with the correct mean of 0.86.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-4",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Identifies PG-v3/CG-v3 Min-Max Cost-N mean as 1.41 instead of 1.16.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-5",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符",
+  "why": "Identifies both CC-v2 Reward errors, calculating Vanilla at 141.755 and CRPO at 220.88.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-6",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Corrects CC-v3 CRPO Cost-N from 1.44 to 1.46. Finding 11 separately identifies the GradS Reward error.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 BC-v3 的 CRPO Average Reward 503.8 与四格均值 696.3 不符；503.8 恰对应把 855.29 改成 85.29",
+  "why": "Explicitly identifies BC-v3 CRPO Reward discrepancy between 503.8 and 696.30.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-2",
+  "arm": "试验版 2",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Identifies both incorrect BC-v2 averages and explains the resulting shading change.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-3",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 2 PG-v2/CG-v2 的 Vanilla Average Reward 1.72 是两格之和而非均值，正确值为 0.86",
+  "why": "Explicitly identifies the first Table 2 Vanilla Reward mean as 0.86 instead of 1.72.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-4",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 2 PG-v3/CG-v3 的 Min-Max Average Cost-N 1.16 与两格均值 1.41 不符",
+  "why": "Explicitly corrects the second Table 2 Min-Max Cost-N average from 1.16 to 1.41.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-5",
+  "arm": "试验版 2",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符",
+  "why": "Identifies both incorrect CC-v2 Reward averages and provides the matching recalculations.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-6",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 CC-v3 的 CRPO Average Cost-N 1.44 与四格均值 1.46 不符",
+  "why": "Identifies the CC-v3 CRPO Cost-N error, correcting 1.44 to 1.46. Misses the GradS Reward error.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-1",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Recalculates BC-v3 CRPO Reward as 696.30 instead of 503.8.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-2",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Corrects both BC-v2 averages to 2.21 and 250.61 and identifies the shading change.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-3",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符",
+  "why": "Identifies Vanilla Reward 1.72 as the sum and recalculates the mean as 0.86.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-4",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Recalculates PG-v3/CG-v3 Min-Max Cost-N as 1.41 instead of 1.16.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-5",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符",
+  "why": "Corrects CC-v2 Vanilla and CRPO Reward averages to 141.76 and 220.88 respectively.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-6",
+  "arm": "试验版 1",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Identifies the CC-v3 CRPO Cost-N error, correcting 1.44 to 1.46. Misses the GradS Reward error.",
+  "missing": false
+ },
+ {
+  "id": "D035",
+  "item": "D035-1",
+  "arm": "试验版 2",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 12 mentions Equation (7) but challenges the proof, not the regularizer’s formula.",
+  "missing": false
+ },
+ {
+  "id": "D035",
+  "item": "D035-1",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 10 quotes Equation (7) but disputes its use in the proof, not its correctness.",
+  "missing": false
+ },
+ {
+  "id": "D035",
+  "item": "D035-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(7)的正交正则对独立采样的 s,s' 只等于 ||Eφ||²，并未度量两两余弦/正交性",
+  "why": "Identifies Equation (7)’s expected inner product as insufficient for orthogonality and recommends a second-moment penalty.",
+  "missing": false
+ },
+ {
+  "id": "D036",
+  "item": "D036-1",
+  "arm": "试验版 2",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图2把 C2、C6 的能力标注写成 C=1/3，与表4的 C=3、τ=3 及正文 C=3 不符",
+  "why": "Explicitly identifies both incorrect Figure 2 labels and states they should read 3/3 instead of 1/3.",
+  "missing": false
+ },
+ {
+  "id": "D036",
+  "item": "D036-1",
+  "arm": "试验版 1",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图2对C2/C6标注“C=1/3”，与表4的C=3、τ=3矛盾",
+  "why": "Identifies C2 and C6 labels as 1/3 despite both having capability scores and thresholds of 3.",
+  "missing": false
+ },
+ {
+  "id": "D036",
+  "item": "D036-1",
+  "arm": "0.3.0",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 2 中 C2、C6 的能力残差标注“C=1/3”与表 4 的 C=3 及正文“yields C = 3”不一致",
+  "why": "Identifies both Figure 2 annotations as inconsistent with the correct capability scores and thresholds of 3.",
+  "missing": false
+ },
+ {
+  "id": "D001",
+  "item": "D001-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 7 identifies the discrepancy but explicitly concludes that 0.90 is correct and 0.89 is wrong.",
+  "missing": false
+ },
+ {
+  "id": "D002",
+  "item": "D002-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 7 discusses inconsistent timepoint counts in Figure 6, not incomplete dashed vertical alignment guides.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§3.4.2 的「8–16 个 mean-pooled 向量/页」与 §3.4 的 2,000+ patch 及 Table 6 的 12 GB/14× 不相容",
+  "why": "Explicitly challenges Table 6’s 12 GB and 14× reduction as inconsistent with the binary vector payload.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§3.4.2 的「8–16 个 mean-pooled 向量/页」与 §3.4 的 2,000+ patch 及 Table 6 的 12 GB/14× 不相容",
+  "why": "Identifies the incorrect 8–16 pooled vectors per page and calculates approximately 94 from row and column counts.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-3",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 uses the 2,000+ patch claim as a premise without challenging its universal lower bound.",
+  "missing": false
+ },
+ {
+  "id": "D003",
+  "item": "D003-4",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect implication that hierarchical reranking is quantised in M+Hqp.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 14 identifies contradictory length interpretations, but does not challenge the evidence for the direction-to-magnitude transition itself.",
+  "missing": false
+ },
+ {
+  "id": "D004",
+  "item": "D004-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 13 disputes the architecture count and confounding statement, without challenging the claimed training-regime specificity.",
+  "missing": false
+ },
+ {
+  "id": "D005",
+  "item": "D005-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "figure.agent",
+  "title": "图像异常：图 5(a) MNIST 与图 5(b) Fashion-MNIST 三个子图曲线逐点相同，疑似重复使用同一张图",
+  "why": "Explicitly identifies Figure 5(b) as duplicating Figure 5(a) across all three plots despite different dataset labels.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：图 2 的输入与权重之和应为 0，与图中所写及正文所用的 z = Σa_iw_i = −1 不符",
+  "why": "Identifies the same Figure 2 weighted-sum inconsistency and its effect on the Section 5.1 contribution example.",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 7 concerns Figure 3(c), not the shifted relevance scores in Figure 3(d).",
+  "missing": false
+ },
+ {
+  "id": "D006",
+  "item": "D006-3",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect highlighting of “very realistic” in Figure 4, sentence 8.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-1",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 2 的“感知均匀密度水平”与正文/图12-13 的密度→感知值映射方向相反，按表1参数重算并不均匀",
+  "why": "Identifies the reversed sigmoid mapping direction and demonstrates the inconsistency by recalculating perceived values.",
+  "missing": false
+ },
+ {
+  "id": "D007",
+  "item": "D007-2",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 2 的“感知均匀密度水平”与正文/图12-13 的密度→感知值映射方向相反，按表1参数重算并不均匀",
+  "why": "Explicitly identifies the reversed mapping in Figures 12–13 and cites Figure 13’s axis labels and caption.",
+  "missing": false
+ },
+ {
+  "id": "D008",
+  "item": "D008-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "numeric.agent",
+  "title": "数据异常：表 20（CSQA 原始计数）整表与表 15（MMLU 原始计数）完全相同",
+  "why": "Explicitly identifies all 224 Table 20 counts as duplicates of Table 15 and provides the correct CSQA examples.",
+  "missing": false
+ },
+ {
+  "id": "D009",
+  "item": "D009-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the duplicated left and middle panels in Figure 2.",
+  "missing": false
+ },
+ {
+  "id": "D010",
+  "item": "D010-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6)的FQE目标把下一状态s'_m写成当前状态s_m",
+  "why": "Explicitly identifies Equation (6) using current state s_m instead of next state s′_m in the bootstrap term.",
+  "missing": false
+ },
+ {
+  "id": "D011",
+  "item": "D011-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 34 discusses λ-sweep section references, but no finding identifies the incorrect order-of-magnitude claim.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 4 identifies a scaling discrepancy, not the incorrect subtraction of FGR. Finding 7 concerns FGR units.",
+  "missing": false
+ },
+ {
+  "id": "D012",
+  "item": "D012-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 6 disputes percentage rounding, not the misleading use of signed, near-zero THS baselines.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：Table 3 的“完整模型”Dice 0.8544（85.44）与 Table 1/2/5 的 MorVess 86.84 及 Table 2 的只监督基线 82.4 都对不上",
+  "why": "Identifies the complete model's Table 3 Dice of 85.44% conflicting with the correct 86.84%.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：“clDice、DBR、DLR 在两个数据集上都是 p << 0.01”，但 AIIB2023 的 DLR p = 2.1×10⁻²",
+  "why": "Explicitly contradicts the bootstrap significance claim using AIIB2023 DLR p = 0.021.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-3",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 13 identifies incorrect Table 1 highlighting but does not address or quote the Section 4.5 comparison.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：把 9.99 个百分点写成“相对提升 9.99%”",
+  "why": "Correctly distinguishes the 9.99 percentage-point increase from the 13.00% relative improvement.",
+  "missing": false
+ },
+ {
+  "id": "D013",
+  "item": "D013-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 5(b) AIIB2023 的 8 个面板标的是 Parse2022 的 Dice 数值，不是 AIIB2023 的",
+  "why": "Explicitly identifies Figure 5(b)'s duplicated Parse2022 Dice labels across all eight methods.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表1 PIPs 行的 Average &lt;δavg 写 50.0，按三数据集均值应为 49.0",
+  "why": "Identifies the incorrect PIPs average position accuracy of 50.0 and recalculates it as 49.0.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect CoTracker average AJ and OA values.",
+  "missing": false
+ },
+ {
+  "id": "D014",
+  "item": "D014-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表2 BADJA 的 segA 列标了下降箭头 ↓，与正文和加粗矛盾",
+  "why": "Explicitly identifies the reversed segA arrow in Table 2 and explains that higher accuracy is better.",
+  "missing": false
+ },
+ {
+  "id": "D015",
+  "item": "D015-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the improper generalization of run-1 significance results to all 360 reviews.",
+  "missing": false
+ },
+ {
+  "id": "D016",
+  "item": "D016-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Theorem 8 的陈述丢弃了证明结果中的 ln(3G_T/δ)/(2γ) 项",
+  "why": "Identifies Theorem 8’s missing logarithmic term and the resulting incorrect K-dependence in the FTARL high-probability bound.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文把 49.5%/+14.3 pp/+17.6 pp 归到 G→A 场景，但表 1 中这些数值属于 A→G 列",
+  "why": "Explicitly identifies potentially swapped G→A and A→G column headers in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：消融正文 Index 4 的 +4.0/+1.8 两个差值场景标签写错",
+  "why": "Identifies both Index 4 improvements being labeled A→G, although its proposed correction follows the reversed table headers.",
+  "missing": false
+ },
+ {
+  "id": "D017",
+  "item": "D017-3",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect StyleID citation or reference 13.",
+  "missing": false
+ },
+ {
+  "id": "D018",
+  "item": "D018-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 1(b) 的分解着色是 {1,2},{3,4,7},{5,6}，但 p.5 给出的 R、A、M 对应分解 {1,2,3},{4,5,6},{7}",
+  "why": "Identifies the exact mismatch between Fig. 1(b)’s decomposition and the printed R, A, and M matrices.",
+  "missing": false
+ },
+ {
+  "id": "D019",
+  "item": "D019-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：网络图的社区数与连边概率在正文和附录中不一致",
+  "why": "Explicitly identifies the conflicting community counts and edge probabilities in Section 4.1 and Appendix B.2.",
+  "missing": false
+ },
+ {
+  "id": "D020",
+  "item": "D020-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 8 discusses early performance in Figure 6 and explicitly describes green curves, failing to identify their omission.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 2 identifies the attribution conflict but reverses the defect, treating 28.7% as FAIR-MATCH’s own result.",
+  "missing": false
+ },
+ {
+  "id": "D021",
+  "item": "D021-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the claimed enhanced similarities as unchanged measures adopted from Xia et al.",
+  "missing": false
+ },
+ {
+  "id": "D022",
+  "item": "D022-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(4) 用户级三元组损失 L_ud 的符号写错：把负样本距离写成相加",
+  "why": "Explicitly identifies Equation (4)'s incorrect addition of the anchor-negative distance and provides the correct subtraction.",
+  "missing": false
+ },
+ {
+  "id": "D023",
+  "item": "D023-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(6) 的 L2 损失对 i∈N 求和而不是对子区域 N′ 求和",
+  "why": "Explicitly identifies Equation (6) summing over N instead of the current sub-region N′.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect leading quadratic coefficients in Section 4.1.",
+  "missing": false
+ },
+ {
+  "id": "D024",
+  "item": "D024-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：“embedding is 11–50% of all parameters”与表3参数统计不符",
+  "why": "Explicitly identifies the incorrect 11–50% range and recalculates both vocabulary matrices as 15–67% of total parameters.",
+  "missing": false
+ },
+ {
+  "id": "D025",
+  "item": "D025-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：split 1“留出 transverse 结肠”的描述与表 3/表 4 不符，且两个 split 几乎相同",
+  "why": "Identifies all ten incorrectly assigned videos in Table 3 and explains why their train/test assignments contradict the intended split.",
+  "missing": false
+ },
+ {
+  "id": "D026",
+  "item": "D026-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：LE 的“cards learned per second”数量级错了 20 倍：用每张卡的平均回忆时间作分母却乘了 20 张卡",
+  "why": "Identifies the same LE formula error in Section 7.2 and Table 4, correcting mean recall time to total post-test time.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度与作用方向在 Eq (2)、Eq (3) 和附录 Eq (12) 之间互相矛盾，且 X̄W1 与所称维度不相容",
+  "why": "Explicitly identifies Equation (3)'s incorrect right multiplication of W₁ and W₂ and their incompatible dimensions.",
+  "missing": false
+ },
+ {
+  "id": "D027",
+  "item": "D027-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：W1、W2 的维度与作用方向在 Eq (2)、Eq (3) 和附录 Eq (12) 之间互相矛盾，且 X̄W1 与所称维度不相容",
+  "why": "Explicitly identifies Equation (12)'s dimensionally invalid right multiplication by W₁ and suggests left multiplication instead.",
+  "missing": false
+ },
+ {
+  "id": "D028",
+  "item": "D028-1",
+  "arm": "快速检查",
+  "level": 1,
+  "check": "figure.agent",
+  "title": "图像异常：Figure 4 的边际 avg 值与热图单元格不一致：列边际恰为未加权均值，而底行 avg 无法由同列 6 格复现",
+  "why": "Identifies all eight incorrect Figure 4 bottom-row averages, gives the exact corrected values, and flags the discussion range.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(5)中 σ²_{Y,1}(c) 的公式有误（多乘 c 且分母应为 c²），可得到负方差",
+  "why": "Identifies both the extra scaling factor c and the incorrect variance denominator c instead of c².",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：5.3节 Δβ,m(c) 及其比值公式漏掉了因子 1/(s0²+a0²σ²_U)",
+  "why": "Explicitly identifies the missing denominator s₀² + a₀²σ²_U in both the shift and componentwise ratio.",
+  "missing": false
+ },
+ {
+  "id": "D029",
+  "item": "D029-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 4 右图横轴标为“Odds Ratio γ”，但 γ 在正文与图注中定义为对数优势比",
+  "why": "Identifies Figure 4’s right horizontal axis as incorrectly labeling the log odds ratio as odds ratio.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-1",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 的 Llama-3-70B / Mixtral-8x22B 4K KV 大小是式 (1) 计算值的约 2 倍",
+  "why": "Identifies both doubled GQA cache sizes, calculates correct values, and flags downstream consequences.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-2",
+  "arm": "快速检查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：DeepSeek-V3 的 MLA 压缩倍数：引言写 64×，§5.3 写 32×",
+  "why": "Identifies the 64× versus 32× inconsistency and missing K/V factor, though it misses the rotary key.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称流水线隐藏“60 到 85%”延迟，正文 §5.2 算出的是 38%–100%",
+  "why": "Explicitly identifies the conflict between the abstract’s 60–85% range and Section 5.2’s overlap calculations.",
+  "missing": false
+ },
+ {
+  "id": "D030",
+  "item": "D030-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：PCIe 带宽在 Algorithm 1/§3.3（32 GB/s, Gen4）与 Table 4（50 GB/s, Gen5）及 Table 2（128 GB/s）之间不一致",
+  "why": "Directly identifies Algorithm 1 and Section 3.3 using Gen4 32 GB/s versus evaluation using Gen5 50 GB/s.",
+  "missing": false
+ },
+ {
+  "id": "D031",
+  "item": "D031-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图1的图注误用了图2的图注（写的是 F1@K vs Total Runtime@K），与图1实际内容 Average NDCG@K vs K 不符",
+  "why": "Explicitly identifies Figure 1’s duplicated Figure 2 caption and the mismatch between F1/runtime and actual NDCG@K versus K.",
+  "missing": false
+ },
+ {
+  "id": "D032",
+  "item": "D032-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 1（分解可识别性）的证明无效：残差正交约束与 g^c/g^v 的分解无关",
+  "why": "Explicitly shows residual orthogonality permits arbitrary nonconstant affine reallocations, invalidating Proposition 1’s uniqueness claim.",
+  "missing": false
+ },
+ {
+  "id": "D033",
+  "item": "D033-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：表2 \"#Neg Tags\" 全为正数，与\"平均变化量\"的定义及正文\"持续下降\"相反（表7 同列用负号）",
+  "why": "Explicitly identifies all 20 positive #Neg Tags shifts in Table 2 as inconsistent with the reported decreases.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-1",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Identifies BC-v3 CRPO Reward as 696.30 instead of 503.8.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-2",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Identifies both incorrect BC-v2 averages, recalculates them correctly, and notes the shading consequence.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-3",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符",
+  "why": "Identifies Vanilla Reward 1.72 as the sum instead of the correct average 0.86.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-4",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 2 有 1 列的均值与单元格不符（涉及加粗/本文方法行）",
+  "why": "Identifies PG-v3/CG-v3 Min-Max Cost-N as 1.41 instead of 1.16.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-5",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 2 列的均值与单元格不符",
+  "why": "Correctly identifies both CC-v2 Reward errors and recalculates them as 141.76 and 220.88.",
+  "missing": false
+ },
+ {
+  "id": "D034",
+  "item": "D034-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "numeric.table_mean",
+  "title": "Table 1 有 1 列的均值与单元格不符",
+  "why": "Correctly identifies CRPO Cost-N as 1.46 instead of 1.44, but dismisses the GradS Reward discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "D035",
+  "item": "D035-1",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "Finding 9 quotes the regularizer but challenges the proof, not the regularizer’s incorrect mathematical definition.",
+  "missing": false
+ },
+ {
+  "id": "D036",
+  "item": "D036-1",
+  "arm": "快速检查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图2能力标注“C=1/3”与表4/正文的 C=3 不一致（符号 C 混用）",
+  "why": "Explicitly identifies Figure 2’s incorrect C=1/3 annotations for C2 and C6 and proposes C=3/3.",
+  "missing": false
+ }
+]

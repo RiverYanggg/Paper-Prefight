@@ -1,0 +1,1912 @@
+[
+ {
+  "id": "R001",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2605.11167v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 35,
+  "items": [
+   {
+    "iid": "R001-1",
+    "type": "figure",
+    "desc": "Figure 5 incorrectly describes the top two rows as primary-model tokens and the bottom two as auxiliary-model tokens. The trace wraps into two successive segments, each containing primary tokens above and auxiliary tokens below the two coupling-strength strips.",
+    "where": [
+     "8 Figure 5 caption"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "On page 8, Figure 5 repeats the labels Primary, Mp → Ma, Ma → Mp and Aux. in both segments. The calculator expression and primary arithmetic text each continue across the wrap, contradicting the caption's grouping."
+   },
+   {
+    "iid": "R001-2",
+    "type": "claim",
+    "desc": "Figure 8 incorrectly claims that the primary model incorporates every calculator result with single-token latency. The corrected full trace (Figure 9) removes this universal timing claim and describes result transmission and later recall.",
+    "where": [
+     "30 Figure 8 caption"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "Page 30 shows the auxiliary beginning calc(2300.87 on the primary's discount-rate line and completing *0.075) =172.56525; on the discount-amount line. The primary must still emit the calculation text before displaying $172.57. The aligned streams show that the delay is not uniformly one token."
+   },
+   {
+    "iid": "R001-3",
+    "type": "claim",
+    "desc": "Figures 5 and 8 and the selective-coupling discussion overstate the evidence that reverse coupling is near zero outside calculator returns or recall. The corrected captions describe spikes at returns and recall, and clarify that Figure 5 uses percentile-based color scaling rather than an absolute measure of coupling strength.",
+    "where": [
+     "8 Figure 5 caption and Selective coupling paragraph",
+     "30 Figure 8 caption and coupling-intensity legend"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "visual",
+    "evidence": "The full trace on page 30 specifies “Coupling intensity: 50th percentile  transparent, 90th percentile  saturated”. Transparency therefore indicates a relative rank and does not establish an absolute value near zero. The old PDF permits identifying the unsupported inference, but the underlying numerical strengths are unavailable."
+   }
+  ]
+ },
+ {
+  "id": "R002",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2503.06706v3",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 24,
+  "items": [
+   {
+    "iid": "R002-1",
+    "type": "figure",
+    "desc": "Figure 3 has incorrect y-axis tick labels in both panels. The left panel's ticks (75, 80, 85, 90, 95) and the right panel's ticks (60, 65, 70, 75, 80) should both read 60, 70, 80, 90, 100 from bottom to top, with the plotted points unchanged.",
+    "where": [
+     "5 Figure 3, left and right panels, y-axis tick labels"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 17, Tables 13 and 14 both report full-data ('all') accuracies of 98.94% ID and 96.51% OOD. In Figure 3 on page 5, the corresponding endpoints appear below 95% in the left panel and below 80% in the right panel under the printed scales. Page 6 also states that 'using only 800 samples, a 7B model can surpass 90% accuracy on OOD test,' which conflicts with both panels' displayed OOD values at 0.8k."
+   }
+  ]
+ },
+ {
+  "id": "R003",
+  "split": "test",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2001.08184v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "R003-1",
+    "type": "formula",
+    "desc": "Table 1 incorrectly lists GraphGen’s computational complexity as O(n), where n is the number of nodes. It should be O(m), where m is the number of edges.",
+    "where": [
+     "1 Table 1, GraphGen row, Complexity column"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 1 defines n and m as the numbers of nodes and edges, respectively. Page 6 states: \"The length of the sequence representation for graph G(V, E) is |E|. All operations in the LSTM model consume O(1) time per edge tuple and hence the complexity is O(|E|).\" It also explicitly gives O(|E|) for generation. Since |E| = m, both analyses contradict the O(n) entry."
+   }
+  ]
+ },
+ {
+  "id": "R004",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2110.08534v2",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "R004-1",
+    "type": "figure",
+    "desc": "Figure 7(a) and (b) plot incorrect initial (t=1) scores and error bars for Sequential and ER on both datasets and Logit-KD on Chemprot. The initial scores should be 85.99±0.3 for Chemprot and 82.02±0.6 for RCT-Sample, rather than approximately 85.43 and 81.1–81.3, respectively.",
+    "where": [
+     "16 Figure 7(a), Chemprot",
+     "16 Figure 7(b), RCT-Sample"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 8, Table 4 states that “no replay or distillation happens while learning the ﬁrst domain.” Page 4, Section 3.1 defines Task-Specific models as separately pretrained on each corpus. Consequently, the first-domain checkpoints should coincide. On page 16, Table 8 reports Task-Specific scores of 85.99±0.3 and 82.02±0.6, consistent with the first SEED-Logit-KD bars but inconsistent with the affected initial bars in Figure 7."
+   },
+   {
+    "iid": "R004-2",
+    "type": "figure",
+    "desc": "The Domain-Specific horizontal reference line in Figure 7(a) is incorrectly drawn at approximately 85.43 on Chemprot. It should be at 85.99.",
+    "where": [
+     "16 Figure 7(a), orange dashed Domain-Specific reference line"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 16, Table 8 reports the Chemprot Task-Specific result as 85.99±0.3, whereas the orange dashed line in Figure 7(a) lies near 85.43, the Naive result in the same table. Page 4, Section 3.1 identifies the separately pretrained Task-Specific models as domain-specific models."
+   }
+  ]
+ },
+ {
+  "id": "R005",
+  "split": "test",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2604.14231v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "R005-1",
+    "type": "setup",
+    "desc": "The main evaluation used a random 80/20 train-test split and stratified five-fold cross-validation, allowing later transactions to enter training while earlier transactions were evaluated. The authors withdrew the v1 results and replaced this protocol with a leakage-controlled chronological evaluation.",
+    "where": [
+     "5 and within the training partition of the final 80/20 split. The held-out test set contains 118,108 ",
+     "8 All hyperparameters are tuned with a 5-fold stratified cross-validation grid search. Results are reported as mean ± standard deviation across the folds, and final performance is measured on a held-out 20% test set with 118,108 observations, including 4,133 fraud cases. "
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 8 describes stratified cross-validation and a 20% holdout without specifying chronological separation. Page 11 separately describes a temporal robustness experiment using a '75th-percentile chronological split: 442,905 train, 147,635 out-of-time test'. This distinction suggests that the main evaluation lacked temporal separation. However, the old text does not explicitly identify the main split as random or establish that future information actually entered training."
+   }
+  ]
+ },
+ {
+  "id": "R006",
+  "split": "test",
+  "source": "misconduct",
+  "reason": "不端与虚假内容",
+  "base": "未公开",
+  "cat": "cs",
+  "top": true,
+  "pages": 24,
+  "items": [
+   {
+    "iid": "R006-c1",
+    "type": "curve",
+    "desc": "The training-dynamics curves in Figure 5 are synthetic: their noise is reproduced by a NumPy pseudo-random stream with a fixed common seed, although the figure is presented as measured training results.",
+    "where": [
+     "Figure 5"
+    ],
+    "decidable": "yes",
+    "evidence_type": "data",
+    "evidence": "公开举报称该文训练曲线由 np.random.seed 生成；本版本对应图号由人工对照确定"
+   },
+   {
+    "iid": "R006-c2",
+    "type": "curve",
+    "desc": "The per-position Information Gain curves in Figure 6 are synthetic: their noise is reproduced by a NumPy pseudo-random stream with a fixed common seed, although presented as measured results.",
+    "where": [
+     "Figure 6"
+    ],
+    "decidable": "yes",
+    "evidence_type": "data",
+    "evidence": "公开举报称该文训练曲线由 np.random.seed 生成；本版本对应图号由人工对照确定"
+   },
+   {
+    "iid": "R006-c3",
+    "type": "curve",
+    "desc": "The search-call curves (lambda ablation, search avoidance) in Figure 10 are synthetic: their noise is reproduced by np.random.seed(0) normal noise, although presented as measured results.",
+    "where": [
+     "Figure 10"
+    ],
+    "decidable": "yes",
+    "evidence_type": "data",
+    "evidence": "公开举报称该文训练曲线由 np.random.seed 生成；本版本对应图号由人工对照确定"
+   }
+  ]
+ },
+ {
+  "id": "R007",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2608.22110v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 23,
+  "items": [
+   {
+    "iid": "R007-1",
+    "type": "number",
+    "desc": "Table 12 and Figure 3 report stale traffic measurements of 1.539, 0.753 and 0.197 bytes per parameter for fp16, int8 and 2-bit LUT. The replacement synchronized measurements give 2.009 for q50-fp16, 1.019 for q25-int8 and approximately 0.351 for q50-ternary, using total checkpoint parameters.",
+    "where": [
+     "3",
+     "12",
+     "14",
+     "15",
+     "19"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "arithmetic",
+    "evidence": "Table 11 on page 12 gives 8-second read totals, prediction times and parameter counts. Dividing total bytes by the estimated number of predictions and parameter count gives approximately 1.649 B/param for q50-fp16 (323.1 GB, 1.98 ms, 48.5M), 0.916 for q25-int8 (255.6 GB, 0.74 ms, 25.8M) and 0.305 for q50-ternary (124.5 GB, 0.95 ms, 48.5M). These disagree with Table 12, although the old PDF lacks synchronized prediction counts and sufficient channel provenance to reconstruct exact corrected measurements."
+   },
+   {
+    "iid": "R007-2",
+    "type": "claim",
+    "desc": "Section 7, Table 12 and Figure 3 incorrectly infer a constant approximately 0.77 traffic-to-nominal-width factor and attribute it to SRAM reuse, overlooking weights retained in fp16. The corrected inventory is Qb/8 + 2(P−Q) bytes for P total and Q quantized parameters, yielding measured-to-inventory ratios of 0.947–1.041 across traffic-positive models and no established constant reuse factor.",
+    "where": [
+     "1",
+     "3",
+     "10",
+     "13",
+     "14",
+     "15",
+     "19"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Table 5 on page 8 explicitly counts only non-embedding parameters, and page 9 mentions retained “BitNet exclusions” and describes the runtime signal as “aggregate activity over an interval.” Table 12 on page 14 nevertheless compares traffic with uniform widths of 2, 1 and 0.25 bytes per parameter. The old measurements do not isolate SRAM reuse or establish the complete mixed-width inventory. The exact corrected ratios require additional information."
+   }
+  ]
+ },
+ {
+  "id": "R008",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2211.07254v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 16,
+  "items": [
+   {
+    "iid": "R008-1",
+    "type": "formula",
+    "desc": "Equations (2) and (3) incorrectly use exp(−cos(z,z′)/τ′) in the Gaussian uniformity losses for images and reports. Both should use exp(cos(z,z′)/τ′), removing the negative sign.",
+    "where": [
+     "3 Section 2.2, Equation (2)",
+     "3 Section 2.2, Equation (3)",
+     "13 Appendix C.5.2, Equations (47)–(51), corresponding Gaussian uniformity derivation and definitions"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 3 describes the intended uniformity objective as “pushing representations within each sample away from other representations from the same sample.” For positive τ′, minimizing the printed exp(−cos/τ′) instead favors increasing cosine similarity, attaining its minimum when all representations coincide. Moreover, the normalized squared-distance identity on page 13 gives ‖ẑ−ẑ′‖² = 2−2cos(z,z′), so a Gaussian kernel exp(−‖ẑ−ẑ′‖²/(2τ′)) yields exp(cos(z,z′)/τ′) up to a constant factor."
+   }
+  ]
+ },
+ {
+  "id": "R009",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2412.10338v3",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "R009-1",
+    "type": "figure",
+    "desc": "Figure 5 provides only the bottom row's labels, misleadingly implying that all four rows share the same column identities. The GoPro and HIDE rows should be labeled Reference, Blurred, NAFNet, Restormer, UFPNet, FFTformer, LoFormer, Ours; the RWBI row should be labeled Blurred, MPRNet, NAFNet, Restormer, UFPNet, FFTformer, LoFormer, Ours; the existing labels apply only to RealBlur-J.",
+    "where": [
+     "5 Figure 5, subfigure captions for all four rows"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 5, Figure 5 identifies the third row as RWBI but displays only one set of column labels, beginning with 'Reference'. On page 6, Table 2 explicitly states: 'Comparisons of GoPro-trained networks evaluated on the real-world RWBI [57] test set which contains no reference image.' Thus the displayed labels cannot apply uniformly to all rows. The missing individual captions are visible in Figure 5, although the exact corrected model assignments cannot all be recovered from this contradiction alone."
+   }
+  ]
+ },
+ {
+  "id": "R010",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2310.12551v1",
+  "cat": "cs.RO",
+  "top": true,
+  "pages": 7,
+  "items": [
+   {
+    "iid": "R010-1",
+    "type": "formula",
+    "desc": "Equation (4) incorrectly maximizes Edata + λ1Einit + λ2Ereg, rewarding larger pose and deformation penalties. The corrected formulation maximizes Edata while minimizing Einit + λEreg.",
+    "where": [
+     "4 Equation (4)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 4 defines Einit as the squared distance from the initial pose and Ereg as a sum of squared deformation magnitudes and differences. It explicitly says excessive z-direction translation 'should be handled with Einit.' Page 5 states that λ1, λ2, w1, w2 and w3 'are set as 100, 1, 0.1, 10 and 1.' Maximizing these positive penalties encourages the deviations they are intended to suppress and makes the objective unbounded above."
+   },
+   {
+    "iid": "R010-2",
+    "type": "formula",
+    "desc": "Equation (6) incorrectly maximizes the weighted sum of squared reprojection residuals and regularization penalties. The IRLS update should minimize this sum to obtain a local descent step.",
+    "where": [
+     "4 Equation (6), Section III-D"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4 states that 'Equation (6) is a typical least squares iteration and can be solved using the Gauss-Newton algorithm' and that 'Levenberg-Marquardt is adopted as the minimizer.' The Gaussian weights are positive and fixed during the iteration. Maximizing the weighted squared residuals contradicts this least-squares minimization and favors larger registration errors."
+   }
+  ]
+ },
+ {
+  "id": "R011",
+  "split": "test",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2604.14222v1",
+  "cat": "cs.IR",
+  "top": false,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "R011-1",
+    "type": "setup",
+    "desc": "The FinanceBench evaluation is presented as retrieval over real SEC filings, including in Table 4 and Figure 6, although the retrieval corpus consisted of supplied evidence snippets. The results should be described as evaluation over those snippets, and conclusions attributing performance gains to full-document structural complexity should be qualified.",
+    "where": [
+     "4 FinanceBench provides pre-extracted evidence\npassages enabling evaluation without raw PDF access. ",
+     "6 Table 4 presents results on FinanceBench (n = 50, real SEC 10-K and 10-Q filings). ",
+     "7 Table 4: Performance on FinanceBench real SEC filings (n = 50, same LLM-as-judge protocol). ",
+     "7 Figure 6: FinanceBench evaluation on real SEC filings. ",
+     "8 supports the PageIndex hypothesis [2] that reasoning-based retrieval benefits from the richer\nstructural signals present in real professional documents. "
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 4 explicitly mentions pre-extracted evidence passages and evaluation without raw PDF access, while pages 6–8 characterize the experiment as validation on real filings and attribute the results to document structure. This raises a methodological concern, although the old text does not explicitly establish that only supplied snippets were indexed."
+   }
+  ]
+ },
+ {
+  "id": "R012",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2411.04421v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 7,
+  "items": [
+   {
+    "iid": "R012-1",
+    "type": "formula",
+    "desc": "In Section 2, immediately after Equation (1), the Gaussian prior is incorrectly written as p(θ) = N(0, v₀B). Its covariance should be v₀I, where I is the identity matrix.",
+    "where": [
+     "2 Section 2, paragraph immediately following Equation (1)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 2 explicitly describes the prior as “a zero mean isotropic Gaussian with a scalar variance v0.” By definition, such a Gaussian has covariance v₀I. The same page identifies B as one of LoRA’s low-rank parameters, which cannot generally serve as the identity matrix in the covariance."
+   }
+  ]
+ },
+ {
+  "id": "R013",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2303.15149v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 13,
+  "items": [
+   {
+    "iid": "R013-1",
+    "type": "figure",
+    "desc": "Figure 3 incorrectly labels the training objective after summing the proposal scores as “Softmax”. The label should be “Cross Entropy”, consistent with Equation (5).",
+    "where": [
+     "4 Figure 3, vertical label to the right of the class-score vector"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4, Section 3.2 states “Training happens via multi-class cross entropy,” followed by Equation (5), which defines the cross-entropy loss on the summed proposal scores. Equations (3) and (4) apply softmax earlier, within the classification and detection branches. Figure 3 incorrectly labels the stage following score aggregation as Softmax."
+   }
+  ]
+ },
+ {
+  "id": "R014",
+  "split": "test",
+  "source": "misconduct",
+  "reason": "不端与虚假内容",
+  "base": "未公开",
+  "cat": "cs",
+  "top": true,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "R014-1",
+    "type": "citation",
+    "desc": "Reference does not exist as cited or has wrong metadata: Dinghuai Zhang, Yang Song, Inderjit Dhillon, and Eric Xing. Defense against adversarial attacks using spectral regularization. In International Conference on Learning Representations (ICLR), 2020. (No Match)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "No Match"
+   }
+  ]
+ },
+ {
+  "id": "R015",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2206.13405v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 10,
+  "items": [
+   {
+    "iid": "R015-1",
+    "type": "conflict",
+    "desc": "The abstract incorrectly expands MSCR as “mean statistical corruption robustness.” The correct name of the proposed metric is “minimal separation corruption robustness.”",
+    "where": [
+     "1 Abstract, first expansion of MSCR"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 3 explicitly states, “Accordingly, we call our metric “Minimal Separation Corruption Robust-\nness” (MSCR).” The preceding sentence explains that the metric is based on minimal class separation, confirming the intended expansion."
+   }
+  ]
+ },
+ {
+  "id": "R016",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2503.14299v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 30,
+  "items": [
+   {
+    "iid": "R016-1",
+    "type": "figure",
+    "desc": "In Figure 3 (left panel), the three ε-balls are drawn with an excessive radius, producing a common intersection. For ε = 1.1/√2, the balls should intersect pairwise but have no common intersection.",
+    "where": [
+     "7 Figure 3, left panel"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 7, the left panel visibly shows a region shared by all three balls, whereas the caption states that the conflict hypergraph \"does not contain the hyperedge {1, 2, 3}.\" The stated canonical basis points in R³ have minimum enclosing radius √(2/3) ≈ 0.8165, greater than ε = 1.1/√2 ≈ 0.7778, confirming that a common intersection is impossible."
+   }
+  ]
+ },
+ {
+  "id": "R017",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2611.32899v2",
+  "cat": "cs.CV",
+  "top": false,
+  "pages": 27,
+  "items": [
+   {
+    "iid": "R017-1",
+    "type": "figure",
+    "desc": "Table 4 is cut off during the M-SYNTH metadata-only row. It should complete that row and include all six CBIS-DDSM rows, the INbreast geometry row and the VinDr-Mammo geometry row.",
+    "where": [
+     "11 Table 4, bottom of page"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 9 states “Table 4 lists every control result. Figure 2 shows the same rows.” The control plot on page 10 includes CBIS-DDSM, INbreast and VinDr-Mammo, but Table 4 on page 11 ends mid-verdict at “pass (0.50 by” and page 12 starts with Table 5."
+   },
+   {
+    "iid": "R017-2",
+    "type": "figure",
+    "desc": "The pre-training control plot caption, labelled Figure 1 in the old version and Figure 2 in the correction, is cut off mid-word. The missing text explains that both CBIS-DDSM cohorts fall below the stop on the official splits and specifies the control coverage and VinDr-Mammo subset.",
+    "where": [
+     "10 Figure 1 (corrected Figure 2), end of caption"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "The caption ends at “calcifica-” at the bottom of page 10. Page 11 begins with Table 4 rather than the continuation. Page 3 independently states that “the mass and calcification cohorts are below the stop.”"
+   },
+   {
+    "iid": "R017-3",
+    "type": "figure",
+    "desc": "The two figure numbers are reversed relative to the textual references. The KAU-BCMD sample images should be Figure 1 and the six-dataset pre-training control plot should be Figure 2.",
+    "where": [
+     "9 Section 3.1, Figure 2 reference",
+     "10 Control plot caption",
+     "12 Section 3.2, Figure 1 reference",
+     "13 KAU-BCMD sample image caption",
+     "22 Data availability, Figure 1 reference"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 9 says “Table 4 lists every control result. Figure 2 shows the same rows.” The control plot on page 10 is labelled Figure 1. Page 22 says “Figure 1 reproduces six images from KAU-BCMD” but the sample images on page 13 are labelled Figure 2."
+   }
+  ]
+ },
+ {
+  "id": "R018",
+  "split": "test",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2604.17716v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "R018-1",
+    "type": "setup",
+    "desc": "The study treats Type 2 AUROC as independent criterion validation of the validity screen, although the screening statistic and AUROC are algebraically closely related and use the same items and confidence probe. The observed association should be reported descriptively, without claiming independent criterion validation.",
+    "where": [
+     "1 This paper provides a first concurrent criterion validation against selective prediction. ",
+     "2 Showing that the former predicts the latter establishes that the clinical methodology transfers, not merely that the indices have face validity. ",
+     "3 Type 2 AUROC. AUROC of ordinal confidence predicting binary correctness. ",
+     "7 Per-track r(confidence, correct) predicts per-track AUROC across all 107 model-track observations. ",
+     "10 This paper provides the first concurrent deployment-facing criterion validation of a psychometric validity screen for LLM confidence signals. "
+    ],
+    "decidable": "yes",
+    "evidence_type": "design",
+    "evidence": "Page 2 states that tier assignments use aggregate KEEP/WITHDRAW data. Page 3 defines ordinal confidence as KEEP+BET = 3, KEEP+NO BET = 2, WITHDRAW+BET = 1, WITHDRAW+NO BET = 0, so the screening probe determines all rankings between KEEP and WITHDRAW groups. For binary confidence, AUROC equals 0.5 + 0.5[P(KEEP|correct) − P(KEEP|incorrect)], and the confidence–correctness correlation is proportional to the same difference. BET further resolves ties but does not remove this dependence. Page 9 explicitly acknowledges that the metrics and classifications use the same dataset and measure the same discrimination construct. The split-half procedure on page 5 separates items but retains the closely related measures."
+   }
+  ]
+ },
+ {
+  "id": "R019",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2303.08983v2",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 28,
+  "items": [
+   {
+    "iid": "R019-1",
+    "type": "number",
+    "desc": "Table 7 reports incorrect Avg. values for all six rows. In ImageNet and ImageNet+ order, MobileNetV3-Large should read 30.4 and 37.1 instead of 31.1 and 37.6, ResNet-50 should read 37.9 and 43.7 instead of 38.3 and 43.9, and SwinTransformer-Tiny should read 39.6 and 51.1 instead of 35.7 and 42.2.",
+    "where": [
+     "8 Table 7, Avg. column, all six rows"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 9, Table 9 defines ImageNet-OOD as \"the average of ImageNet-V2/A/R/S/O/C accuracies.\" Applying this six-dataset average to Table 7 on page 8, first averaging the three ImageNet-V2 variants, gives 30.4, 37.1, 37.9, 43.7, 39.6 and 51.1 in row order. For example, the SwinTransformer-Tiny ImageNet+ row gives ((81.5 + 74.1 + 85.3)/3 + 30.2 + 58.0 + 40.8 + 50.6 + 46.6)/6 = 51.0833, which rounds to 51.1, contradicting the reported 42.2."
+   }
+  ]
+ },
+ {
+  "id": "R020",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2110.14759v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 34,
+  "items": [
+   {
+    "iid": "R020-1",
+    "type": "formula",
+    "desc": "For concave f with adaptive stepsizes or line search (14), the bottom-right cell of Theorem 1's table and the last row of Table 5 give the unnecessarily loose optimality upper bound 2Δ₀/(k+1) instead of Δ₀/(k+1). Correspondingly, Table 5 gives the decrease lower bound Sₖ/2 instead of Sₖ.",
+    "where": [
+     "6 Theorem 1, bottom-right cell (concave f, adaptive or line search)",
+     "25 Table 5, last row, decrease lower bound and optimality upper bound"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "math",
+    "evidence": "Page 24, Section B.2.3, states that the concave case follows by “setting Lf = 0 in the ‘convex g’ case.” On page 22, equation (67) gives Fₖ − Fₖ₊₁ ≥ Sₖ − (Lf/2)rₖ ≥ Sₖ/2. Setting Lf = 0 in the first inequality gives the stronger decrease Sₖ directly for the full step. Exact line search does at least as well because equation (14) on page 6 permits α = 1. Summing gives min₀≤ᵢ≤ₖ Sᵢ ≤ Δ₀/(k+1). The old bounds are mathematically valid but weaker, so the old PDF alone cannot conclusively establish that the factor of two was unintended."
+   }
+  ]
+ },
+ {
+  "id": "R021",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2607.16173v1",
+  "cat": "cs.RO",
+  "top": false,
+  "pages": 6,
+  "items": [
+   {
+    "iid": "R021-1",
+    "type": "formula",
+    "desc": "The residual covariance formula immediately before old Eq. (7) incorrectly rotates endpoint b's covariance instead of endpoint a's. It should be Σₘ = Σᵂ_b + R̂Σᵂ_aR̂ᵀ, as numbered Eq. (7) in the corrected version.",
+    "where": [
+     "3 Uncertainty propagation, between Eqs. (6) and (7)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 2, immediately after Eq. (5), defines the refined residual as m̃(u) = Xᵂ_b(u′) − (R̂Xᵂ_a(u) + t̂). Page 3 assumes independent endpoints. The residual Jacobians with respect to endpoints a and b are therefore −R̂ and I, respectively. Covariance propagation gives R̂Σᵂ_aR̂ᵀ + Σᵂ_b, whereas the printed formula applies the rotation to Σᵂ_b."
+   }
+  ]
+ },
+ {
+  "id": "R022",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2604.21395v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 29,
+  "items": [
+   {
+    "iid": "R022-1",
+    "type": "claim",
+    "desc": "Proposition 6 incorrectly claims that the anisotropy ratio for an arbitrary fixed unit vector w is maximised at d_x by an isotropic Jacobian. The bound applies to the worst-case ratio min_{||w||=1} A(ϕ,w), which is at most d_x and attains d_x when the expected Jacobian Gram matrix is isotropic.",
+    "where": [
+     "6 Proposition 6 (Jacobian Anisotropy Lower Bound)",
+     "26 Appendix N, proof of Proposition 6, paragraph beginning “Isotropy maximises A.”"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 6 defines A as E[||J||_F²]/E[||Jw||²]. Page 26 claims that isotropy gives F/d, “achieving the minimum over unit vectors w under the Frobenius constraint.” Take d=2, w=(1,0), and a constant Jacobian J=diag(ε,√(1−ε²)). Its squared Frobenius norm is 1, but A=1/ε², which exceeds 2 for ε²<1/2 and is unbounded as ε approaches zero. For the worst-case ratio, writing M=E[JᵀJ] gives min_w A=tr(M)/λ_max(M)≤d, with equality for isotropic M. The supplied new.txt retains the old proposition and proof verbatim despite the correction announced in the note."
+   }
+  ]
+ },
+ {
+  "id": "R023",
+  "split": "test",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2111.06977v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "R023-1",
+    "type": "number",
+    "desc": "Table 4 (PARC Results) incorrectly labels the runtime column as seconds (s). The correct unit is milliseconds (ms), with all numerical values unchanged.",
+    "where": [
+     "8 Table 4, third column header"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 5 and Figure 2(b) on page 7 report RSA R-50 runtime as 102.7 ± 15.6 milliseconds, whereas Table 4 reports the identical value in seconds. The runtimes 42.1 ± 8.3 for 1-NN CV and 716.2 ± 633.2 for Logistic also recur under the millisecond headers."
+   }
+  ]
+ },
+ {
+  "id": "R024",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2603.05573v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 26,
+  "items": [
+   {
+    "iid": "R024-1",
+    "type": "formula",
+    "desc": "The indexing error in the nilpotency-class versus derived-length bound propagates through Corollary 3.6, Proposition 3.7 and Figure 2. A k-layer abelian SSM supports truncation through class 2^k−1, not 2^(k−1), giving error O(ϵ^(2^k)) instead of O(ϵ^(2^(k−1)+1)), and the depth bound and Figure 2 reference curve should use ⌊log₂ T⌋+1 instead of ⌈log₂ T⌉+1.",
+    "where": [
+     "5 Corollary 3.6 O(ϵ2k−1+1). O(ϵ2k\n).",
+     "5 Proposition 3.7 ⌈log2 T⌉+ 1 ⌊log2 T⌋+ 1",
+     "6 Figure 2, theoretical reference curve, legend and caption ⌈log2 T⌉+ 1 ⌊log2 T⌋+ 1",
+     "23 Appendix C.5, proof of Corollary 3.6 It is well known that a nilpotent Lie algebra with class c has maximal derived length of ⌈log2 c⌉+1 k ≤⌈log2(c + 1)⌉= ⌊log2 c⌋+ 1",
+     "24 Appendix C.6, proof of Proposition 3.7 ⌈log2 T⌉+ 1 ⌊log2 T⌋+ 1"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 2 defines g(0) = g, g(i) = [g(i−1), g(i−1)] and g0 = g, gi = [g, gi−1]. These definitions and the Jacobi identity imply g^(k) ⊆ g_(2^k−1). In particular, every class-3 algebra has g^(2) ⊆ g_3 = 0, contradicting the claimed maximal derived length of ⌈log₂ 3⌉+1 = 3 on page 23. Page 19 also states that the i-th Magnus term belongs to the (i−1)-th lower central series member. Thus two layers suffice through order 3, with first omitted order 4 rather than 3. Generally the sufficient depth is ⌊log₂ T⌋+1, corresponding to maximum length 2^k−1 rather than 2^(k−1) in Figure 2. The original existence bounds are weaker but still valid as upper bounds; the demonstrable error is the claimed maximal derived length and resulting indexing of the construction."
+   }
+  ]
+ },
+ {
+  "id": "R025",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2410.11043v1",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 10,
+  "items": [
+   {
+    "iid": "R025-1",
+    "type": "conflict",
+    "desc": "Table 1 reverses the transcript examples for the Cliffhanger and Backbiter algorithms. The Cliffhanger column should contain the embedded backchannels (“Okay. That’s cool. Yeah. Yeah. Sure.”), while the Backbiter column should retain only “That’s cool.” in that turn.",
+    "where": [
+     "4 Table 1, Cliffhanger Algorithm and Backbiter Algorithm columns"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Section 3.3 on page 3 states that “the Cliffhanger algorithm embeds backchannels within more substantive utterances” and that “the Backbiter algorithm completely separates the backchannel turns from the conversational flow.” Table 1 on page 4 explicitly identifies backchannels through boldface (“Backchannel utterances bolded.”), yet the Cliffhanger column omits the bolded acknowledgements and the Backbiter column includes them, contrary to these definitions."
+   }
+  ]
+ },
+ {
+  "id": "R026",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2511.04479v2",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 23,
+  "items": [
+   {
+    "iid": "R026-1",
+    "type": "number",
+    "desc": "Table 2 reports incorrect deletion totals for G27, Q32, Q72 and Q7, respectively. The values 61.69, 28.17, 29.33 and 45.90 should be 42.38, 28.57, 29.83 and 37.33 (×10⁴).",
+    "where": [
+     "7 61.69\n28.17\n29.33\n45.90 42.38\n28.57\n29.83\n37.33"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 7, summing the 13 task rows in each Deletions column gives 42.38, 28.57, 29.83 and 37.33. For example, G27 has 0.16 + 0.30 + 3.49 + 0.21 + 0.22 + 10.05 + 6.07 + 18.38 + 0.88 + 0.48 + 1.22 + 0.91 + 0.01 = 42.38, contradicting 61.69."
+   },
+   {
+    "iid": "R026-2",
+    "type": "claim",
+    "desc": "The discussion of Table 2 incorrectly concludes that Gemma3 27B has the lowest deletion count (28.17) and minimizes omissions, attributing a Document parsing count of 5.09 to it. G27 actually has the highest deletion count (42.38), including 18.38 for Table parsing and 10.05 for Document parsing, indicating greater susceptibility to omissions.",
+    "where": [
+     "8 As shown in Table 2, Gemma3 27B (G27) yields\nthe lowest overall deletion count (28.17), with\nparticularly strong performance in structurally de-\nmanding tasks such as Table parsing (18.38) and\nDocument parsing (5.09). These results suggest\nthat G27 exhibits more stable and conservative gen-\neration behavior, minimizing omission-related er-\nrors in complex text-structured scenarios. As shown in Table 2, Gemma3 27B (G27) pro-\nduces the highest overall deletion count (42.38),\nwith particularly large deletion values in struc-\nturally demanding tasks such as Table Parsing\n(18.38) and Document Parsing (10.05). These re-\nsults suggest that G27 is more prone to omission-\nrelated errors, reflecting a concise generation style."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 7, Table 2 assigns both 28.17 in the original deletion Total row and 5.09 in Document parsing to Q32, not G27. G27 has 10.05 Document parsing deletions and 18.38 Table parsing deletions, both the largest among the four models. Summing the task rows also establishes that G27 has the highest overall deletion count, 42.38."
+   },
+   {
+    "iid": "R026-3",
+    "type": "number",
+    "desc": "Table 2's Correct totals for G27, Q32, Q72 and Q7 should be 91.65, 100.08, 111.22 and 98.73 instead of 111.85, 120.88, 136.42 and 118.84 (×10⁴). The discussion repeats the incorrect Q72 and Q32 totals, although their ranking remains correct.",
+    "where": [
+     "7 111.85\n120.88\n136.42\n118.84 91.65\n100.08\n111.22\n98.73",
+     "8 VL 72B achieves the highest count (136.42), fol-\nlowed by Q32 (120.88) VL 72B achieves the highest count (111.22), fol-\nlowed by Q32 (100.08)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 7, summing the 13 task rows in the four Correct columns gives 91.65, 100.08, 111.22 and 98.73, respectively. The printed totals exceed these sums by 20.20, 20.80, 25.20 and 20.11."
+   },
+   {
+    "iid": "R026-4",
+    "type": "number",
+    "desc": "Table 2's insertion totals for Q32, Q72 and Q7 should be 172.48, 142.23 and 125.64 instead of 172.47, 144.19 and 146.73 (×10⁴). The discussion also repeats Q32's incorrect total of 172.47.",
+    "where": [
+     "7 172.47\n144.19\n146.73 172.48\n142.23\n125.64",
+     "8 the highest number of insertions (172.47), driven the highest number of insertions (172.48), driven"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 7, the 13 task rows in the Q32, Q72 and Q7 Insertions columns sum to 172.48, 142.23 and 125.64. The Q72 and Q7 discrepancies of 1.96 and 21.09 clearly exceed rounding uncertainty. The 0.01 discrepancy for Q32 alone could be explained by rounding."
+   },
+   {
+    "iid": "R026-5",
+    "type": "number",
+    "desc": "Table 2's substitution totals for Q72 and Q7 are incorrectly reported as 20.59 and 25.78. They should be 20.25 and 25.23 (×10⁴), respectively.",
+    "where": [
+     "7 20.59\n25.78 20.25\n25.23"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 7, the 13 task entries in the Q72 Substitutions column sum to 20.25 and those in the Q7 column sum to 25.23. The differences from the printed totals are 0.34 and 0.55, respectively, exceeding possible rounding discrepancies."
+   }
+  ]
+ },
+ {
+  "id": "R027",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2509.25482v1",
+  "cat": "cs.AI",
+  "top": false,
+  "pages": 14,
+  "items": [
+   {
+    "iid": "R027-1",
+    "type": "formula",
+    "desc": "In Appendix A, Eq. (50) incorrectly retains u_t as a joint variable in the denominator of the inner logarithm. The denominator should be p(y_t, Θ | u_t, y_*, D_k), since the action prior p(u_t) has already been factored out.",
+    "where": [
+     "11 Appendix A, Eq. (50), denominator of the inner logarithm"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "On page 11, Eq. (49) contains the joint denominator p(yt, Θ, ut | y∗, Dk). Eq. (50) extracts the term ln[q(ut)/p(ut)] but retains the full joint denominator, counting the action prior twice. The definition of G(ut) immediately below Eq. (51) explicitly uses 'ln q(Θ)/p(yt, Θ | ut, y∗, Dk)', confirming the conditional denominator required for the equality between Eqs. (50) and (51)."
+   }
+  ]
+ },
+ {
+  "id": "R028",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2110.02544v2",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "R028-1",
+    "type": "formula",
+    "desc": "The definition of z(i) following Equation (4) uses two incorrect offsets. It should be z(i) = (i/N)(2π/ωd)⌈N/(2π/ωd)⌉ instead of ((i−1)/N)(2π/ωd)⌈(N+1)/(2π/ωd)⌉.",
+    "where": [
+     "5 where z(i) = i−1\nN\n2π\nωd\nl\nN+1\n2π/ωd\nm where z(i) =\ni\nN\n2π\nωd\nl\nN\n2π/ωd\nm"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "math",
+    "evidence": "Page 5 specifies wavelengths up to N, and Appendix B on page 13 fixes the last half of the wavelengths to N. For wavelength N, the old ceiling gives ⌈(N+1)/N⌉ = 2 instead of 1, producing a spacing of 2 instead of 1. This reveals a potential discrepancy in the intended encoding, although the exact indexing convention cannot be established independently."
+   },
+   {
+    "iid": "R028-2",
+    "type": "setup",
+    "desc": "Appendix D incorrectly describes the sixth CVRP node feature as the demand preceding node i, duplicating the fourth feature. It should be the sum of demands from node i through the end of its route, including node i.",
+    "where": [
+     "15 and 6) sum of demands of the nodes preceding node i in the same sub-route. 6) sum of demands of the corresponding route after node i (including node i)."
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 15 already defines feature 4 as “sum of demands of the corresponding route before node i”. The old definition of feature 6 repeats that quantity. The duplication is apparent, although the intended replacement cannot be proved from the old PDF alone."
+   },
+   {
+    "iid": "R028-3",
+    "type": "claim",
+    "desc": "Section 5.1 claims that DACT at T=5k produces lower gaps than NeuRewriter and NLNS, although Table 1 reports no gaps for either baseline. The correction compares objective values with NeuRewriter and separately compares DACT and NLNS at T=10k, reporting smaller DACT gaps on CVRP20 and CVRP50 and comparable gaps on CVRP100.",
+    "where": [
+     "9 our DACT with T=5k produces lower gaps than that of improvement models including NeuRewriter and NLNS. T=5k achieves better objective values than that of NeuRewriter.",
+     "8 NLNS [27]\n6.19#\n-\n6m#\n10.54#\n-\n11m#\n15.99#\n-\n16m# NLNS [27] (T=10k)\n6.17\n0.60%\n(1.5h)#\n10.49\n1.12%\n(2.5h)#\n15.88\n1.49%\n(5h)#"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 8 displays dashes in all three gap columns for both NeuRewriter and NLNS. Its footnote explicitly says the marked results are “not directly comparable to ours.” Consequently, the claimed gap comparison on page 9 is unsupported by the reported experiment."
+   },
+   {
+    "iid": "R028-4",
+    "type": "conflict",
+    "desc": "The CVRPLIB comparison text incorrectly labels the AM-sampling baseline as N=5k. It should be N=10k, consistent with Table 5.",
+    "where": [
+     "17 AM-sampling (N=5k), and POMO×8 augment in terms of gap on all instances. AM-sampling (N=10k), and POMO×8 augment in terms of gap on all instances.",
+     "18 AM-sampling\n(N=10k) AM-sampling\n(N=10k)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "The CVRPLIB discussion on page 17 specifies N=5k, whereas the corresponding AM-sampling column in Table 5 on page 18 explicitly specifies N=10k."
+   }
+  ]
+ },
+ {
+  "id": "R029",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2311.13664v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "R029-1",
+    "type": "setup",
+    "desc": "The original Table 1 comparison used identical SGD learning rates and fixed LPC inference settings without separately tuning the methods. The correction tunes VAE parameter learning rates and LPC inference learning rates and β, selecting VAE rates of 0.001, 0.0008 and 0.001 and LPC (inference rate, β) pairs of (0.1, 0.25), (0.1, 0.25) and (0.001, 0) for CIFAR10, CelebA and SVHN respectively.",
+    "where": [
+     "7 Section 3.2, fixed settings for final experiments",
+     "8 Table 1",
+     "9 Section 3.3, experimental comparison",
+     "15 Appendix A.1, Table 3"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 7 explicitly fixes the unpreconditioned and preconditioned LPC step sizes at 0.001 and 0.1 respectively. Page 9 specifies identical SGD hyperparameters and acknowledges no extensive LPC finetuning. Table 3 on page 15 gives a default learning rate of 0.001 and β of 0.99. These establish the limitation of the comparison, although the old PDF cannot establish how separate tuning would change performance."
+   },
+   {
+    "iid": "R029-2",
+    "type": "setup",
+    "desc": "The original preconditioning robustness experiment in Figure 3 and Figure 6 (right) compared preconditioning against no preconditioning using only the default β of 0.99. Corrected Figure 4 tests multiple β values to assess how preconditioning strength affects robustness.",
+    "where": [
+     "7 Section 3.2 and Figure 3",
+     "15 Appendix A.1, Table 3",
+     "17 Figure 6, right panel"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 7 describes varying the Langevin step size from 0.01 to 0.5 and reports only two conditions, “Preconditioning” and “No Preconditioning.” Page 15 specifies β = 0.99 by default, and page 17 shows the same two conditions for FID. The restricted experimental scope is visible, but it does not by itself invalidate the reported comparison at the tested setting."
+   }
+  ]
+ },
+ {
+  "id": "R030",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2507.12462v2",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 13,
+  "items": [
+   {
+    "iid": "R030-1",
+    "type": "number",
+    "desc": "Table 1 contains three incorrect averages. LocoTrack's average OA should be 82.1 instead of 82.3, Ours-offl− with MegaSAM's average OA should be 90.3 instead of 90.5, and Ours-offl+ with Full-ours' average AJ should be 21.4 instead of 21.2. The introduction's corresponding AJ improvement over DELTA should consequently be 63.4% instead of 61.8%.",
+    "where": [
+     "6 Table 1, Average columns, LocoTrack, Ours-offl− with Mega, and Ours-offl+ with Full-ours",
+     "2 Introduction, TAPVid-3D evaluation summary"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table 1 gives LocoTrack OA values (83.5 + 82.8 + 80.1)/3 = 82.13, Ours-offl− with Mega OA values (93.7 + 90.0 + 87.3)/3 = 90.33, and Full-ours AJ values (24.6 + 17.6 + 21.9)/3 = 21.37. Rounding to one decimal gives 82.1, 90.3 and 21.4. Using DELTA's displayed average AJ of 13.1 gives (21.4/13.1 − 1) × 100 = 63.4%."
+   },
+   {
+    "iid": "R030-2",
+    "type": "conflict",
+    "desc": "Section 4.1 incorrectly reports average AJ of 18.7 and APD3D of 27.4 for Ours-offl− using UniDepthV2. The corresponding Table 1 values are 17.7 and 26.0, respectively.",
+    "where": [
+     "7 Section 4.1, Better depth estimation is crucial for 3D tracking",
+     "6 Table 1, Ours-offl−, Univ2 row"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 6, Table 1 reports 17.7 AJ and 26.0 APD3D for Ours-offl− with Univ2. The quoted 18.7 is the AJ of Ours-offl− with Mega, and 27.4 is the APD3D of TAPIP3D. Page 7 explicitly identifies the configuration as using UniDepthV2."
+   },
+   {
+    "iid": "R030-3",
+    "type": "conflict",
+    "desc": "Section 4.3 describes depth-estimation ablations and attributes results for Ours-Synthetic and Ours-Real-Full to Table 2, although that table contains neither configuration. The correction removes the unsupported depth-ablation discussion and its introductory reference.",
+    "where": [
+     "8 Section 4.3, introductory paragraph",
+     "9 Section 4.3, Depth Estimation paragraph",
+     "6 Table 2, Video depth evaluation"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 6, Table 2 lists DepthCrafter, VDA, DUSt3R, MonST3R, CUT3R, VGGT, MegaSAM and a single Ours row. It contains no Ours-Synthetic or Ours-Real-Full results from which the claimed effects on Sintel and KITTI could be established."
+   },
+   {
+    "iid": "R030-4",
+    "type": "number",
+    "desc": "Table 1 places SceneTracker's DriveTrack 6.8 and PStudio 12.7 in the AJ columns instead of APD3D. The second-best highlighting also needs correction, including PStudio OA of 87.3 instead of 86.7 and the corrected average OA of 90.3.",
+    "where": [
+     "6 Table 1, SceneTracker row and best/second-best highlighting"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table 1 reports SceneTracker's average APD3D as 14.2 and leaves average AJ blank. The three values (23.1 + 6.8 + 12.7)/3 equal 14.2 exactly, establishing the intended column alignment. The PStudio OA column has 87.4 as its maximum and 87.3 as its second-highest value, yet 86.7 is underlined. The average OA column similarly places the recomputed 90.3 second behind 90.6."
+   },
+   {
+    "iid": "R030-5",
+    "type": "claim",
+    "desc": "The abstract gives an unqualified 30% tracking improvement and 50× speedup without identifying the comparisons that support them. The correction specifies over 50% improvement against prior camera-space methods and over 13% against concurrent world-space baselines on TAPVid-3D, and grounds the runtime claim in a reported 55.4× comparison of 12.8 s versus 709.9 s for MegaSAM + SpatialTracker on a 150-frame video.",
+    "where": [
+     "1 Abstract, final sentence",
+     "8 Section 4.2.1, Quantitative Results, runtime comparison"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 2 reports gains of 61.8% and 50.5% over DELTA. Page 6, Table 1 gives Full-ours versus TAPIP3D averages of 21.2 versus 18.8 AJ and 31.0 versus 27.4 APD3D, approximately 12.8% and 13.1% improvements. These comparisons do not identify a common 30% gain. Page 8 gives only 5–10 minutes versus 5–10 seconds for 100 frames, ranges compatible with multiple speedups. The old PDF cannot establish the corrected 150-frame timing measurements or uniquely disprove the approximate 50× claim."
+   },
+   {
+    "iid": "R030-6",
+    "type": "citation",
+    "desc": "Five citation assignments identify the wrong works. In the old numbering, CoTracker3 should cite [32] instead of [33], MegaSAM should cite [42] instead of [74], Video Depth Anything should cite [9] instead of [87], and Lightspeed should cite [62] instead of [12]. ScanNet++ should cite the ScanNet++ paper instead of the original ScanNet [12], with the corrected reference numbered [88] in the new version.",
+    "where": [
+     "4 CoTracker3 reference",
+     "5 Training datasets, ScanNet++ reference",
+     "6 Table 2, MegaSAM row",
+     "7 Section 4.2.1, Baselines, Video Depth Anything",
+     "8 Table 3 caption, Lightspeed, and Section 4.3, CoTracker3 reference"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "The old paper itself cites CoTracker3 [32] on pages 3, 5 and 6, MegaSAM [42] on pages 2, 6–8, Video Depth Anything as VDA [9] in Table 2 on page 6, and Lightspeed [62] in Section 4.2.2 on page 8. Its bibliography identifies [12] as ScanNet on page 9, [33] as the earlier CoTracker work on page 10, [74] as VGGT on page 12, and [87] as Depth Anything on page 12. These identities conflict with the cited method or dataset names. The new bibliography renumbers several references."
+   }
+  ]
+ },
+ {
+  "id": "R031",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2604.15010v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 24,
+  "items": [
+   {
+    "iid": "R031-1",
+    "type": "conflict",
+    "desc": "Section 5 reports 71% localization for Gemma 2 2B with the 2.5M CLT, and Table 1 gives a combined Gemma range of 70–71%. The correct rate is 164/264 = 62.1%, making the combined range 62–70%.",
+    "where": [
+     "5 Table 1, Localization row, and Section 5, 2.5M CLT",
+     "17 Appendix D.2",
+     "18 Appendix D.4, cross-model summary"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 17 explicitly states “Localization rate: 164/264 = 62.1%.” Page 18 reports 69.9% and 62.1% for the two Gemma configurations, contradicting Table 1 on page 5."
+   },
+   {
+    "iid": "R031-2",
+    "type": "conflict",
+    "desc": "Section 5 and Appendix D report different Llama 524K sweep sizes and best redirects without distinguishing the runs. The initial 47-pair sweep localized 40/47 (85.1%) with best P(“that”) = 0.834 (21,829×), while the relabeled 44-pair rerun localized 36/44 (81.8%) with the worked pair reaching 0.777 (133,879× its own baseline).",
+    "where": [
+     "5 Table 1 and Section 5, Llama 3.2 1B",
+     "18 Appendices D.3 and D.4"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 5 reports “44 pairs (4 prompts × 11 alternative groups)” and a best redirect of 0.777. Page 18 reports “Llama 3.2 1B, 524K CLT: 47 pairs” and “Best redirect: P(“that”) = 0.834 (21,829×).” The discrepancy is visible, although the old PDF does not establish the provenance of the two runs."
+   },
+   {
+    "iid": "R031-3",
+    "type": "claim",
+    "desc": "The abstract, introduction and Figure 1 overstate the replication of Anthropic’s planning-site localization. The single-position spike replicates in shape, but the effective commitment site is the final prompt token in Gemma and Llama, whereas Anthropic’s site is the newline between lines.",
+    "where": [
+     "1 Abstract and introduction, Q2",
+     "2 Contributions, item 1",
+     "4 Figure 1 caption",
+     "5 Table 1 and Section 5, A2"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 5 explicitly acknowledges “Anthropic’s planning site is the newline token between lines” and “ours is the last token before generation.” Figure 1 on page 4 places the 0.457 spike at the last position. The difference in site identity is therefore apparent, although the subsequent experimental finding that the newline is causally inert cannot be independently established from the old PDF."
+   },
+   {
+    "iid": "R031-4",
+    "type": "claim",
+    "desc": "The paper overstates its evidence by claiming a first independent replication, universal CLT necessity, an established commitment threshold above 16 layers, and an architectural property of transformers generally. The novelty claim should be dropped, steering success restricted to the tested methods, the depth threshold presented as a two-model hypothesis, and cross-task recurrence limited to the decoder-only models tested.",
+    "where": [
+     "1 Abstract and introduction, Q1 and Q4",
+     "2 Contributions and related work",
+     "3 Section 4, tested steering methods",
+     "7 Section 7, two-stage model and A4",
+     "9 Discussion and depth limitations",
+     "10 Conclusion"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 3 describes only six alternative methods. Page 7 compares two models and acknowledges “We did not test L10–L16 or L17–L21 in isolation.” Page 9 acknowledges differences in training data, tokenizer and architecture and explicitly says “the depth claim is suggestive rather than causal.” These limitations establish overgeneralization, although disproving priority or identifying successful external alternatives requires outside literature."
+   }
+  ]
+ },
+ {
+  "id": "R032",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2512.18060v1",
+  "cat": "cs.DS",
+  "top": true,
+  "pages": 37,
+  "items": [
+   {
+    "iid": "R032-1",
+    "type": "claim",
+    "desc": "Corollary 4.6 and its proof incorrectly claim that linearly many patch edges suffice for the hitting-time guarantee. The corrected guarantee requires Ω(n²) edge samples for n = |N(p)|, at least as many as the clique contains, and the many-small-clusters analysis requires Ω(n⁶) samples for an O(n) error bound.",
+    "where": [
+     "8 Corollary 4.6 and preceding paragraph",
+     "25 Corollary C.4",
+     "26 Proof of Corollary C.4"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 8 gives the purported sample bound O(max hG(u,v)·n). Even in the unit-weight complete graph, the probability of hitting a specified different vertex at each step is 1/(n−1), so hG(u,v) = n−1 and this expression is quadratic. Moreover, the reciprocal bound on page 20 requires ε tr[W] < ϕ(G)²/(2dmax) ≤ λ₂(L). Since (n−1)λ₂(L) ≤ tr[L] = 2 tr[W], this forces ε < 2/(n−1). The sampler on page 7 therefore requires Ω(n²) draws. The page 26 simplifications of the inverse-square terms also fail near their singularities."
+   },
+   {
+    "iid": "R032-2",
+    "type": "formula",
+    "desc": "Theorem 4.5 and Theorem B.8 omit the necessary small-perturbation hypothesis δ = ε tr[W] < ϕ(G)²/(2dmax). The informal bound also uses ϕ(G)²/dmax instead of ϕ(G)²/(2dmax), and the corrected formal additive term has coefficient 16δ instead of 12δ.",
+    "where": [
+     "8 Theorem 4.5",
+     "19 Lemma B.5",
+     "20 Proof of Lemma B.5",
+     "21 Corollary B.6 and Theorem B.8",
+     "22 Proof of Theorem B.8"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 20 derives λ₂(L′) ≥ ϕ(G)²/(2dmax) − δ and then takes reciprocals to bound ∥(L′)†∥. This requires a strictly positive right-hand side, which connectivity alone does not ensure. Page 21 also explicitly uses 2dmax in the denominator, unlike page 8. On page 22 the proof bounds only hG−hG′ and applies a one-sided resistance estimate to an expression containing a negative resistance term, leaving the claimed absolute-value bound unjustified."
+   },
+   {
+    "iid": "R032-3",
+    "type": "formula",
+    "desc": "The star-mesh transformation in Theorem 4.1 excludes self-loops from C(p), invalidating its claimed transition-probability identity. It must include a self-loop at each neighbor u of weight w(u,p)²/deg(p), counted once in the new degree, and exclude the deleted vertex p from the retained-neighbor sum.",
+    "where": [
+     "6 Theorem 4.1",
+     "23 Theorem C.2 and equation (2)",
+     "24 Proof of Theorem C.2, degree calculation"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 6 excludes u = v but asserts Pr[u →v | w′] = Pr[(u →p →v) ∨(u →v) | w]. For the unit-weight path u−p−v, deleting p without loops makes the transition from u to v certain, whereas the original two-step probability is 1/2. Page 24 obtains deg′(u) = deg(u) by summing over all v ∈ N(p), implicitly including the forbidden v = u contribution."
+   },
+   {
+    "iid": "R032-4",
+    "type": "formula",
+    "desc": "Theorem 4.3 and Theorem C.3 incorrectly rescale sampled incidence rows by 1/(pᵢs) instead of 1/√(pᵢs). The corrected sampler draws independently with replacement and uses a sufficient sample count of 400ε⁻² in the proof, replacing the old statement's 200ε⁻² and proof's 100ε⁻².",
+    "where": [
+     "7 Theorem 4.3",
+     "24 Theorem C.3 and expectation calculation",
+     "25 Proof of Theorem C.3, probability bound"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Pages 24–25 analyze an average of sampled outer products weighted by 1/(spᵢ). Forming the Gram matrix squares each row multiplier, so the stated multiplier instead gives 1/(spᵢ)². Page 25 sets s = 100ε⁻² and proves a deviation threshold ε∥C∥F², but also states ∥C∥F² = 2 tr[W]. Thus the proven threshold is twice the promised ε tr[W]. Applying the same Markov argument at half the tolerance requires four times as many samples, 400ε⁻²."
+   }
+  ]
+ },
+ {
+  "id": "R033",
+  "split": "test",
+  "source": "misconduct",
+  "reason": "不端与虚假内容",
+  "base": "未公开",
+  "cat": "cs",
+  "top": true,
+  "pages": 13,
+  "items": [
+   {
+    "iid": "R033-1",
+    "type": "citation",
+    "desc": "Reference does not exist as cited or has wrong metadata: K. Marino, R. Salakhutdinov, and A. Gupta. Fine-grained image classification with learnable semantic parts. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 4500-4509, 2019. (Authors and subject match this paper)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "Authors and subject match this paper"
+   }
+  ]
+ },
+ {
+  "id": "R034",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2006.09313v2",
+  "cat": "stat.ML",
+  "top": true,
+  "pages": 22,
+  "items": [
+   {
+    "iid": "R034-1",
+    "type": "setup",
+    "desc": "Definition 2, Eq. (8), leaves the sample size n unquantified, so its uniform Hausdorff dimension bound could be interpreted as applying only at a fixed sample size. The same dH must apply to every positive integer n and every S ∈ Zⁿ, with the corresponding supremum in Proposition 1 taken over n as well as S.",
+    "where": [
+     "6 Deﬁnition 2. An algorithm A has uniform Hausdorff dimension dH if for any training set S ∈Zn Deﬁnition 2. An algorithm A has uniform Hausdorff dimension dH if for any n ∈N+ and any\ntraining set S ∈Zn",
+     "6 µu-almost surely. Furthermore, A has uniform Hausdorff dimension with dH = supS∈Zn βS. µu-almost surely. Furthermore, A has uniform Hausdorff dimension with dH = supn supS∈Zn βS."
+    ],
+    "decidable": "maybe",
+    "evidence_type": "math",
+    "evidence": "Page 6 defines W by a union over S ∈ Zⁿ and gives dH = supS∈Zn βS, neither of which quantifies n. Page 7, Theorem 1, invokes the uniform dimension in a bound “for a sufﬁciently large n.” A bound uniform over datasets of one size does not by itself provide a single bound uniform over all sizes. The missing quantifier is visible, although the intended scope could be inferred implicitly."
+   }
+  ]
+ },
+ {
+  "id": "R035",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2507.15809v3",
+  "cat": "cs.CV",
+  "top": false,
+  "pages": 36,
+  "items": [
+   {
+    "iid": "R035-1",
+    "type": "figure",
+    "desc": "Figure 5a and 5b plot the prior and likelihood score L2-norms in reversed denoising-step order, incorrectly showing generally decreasing rather than increasing trends. The corresponding linear and nonlinear results should describe increasing trends, with negligible CDPS likelihood-score dependence on data noise during the first half of denoising rather than after 300 steps.",
+    "where": [
+     "14  ",
+     "12 the data distribution have very similar values and decreasing trends the data distribution have very similar values and increasing trends",
+     "12 This correlation is negligible for the CDPS after 300 diffusion steps This dependence is negligible for the first half of the denoising process for CDPS",
+     "14 the prior scores (Fig. 5b) display a decreasing trend the prior scores (Fig. 5b) display an increasing trend",
+     "14 values of CDPS show a similar decreasing trend for the three noise levels values of CDPS show a rather similar increasing trend for the three noise levels"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Algorithm 1 on page 7 computes the prior score as (Sθ(xt, σt) − xt)/σt². The noise schedule on page 8 specifies σmax = 80 and σmin = 0.002. At the high-noise start of denoising, the approximately Gaussian noisy distribution implies a small prior score norm, yet Figure 5a–b on page 14 places the largest prior norms (approximately 10⁴–10⁵) at the beginning and norms near unity at the end. This strongly suggests reversed ordering, although the exact trajectories and corrected timing of noise dependence cannot be independently verified from the old PDF."
+   }
+  ]
+ },
+ {
+  "id": "R036",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2107.14599v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 7,
+  "items": [
+   {
+    "iid": "R036-1",
+    "type": "formula",
+    "desc": "Equation (3) incorrectly gives θ = arctan(R), where R = 2Σᵢ Aᵢn_zᵢ / Σᵢ(n_zᵢ² − Aᵢ²) and Aᵢ = n_xᵢ cos ϕ + n_yᵢ sin ϕ. The corrected expression is θ = ½ arctan(R) + (π/2)l, l ∈ {0, 1}, with the maximizing branch selected.",
+    "where": [
+     "3 Section III, SNE+, Equation (3), right column"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 3, Equation (3) maximizes Σᵢ(Aᵢ sin θ + n_zᵢ cos θ)². Differentiating this objective gives Σᵢ(Aᵢ² − n_zᵢ²) sin(2θ) + 2Σᵢ Aᵢn_zᵢ cos(2θ) = 0. Thus tan(2θ) = R, whereas the old expression implies tan(θ) = R. Solving for θ requires the missing factor of ½ and the π/2 branch term."
+   }
+  ]
+ },
+ {
+  "id": "R037",
+  "split": "test",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2404.07720v1",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 16,
+  "items": [
+   {
+    "iid": "R037-1",
+    "type": "setup",
+    "desc": "Section 4.5 reverses the labels of the two automatic evaluation settings. Prompts containing the reading text belong to the comprehension setting, while prompts omitting the text belong to the guessing setting.",
+    "where": [
+     "4 Section 4.5, Automatic (LLM-Based) Evaluation, first paragraph"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 2 explicitly defines guessability as “accuracy when guessing the correct answer without seeing the text (guessability)” and answerability as accuracy when test takers have access to the text. Page 3 likewise describes the comprehension stage as presenting “the text and the items”. Page 4 further distinguishes “guessing and when seeing the text”, contradicting the reversed labels in Section 4.5."
+   }
+  ]
+ },
+ {
+  "id": "R039",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2508.08292v2",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 27,
+  "items": [
+   {
+    "iid": "R039-1",
+    "type": "number",
+    "desc": "The abstract incorrectly reports that o1-preview's accuracy drops by 19.6 percentage points (46.8% relative decrease) on the paired Variations. Table 2 shows a decline from 51% to 43% on the paired 100 problems, an 8-percentage-point drop.",
+    "where": [
+     "1 Abstract",
+     "14 Table 2, o1-preview row"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 14, Table 2 reports o1-preview scoring 51/100 (51%) on Original and 43/100 (43%) on Variation. The difference is 8 percentage points, or approximately 15.7% relative to 51%. Page 7, Table 1 shows that 41.94% (219/522) applies to the full Original dataset, not the paired subset."
+   }
+  ]
+ },
+ {
+  "id": "R040",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2602.02035v1",
+  "cat": "cs.RO",
+  "top": true,
+  "pages": 9,
+  "items": [
+   {
+    "iid": "R040-1",
+    "type": "number",
+    "desc": "The abstract, Sec. I, Fig. 2 caption, Sec. VI and Sec. VII incorrectly report a 41.4% bandwidth reduction. The correct reduction is 71.4%, from 2800 to 800 bits per episode.",
+    "where": [
+     "1 Abstract reducing bandwidth usage by\n41.4% reducing bandwidth usage by\n71.4%",
+     "1 Sec. I, Introduction with a 41.4% bandwidth reduction with a 71.4% bandwidth reduction",
+     "6 Fig. 2 caption achieving 41.4% bandwidth reduction (800\nvs 2800 bits) achieving 71.4% bandwidth reduction (800\nvs 2800 bits)",
+     "8 Sec. VI-A, Discussion The 41.4% bandwidth reduction achieved The 71.4% bandwidth reduction achieved",
+     "8 Sec. VII, Conclusion bandwidth usage by 41.4% bandwidth by 71.4%"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Table I (p. 3) and Sec. V-A (p. 6) report 800 bits per episode for GVQ versus 2800 for full communication. The relative reduction is (2800 − 800) / 2800 × 100 = 71.4286%. Sec. V-A explicitly states “yielding a 71.4% bandwidth reduction,” contradicting the five erroneous occurrences. The Fig. 2 caption itself supplies both values needed to verify the calculation."
+   }
+  ]
+ },
+ {
+  "id": "R041",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2010.11929v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "R041-1",
+    "type": "number",
+    "desc": "Table 6 and both panels of Figure 5 overstate total pre-training compute by approximately a factor of three. The corrected exaFLOPs (old → new, in Table 6 row order) are ViT-B/32 164 → 55, ViT-B/16 743 → 224, ViT-L/32 574 → 196, ViT-L/16 (7 epochs) 2586 → 783, ViT-L/16 (14 epochs) 5172 → 1567, ViT-H/14 12826 → 4262, ResNet50x1 150 → 50, ResNet50x2 592 → 199, ResNet101x1 285 → 96, ResNet152x1 427 → 141, ResNet152x2 (7 epochs) 1681 → 563, ResNet152x2 (14 epochs) 3362 → 1126, ResNet200x3 10212 → 3306, R50x1+ViT-B/32 315 → 106, R50x1+ViT-B/16 855 → 274, R50x1+ViT-L/32 725 → 246, R50x1+ViT-L/16 (7 epochs) 2704 → 859, and R50x1+ViT-L/16 (14 epochs) 5165 → 1668.",
+    "where": [
+     "7 Figure 5, horizontal coordinates in both panels  ",
+     "15 Table 6, exaFLOPs column, all 18 rows ViT-B/32\n7\n80.73\n86.27\n98.61\n90.49\n93.40\n99.27\n164 ViT-B/32\n7\n80.73\n86.27\n98.61\n90.49\n93.40\n99.27\n55"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "arithmetic",
+    "evidence": "The old paper gives the patch sequence length N = HW/P² (p. 3), the ViT-B architecture with 12 layers, hidden size 768 and MLP size 3072 (Table 1, p. 4), training resolution 224 (p. 13), and seven epochs on JFT-300M for ViT-B/32 (pp. 7 and 15). With 49 patches plus the class token, the dominant Transformer operations require approximately 4.3 billion forward FLOPs per image. Using the conventional training estimate of three times forward FLOPs gives approximately 27 exaFLOPs for seven epochs, or roughly 54 under a doubled counting convention, substantially below the reported 164. This makes the magnitude suspicious, although the old paper does not specify its exact FLOP accounting procedure, and Figure 5 reproduces the same estimates as Table 6."
+   }
+  ]
+ },
+ {
+  "id": "R042",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2509.19276v1",
+  "cat": "stat.ML",
+  "top": true,
+  "pages": 12,
+  "items": [
+   {
+    "iid": "R042-1",
+    "type": "formula",
+    "desc": "Equation (3) incorrectly defines the likelihood objective F[µ] as DKL(qµ(x0|y)∥p(x0|y)). The objective corresponding to the algorithm is the expected negative log-posterior −Eqµ(x0|y)[log p(x0|y)], whose first variation is −Ep(x0|z0)[log p(x0|y)], without the log qµ term in Eqs. (6)–(7).",
+    "where": [
+     "2 where F[µ] = DKL (qµ(x0|y)∥p(x0|y)) where F[µ] := −Eqµ(x0|y) [log p(x0|y)]",
+     "2 = Ep(x0|z0)[log qµ(x0|y) −log p(x0|y)]. V (z0) := −Ep(x0|z0)[log p(x0|y)].",
+     "8 = Ep(x0|z0)[log qµ(x0|y) −log p(x0|y)] ",
+     "9 = Ep(x0|z0)[log qµ(x0|y) −log p(x0|y)]. (δF[µ]/δµ)(z0) = V (z0) = −Ep(x0|z0)[log p(x0|y)]."
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "On page 2, Eq. (2) defines qµ as a mixture over µ. The KL objective in Eq. (3) therefore contains the additional term ∫qµ log qµ dx0, whose variation contributes the log qµ term explicitly displayed in Eqs. (6)–(7). The paper subsequently drops its gradient, and Algorithm 1, Eq. (38), on page 11 omits it. Since this gradient generally does not vanish, the stated KL objective does not yield the implemented drift. Removing the entropy term gives the objective consistent with that drift."
+   }
+  ]
+ },
+ {
+  "id": "R043",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2202.04348v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "R043-1",
+    "type": "formula",
+    "desc": "Equation (13) contains an extra factor B in both logarithms. Both occurrences of ln(3B|D|/(cα)) should be ln(3|D|/(cα)).",
+    "where": [
+     "5 Section 4.3, Equation (13)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "On page 3, Equation (3) uses ln(3𝐵/𝛼) in both terms. On page 5, the authors explicitly derive the stopping criterion from Equation (3) under the assumption B = |D|/c. Substituting this expression for B yields ln(3|D|/(cα)), whereas Equation (13) retains an additional B, effectively counting the number of bins twice."
+   }
+  ]
+ },
+ {
+  "id": "R044",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2111.14522v1",
+  "cat": "stat.ML",
+  "top": true,
+  "pages": 30,
+  "items": [
+   {
+    "iid": "R044-1",
+    "type": "claim",
+    "desc": "Corollary 3 incorrectly presents positive curvature as implying a meaningful polynomial bound on receptive-field growth, |B_r(i)| ≤ P(r). The corrected conclusion should instead bound the graph diameter by 2/k when Ric(i,j) ≥ k > 0 everywhere, although the supplied new.txt retains the original statement.",
+    "where": [
+     "4 Section 3, Corollary 3 and following paragraph",
+     "20 Appendix D, Corollary 3 and proof"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "math",
+    "evidence": "Page 4, Table 1 gives curvature n/(n−1) for the complete graph K_n. Thus every K_n satisfies the same lower bound k=1, yet |B_1(i)|=n is arbitrarily large, ruling out a uniform polynomial bound depending only on k. If P may depend arbitrarily on the finite graph, the constant polynomial P(r)=|V| makes the statement vacuous. Page 20 cites Paeng (2012) without supplying a derivation or specifying the polynomial's dependencies."
+   }
+  ]
+ },
+ {
+  "id": "R045",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2310.14265v1",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "R045-1",
+    "type": "conflict",
+    "desc": "The second header of Table 3 incorrectly repeats Amazon-LB, Founta, and EDENCE. It should read CGFake, Jigsaw2018, and Enron, respectively. The authors' note calls this Figure 3, but the actual correction is in Table 3.",
+    "where": [
+     "7 Table 3, second dataset header"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 7, both blocks of Table 3 have identical dataset headers but report different results for the same methods and metrics. For example, TextFooler's Levenstein values are 25.68, 18.29, and 11.86 in the first block versus 16.62, 14.64, and 13.12 in the second. Table 1 on page 5 also lists CGFake, Jigsaw2018, and Enron as evaluated datasets. The duplicate header is detectable, although the precise replacement labels cannot be conclusively established from the old PDF alone."
+   }
+  ]
+ },
+ {
+  "id": "R046",
+  "split": "test",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2606.29733v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 9,
+  "items": [
+   {
+    "iid": "R046-1",
+    "type": "claim",
+    "desc": "Sections 3 and 6 attribute an approximately 13-percentage-point accuracy penalty to FP8 quantization, based on Qwen–32B scoring 50.39% on-premises versus 37.55% through the API. The quantization-penalty claim should be withdrawn because the API arm suffered from truncation.",
+    "where": [
+     "3 those blocks are quantization–depressed in absolute level ",
+     "7 those blocks are ∼13 pp below our fp16 level "
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 3 describes fp16 inference through on-premises vLLM and FP8 inference through DeepInfra. Table 1 (page 3) and Table 2 (page 4) establish a difference of 50.39 − 37.55 = 12.84 percentage points, but the serving environment also changes. The comparison does not isolate quantization, and the PDF does not disclose the truncation."
+   }
+  ]
+ },
+ {
+  "id": "R047",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2609.21789v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 8,
+  "items": [
+   {
+    "iid": "R047-1",
+    "type": "number",
+    "desc": "Section II and the Table II caption incorrectly state that the pseudo-labelled subsets cover seven languages across five corpora. The correct count is five languages.",
+    "where": [
+     "2 Section II, Phonological subspace severity assessment across five corpora and seven languages across five corpora and five languages",
+     "3 Table II caption PSEUDO-LABELLED SUBSETS ACROSS FIVE CORPORA AND SEVEN LANGUAGES PSEUDO-LABELLED SUBSETS ACROSS FIVE CORPORA AND FIVE LANGUAGES"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table II on page 3 lists exactly five distinct languages: SAP (English), CDSD (Mandarin), EWA-DB (Slovak), Hungarian_Dysarthria (Hungarian), and AVFAD (Portuguese). Their speaker counts sum to 1,041 + 44 + 71 + 18 + 7 = 1,181, accounting for the entire reported pseudo-labelled subset. The enumeration in Section II on page 2 confirms the same five languages."
+   }
+  ]
+ },
+ {
+  "id": "R048",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2403.03370v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 10,
+  "items": [
+   {
+    "iid": "R048-1",
+    "type": "formula",
+    "desc": "Equation (8) incorrectly uses the pose variables s_x, s_y, s_ϕ instead of the translational filter coordinates x, y and orientation ϕ. The correct expression is δt = R_ϕ⁻¹[x, y]ᵀ − [t_x, t_y]ᵀ, with R_ϕ denoting rotation by ϕ.",
+    "where": [
+     "5 Section 3.5, Equation (8) and the following definition of the rotation matrix"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 5 defines the pose as [sx, sy, sϕ] and introduces Equation (7) with “The translational filter Tϕ for orientation ϕ can be computed through”. Equation (7) defines Tϕ(x, y) entirely through δt, but Equation (8) uses pose variables instead of the filter arguments. Taken literally, the resulting kernel has no dependence on its spatial arguments x and y, inconsistent with the spatially varying convolution filters illustrated in Figure 5(a)."
+   }
+  ]
+ },
+ {
+  "id": "R049",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2506.00964v1",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 20,
+  "items": [
+   {
+    "iid": "R049-1",
+    "type": "figure",
+    "desc": "Figure 3 plots incorrect failure rates relative to Table 2. The Error/Wrong pairs should be GPT-4o 0.0361/0.2563, GPT-4o mini 0.3588/0.1808, Grok-2 0.0022/0.1828, Llama 3.3 0.0016/0.3832, R1-Qwen 0.0294/0.2809, Phi-4 0.0681/0.2693, and Llama 3.2 0.1368/0.5017, as plotted in the corrected figure.",
+    "where": [
+     "8 Figure 3, stacked failure-rate bars"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "On page 8, Figure 3 shows stacked totals of approximately 0.38, 0.65, 0.33, 0.75, 0.59, 0.58 and 0.81, whereas Table 2's overall Error + Wrong values are 0.2924, 0.5396, 0.1850, 0.3848, 0.3103, 0.3374 and 0.6385. However, the figure caption specifies malicious questions, and Table 5 (page 16) largely supports the original bars for that subset. The old PDF therefore does not establish that the overall rates were intended, although GPT-4o's plotted error rate of approximately 0.005 also conflicts with Table 5's 0.0480."
+   }
+  ]
+ },
+ {
+  "id": "R050",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2403.11463v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 13,
+  "items": [
+   {
+    "iid": "R050-1",
+    "type": "figure",
+    "desc": "In Figure 1(a), Sentence ① incorrectly duplicates Sentence ③, stating “A disc is dropped onto the ground.” It should read “A man is playing a game of shuffleboard.” The same correction applies to the first sentence of the paragraph in Figure 1(b).",
+    "where": [
+     "1 Figure 1(a), Sentence ①",
+     "1 Figure 1(b), first sentence of Paragraph"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "On page 1, Figure 1(a) assigns identical descriptions to Sentence ① and Sentence ③ despite showing distinct events. The red-highlighted frames for Sentence ① show a man playing shuffleboard, while the green-highlighted frames for Sentence ③ show a disc. Figure 1(b) repeats the erroneous first description."
+   }
+  ]
+ },
+ {
+  "id": "R051",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2610.20823v1",
+  "cat": "cs.RO",
+  "top": false,
+  "pages": 13,
+  "items": [
+   {
+    "iid": "R051-1",
+    "type": "claim",
+    "desc": "Section XII incorrectly claims that mesh counts agree with Monte Carlo inversion to within 16% without qualification. The agreement is within 3% once the mesh is large enough for the continuum approximation to apply.",
+    "where": [
+     "11 agree with Monte Carlo inversion to within 16% agree with Monte Carlo inversion to within 3% once the mesh is large enough for the continuum to apply"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4, Section V, reports that at σ/r = 1 the measured requirement is 6 agents against 3.9 predicted by (7), a discrepancy exceeding 16% under either normalization. It explicitly states that from σ/r = 3 upward, where the continuum applies, 'the two agree to within 3%.'"
+   },
+   {
+    "iid": "R051-2",
+    "type": "number",
+    "desc": "Section XII reports that propagated prediction uncertainty is accurate to 1.3% against Monte Carlo. The worst-case error is 1.8%, as reported in Section IV and Table I.",
+    "where": [
+     "11 uncertainty of the prediction, accurate to 1.3% against Monte Carlo uncertainty of the prediction, accurate to 1.8% against Monte Carlo"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 3 states 'Agreement is within 1.8% in the worst cell.' Table I on page 4 reports an error of 1.8% for n = 5 and tc = 1.0 s, with R = 8.46 m and MC = 8.62 m. The abstract on page 1 also gives 1.8%."
+   },
+   {
+    "iid": "R051-3",
+    "type": "number",
+    "desc": "Section VII states that a Student-t error model with ν = 3 requires 24 agents to reach the 0.60 coverage target. Table V gives the correct requirement of 25 agents, compared with 43 for the Gaussian model.",
+    "where": [
+     "7 A Student-t with ν = 3 reaches the target with 24 agents where the Gaussian law prescribes 43. A Student-t with ν = 3 reaches the target with 25 agents where the Gaussian law prescribes 43."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7, Table V, lists Student-t, ν = 3 with delivered coverage 0.734, surplus +0.134 and 'N for target' equal to 25. The accompanying prose gives 24 for the same target and model."
+   },
+   {
+    "iid": "R051-4",
+    "type": "number",
+    "desc": "Section VI incorrectly summarizes the Fermat spiral's relative coverage deficit against hexagonal packing as 5 to 7%. The values in Table IV imply approximately 4 to 6%.",
+    "where": [
+     "6 The Fermat spiral trails it by a steady 5 to 7% The Fermat spiral trails it by a steady 4 to 6%"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table IV, gives hexagonal coverage of 0.185, 0.422, 0.712 and 0.874 and Fermat coverage of 0.178, 0.404, 0.669 and 0.821 for N = 9, 25, 60 and 130. Computing 100 × (1 − Fermat/hexagonal) gives 3.78%, 4.27%, 6.04% and 6.06%, respectively, rounding to a range of 4–6%."
+   },
+   {
+    "iid": "R051-5",
+    "type": "number",
+    "desc": "The introduction overstates the maximum factor by which the heuristic understates prediction uncertainty as 9.5×. The correct maximum is 9.4×.",
+    "where": [
+     "1 heuristic omits at a cost of up to 9.5× (Section IV) heuristic omits at a cost of up to 9.4× (Section IV)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 3, Section IV, states that the heuristic understates uncertainty 'by between 2.1× and 9.4×'. Table I on page 4 gives R = 44.25 m and heuristic uncertainty = 4.71 m for n = 3 and tc = 4.0 s, yielding 44.25/4.71 ≈ 9.395, which rounds to 9.4×."
+   }
+  ]
+ },
+ {
+  "id": "R052",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2404.09244v1",
+  "cat": "eess.SP",
+  "top": true,
+  "pages": 5,
+  "items": [
+   {
+    "iid": "R052-1",
+    "type": "figure",
+    "desc": "The Fig. 2 caption incorrectly gives the black dashed curve as ĉ·2^{−k log(2)ρ²/(2−ρ²)}. The correct expression is ĉ·2^{−kρ²/(2−ρ²)}, without the extra log(2) in the exponent.",
+    "where": [
+     "4 Figure 2 caption, black dashed line"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4, Fig. 2 legend labels the dashed line as proportional to N^{−ρ²/(2−ρ²)}. Page 2 defines N = 2^k, so substitution gives 2^{−kρ²/(2−ρ²)}. Page 3, Eq. (11), independently gives the equivalent natural-exponential form e^{−k log(2)ρ²/(2−ρ²)}. The caption incorrectly retains log(2) when using base 2."
+   }
+  ]
+ },
+ {
+  "id": "R053",
+  "split": "test",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2604.14654v1",
+  "cat": "cs.SD",
+  "top": false,
+  "pages": 6,
+  "items": [
+   {
+    "iid": "R053-1",
+    "type": "setup",
+    "desc": "Equation (1) counts only the two 10-bit quantisation indices per frame, omitting part of the side information required by invertible layer normalisation (ILN). The effective bitrate must include all ILN side information, so the 200 bps entries for both ClariCodec variants in Table 1 and the resulting bitrate comparisons are unreliable; the corrected bitrate is unknown.",
+    "where": [
+     "1 Title, abstract and introduction",
+     "2 Section 2.1.2, Equation (1) and ILN description",
+     "4 Table 1, ClariCodec (w/o RL) and ClariCodec rows, bps column",
+     "4 Sections 4.1 and 5, bitrate comparisons and conclusions"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "design",
+    "evidence": "Page 2 specifies two residual layers with 10 bits per layer, exhausting the entire 20-bit frame budget in Equation (1). It also states that ILN “normalises each residual before quantisation and inverts the transformation afterward”. Inverting input-dependent normalisation generally requires additional statistics, yet the paper does not explain how the decoder obtains them or account for their transmission. Page 4 reports 200 bps for both variants. The old PDF exposes the accounting gap but does not establish exactly what side information the implementation uses or its encoded size."
+   }
+  ]
+ },
+ {
+  "id": "R054",
+  "split": "test",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2505.05335v1",
+  "cat": "cs.SD",
+  "top": true,
+  "pages": 22,
+  "items": [
+   {
+    "iid": "R054-1",
+    "type": "formula",
+    "desc": "In the first denominators of Eqs. (15) and (17), the negative-class probability is incorrectly conditional instead of joint. Replace pdata(z = −1 | x, y) with pdata(z = −1, x, y) and pdata(z = −1 | x, l, y) with pdata(z = −1, x, l, y), respectively.",
+    "where": [
+     "18 Eq. (15), first denominator pdata(z = 1, x, y) + pdata(z = −1 | x, y) pdata(z = 1, x, y) + pdata(z = −1, x, y)",
+     "18 Eq. (17), first denominator pdata(z = 1, x, l, y) + pdata(z = −1 | x, l, y) pdata(z = 1, x, l, y) + pdata(z = −1, x, l, y)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "On page 18, the definition of conditional probability requires the denominator to sum the joint probabilities over both possible labels. The next lines of Eqs. (15) and (17) explicitly use the joint negative-class terms \"pdata(z=−1,x,y)\" and \"pdata(z=−1,x,l,y)\", which cannot be obtained by dividing the printed denominators by their respective numerators."
+   }
+  ]
+ },
+ {
+  "id": "R055",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2605.13252v1",
+  "cat": "stat.ML",
+  "top": true,
+  "pages": 39,
+  "items": [
+   {
+    "iid": "R055-1",
+    "type": "formula",
+    "desc": "Lemma 1 gives only the closed-interval guarantee xᵢ* ∈ I, while Lemma 4 incorrectly requires xᵢ* < r(I) for its application to detected intervals. Lemma 1 should guarantee l(I) < xᵢ* ≤ r(I), and Lemma 4 should assume xᵢ₋₁* ≤ l(I) < xᵢ* ≤ r(I) < xᵢ₊₁*, allowing the change point to coincide with the right endpoint.",
+    "where": [
+     "15 Lemma 1",
+     "22 Lemma 4",
+     "25 Application of Lemma 4 in the localization proof"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "The proof of Lemma 1 on page 15 explicitly selects the dyadic interval satisfying xⱼ₋₁⁽ᵈⁱ*⁾ < xᵢ* ≤ xⱼ⁽ᵈⁱ*⁾. Thus a change point exactly on a dyadic grid boundary can be the detected interval's right endpoint. Lemma 4 on page 22 excludes this case, yet page 25 invokes Lemma 4 for detected intervals longer than 2η without ruling it out. The old statements therefore leave a gap in the localization guarantee."
+   },
+   {
+    "iid": "R055-2",
+    "type": "claim",
+    "desc": "Lemma 1 uses an unspecified constant c in its sufficient sampling-budget condition without quantifying it. The statement should explicitly assert the existence of a sufficiently large numerical constant c > 0 that works for every change point.",
+    "where": [
+     "15 Lemma 1, sufficient budget condition"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "On page 15, Lemma 1 introduces c in the budget inequality without defining or quantifying it. Its proof refers to Lemma 2 on page 16, which gives the sufficient coefficient 7.4 · 10⁵. Page 24 also explicitly identifies “c1 = 7.4 · 105 numerical constant from Lemma 1.” These passages establish the intended existential qualification and show that the factor is not arbitrary."
+   }
+  ]
+ },
+ {
+  "id": "R056",
+  "split": "test",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2511.17879v2",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 17,
+  "items": [
+   {
+    "iid": "R056-1",
+    "type": "figure",
+    "desc": "In Section 5, the co-adaptation results incorrectly refer to Figure 4. The relevant plot is panel (a) of the figure captioned Figure 6, which shows the melody jamming agent results.",
+    "where": [
+     "9 Figure 4 summarizes co-adaptive interaction, with "
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 8, Figure 4 contains panels labeled “(a) Test Set”, “(b) Held-out Dataset” and “(c) t-SNE of Test Set Generation”. On page 9, Figure 6 explicitly labels panel (a) “Melody Jamming Agent” and describes evaluation with a learned melody jamming agent."
+   },
+   {
+    "iid": "R056-2",
+    "type": "figure",
+    "desc": "The real-time user study refers to Figure 5b, but the corresponding user interaction trajectory panel is captioned Figure 6(b). The caption and reference should use the same figure number, with the old caption numbering implying Figure 6b.",
+    "where": [
+     "9 In complementary analyses on the human interaction trajectories, Figure 5b ",
+     "9 Figure 6: Harmony and diversity "
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 9 labels panel (b) “User Interaction Trajectory” and its Figure 6 caption explicitly identifies “live user sessions (b)”. The figure captions jump from Figure 4 on page 8 to Figure 6 on page 9, leaving no Figure 5 corresponding to the cited Figure 5b."
+   }
+  ]
+ },
+ {
+  "id": "R057",
+  "split": "test",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2203.07835v3",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 42,
+  "items": [
+   {
+    "iid": "R057-1",
+    "type": "claim",
+    "desc": "Theorem 3.1 incorrectly claims that CWCEp(f) = 0 implies TCEp(f) = 0 and that CWCEp(f) ≥ TCEp(f). Both errors are separately bounded above by CEp(f), and zero CEp implies both vanish, but the asserted ordering between them does not hold.",
+    "where": [
+     "5 Theorem 3.1",
+     "17 Appendix D.2, restatement of Theorem 3.1",
+     "18 Equation (9)",
+     "20 Equation (16)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Definition C.1 on page 15 conditions on individual class scores for CWCE but on the maximum score for TCE. Consider equally probable predictions (0.35,0.20,0.24,0.21) and (0.35,0.20,0.44,0.01), with corresponding conditional label distributions (0.45,0.10,0.24,0.21) and (0.25,0.30,0.44,0.01). Every class is calibrated conditional on its own score, so CWCEp = 0. However, predictions with maximum score 0.35 have accuracy 0.45, so TCEp > 0. Equation (9) incorrectly substitutes the prediction-dependent maximizing class for a fixed class, and equation (16) makes the same conditioning error when ordering the summands."
+   }
+  ]
+ },
+ {
+  "id": "R058",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2606.05901v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 24,
+  "items": [
+   {
+    "iid": "R058-1",
+    "type": "number",
+    "desc": "The limitations section incorrectly describes the evaluation as using 505 question-answer pairs from more than 1,207 available pairs. The experiment used 510 pairs from exactly 1,207 answerable pairs.",
+    "where": [
+     "11 Limitations, One benchmark, one model"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7 states “looped over 510 complex questions from the MoNaCo bench-”, and page 9 states “All scores are based on the same 510 question subset of the MoNaCo questions.” Page 5 gives exactly 1207 answerable questions and 108 excluded questions out of 1315."
+   },
+   {
+    "iid": "R058-2",
+    "type": "number",
+    "desc": "Section 3.1 incorrectly reports that 1207 of 1315 questions constitute 91.7%. The percentage rounded to one decimal place is 91.8%.",
+    "where": [
+     "5 Section 3.1, MoNaCo reproducibility"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 5 gives a total of 1315 questions and 1207 answerable questions. 1207 / 1315 × 100 = 91.7871%, which rounds to 91.8%."
+   }
+  ]
+ },
+ {
+  "id": "R059",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2608.28859v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 23,
+  "items": [
+   {
+    "iid": "R059-1",
+    "type": "number",
+    "desc": "Section 7 and the Table 20 caption incorrectly summarize the burst-merge thinking-token reduction as 24–26%. The observed range is 22.0–26.6%, or 22–27% rounded to whole percentages.",
+    "where": [
+     "9 holds flat at 24 to 26% at held accuracy holds flat at 22 to 27% at held accuracy",
+     "23 Think reduction (accuracy in parentheses) holds between 24 and 26% out Think reduction (accuracy in parentheses) holds between 22 and 27% out"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 20 (p. 23) reports holdout ∆think of −22.0% for 1 burst (24 problems) and AMC ∆think of −26.6% for 2 bursts (48 problems). These are the minimum and maximum reduction magnitudes across both columns, contradicting the stated 24–26% range."
+   }
+  ]
+ },
+ {
+  "id": "R061",
+  "split": "test",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2607.21685v2",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 15,
+  "items": [
+   {
+    "iid": "R061-1",
+    "type": "number",
+    "desc": "Table 9 reports incorrect standard deviations for the canonical Statins, Opioids and ADHD multi-run results. The values 0.067, 0.170 and 0.160 should be 0.064, 0.171 and 0.162, respectively.",
+    "where": [
+     "9 0.067 0.064",
+     "9 0.170 0.171",
+     "9 0.160 0.162"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Tables 2 and 3 on page 6 and Table 4 on page 7 list all 35 per-fold gaps for each topic. Computing their sample standard deviations gives 0.064122, 0.171345 and 0.161983, respectively, which round to the corrected values."
+   },
+   {
+    "iid": "R061-2",
+    "type": "number",
+    "desc": "Table 10 and Section 4.4 use a normal approximation that understates the minimum detectable effects at five folds and incorrectly calls the estimates conservative. At two-sided α = 0.05 and 80% power, the exact noncentral-t MDEs for Statins, Opioids and ADHD should be 0.114, 0.254 and 0.384 instead of 0.085, 0.189 and 0.286.",
+    "where": [
+     "1 MDEOpioids = 0.189, MDEADHD = 0.286 MDEOpioids = 0.254, MDEADHD = 0.384",
+     "8 cal𝑛= 5 folds give a minimum detectable effect of 0.085 sign gives a minimum detectable effect of 0.114 at 80%",
+     "10 At𝑛= 5 the normal approximation understates MDE by roughly a third relative to the exact noncentral-\n𝑡computation, so the values reported are conservative. The normal approximation gives 0.085, 0.189 and 0.286 respectively, about a quarter\nsmaller, and is not used."
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Table 10 on page 10 supplies n = 5, per-fold SDs of 0.068, 0.151 and 0.228, two-sided α = 0.05 and 80% power. Solving the noncentral-t power equation with four degrees of freedom gives approximately the corrected MDEs, subject to rounding of the printed SDs. The caption itself acknowledges that the approximation understates MDE, which makes detection appear easier, not conservative."
+   },
+   {
+    "iid": "R061-3",
+    "type": "claim",
+    "desc": "The paper generalizes the single-run five-fold power analysis to conclude that the multi-run Opioids and ADHD null results are design-limited. The MDE conclusion applies only to a single canonical run because the effective sample size of the 35 dependent observations per topic is unresolved.",
+    "where": [
+     "1 so cross-topic nulls are design-limited rather than informative. at the pooled fold count of the multi-run protocol the bound\ndepends on an effective sample size the design does not determine.",
+     "8 The cross-topic null at Opioids and ADHD is therefore\ndesign-limited rather than informative about the un-\nderlying mechanism This bound is a property of the design analysed,\nnot of the fold count reported elsewhere in this paper.",
+     "13 empirical power analysis reveals to be design-limited\nrather than informative. "
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 10 on page 10 explicitly says the analysis concerns the canonical single-run design rather than the pooled multi-run characterization. Table 8 on page 9 reports 35 observations per topic for the BoW results, and page 5 acknowledges positive correlation across folds and reruns. The five-observation power calculation therefore cannot establish the detection capacity of the pooled analysis."
+   },
+   {
+    "iid": "R061-4",
+    "type": "claim",
+    "desc": "Section 3 incorrectly describes bootstrap and permutation procedures that ignore positive cross-validation fold dependence as conservative. Positive dependence causes independent resampling to underestimate the variance of the mean and produce intervals that are too narrow.",
+    "where": [
+     "5 these differences are pos-\nitively correlated, and the bootstrap and permutation\nprocedures are conservative under that dependence\nrather than exact. Resampling them as if they were indepen-\ndent understates the variance of their mean, so the in-\ntervals we report are narrower than the dependence\nwarrants rather than wider"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 5 explicitly states that the paired differences are positively correlated. The variance of their mean includes positive pairwise covariance terms that independent resampling omits. Page 4 also acknowledges 'the variance under-\nestimation that affects naive paired𝑡-tests on𝑘-fold CV\ndata when training folds overlap.'"
+   },
+   {
+    "iid": "R061-5",
+    "type": "claim",
+    "desc": "Sections 4.4 and 5.1 interpret interval overlap, non-overlap and proximity of point estimates as tests of differences or indistinguishability between conditions. These comparisons should be descriptive because no direct tests of the between-condition differences were performed, and the same-corpus estimates are dependent.",
+    "where": [
+     "7 Subsampled Statins and full-\nsize ADHD are not statistically distinguishable which we report as a description of the two intervals\nrather than as a test that the two conditions are indis-\ntinguishable.",
+     "7 are within sampling noise of each other: BoW 10-fold\n+0.021 versus BERT 5-fold +0.020 we do not test the difference\nbetween them.",
+     "9 data support a real difference between the two designs\nrather than sampling variation alone. we do not formally test the difference\nbetween evaluation designs, and the two estimates are\ncomputed from the same corpus and are therefore not\nindependent.",
+     "10 is within sampling noise of the BoW 10-fold\nresult. by 0.001.",
+     "11 is the cross-classifier finding at the\ntopic where the gap robustly exists under canonical de-\nsign. we report this as a\ndescription of where the two intervals lie rather than\nas a test of the difference between the two estimates."
+    ],
+    "decidable": "yes",
+    "evidence_type": "design",
+    "evidence": "Page 7 compares separate intervals [−0.022, +0.092] and [−0.046, +0.060], while page 9 compares [+0.075, +0.116] and [+0.001, +0.041]. Tables 8 and 9 report individual estimates and intervals, without a test or interval for their difference. Page 7 states that the design comparison holds the data constant. Separate marginal intervals do not account for the covariance needed to assess the difference, and overlap does not establish equivalence."
+   },
+   {
+    "iid": "R061-6",
+    "type": "citation",
+    "desc": "The paper incorrectly attributes the magnitude of the Statins expert-versus-auto MeSH effect to Cohen (2008) and Matwin et al. (2010), presenting its own result as a replication. The magnitude should be attributed to the present study's canonical-design estimate.",
+    "where": [
+     "2 design on Statins, replicating prior work. ",
+     "9 the his-\ntorical Statins effect that the literature has reported\n(Cohen, 2008; Matwin et al., 2010) is an overestimate the canonical-\ndesign estimate overstates the effect’s typical magni-\ntude under other evaluation designs",
+     "13 reproduces the effect reported by prior work on this\nbenchmark "
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 1 says the two assignment methods have not been compared directly as classifier features. Page 2 specifically describes Cohen (2008) and Matwin et al. (2010) as using 'the\nexpert-assigned version without varying the assign-\nment mechanism'. That description conflicts with attributing a measured expert-versus-auto gap to those studies."
+   }
+  ]
+ }
+]

@@ -1,0 +1,1226 @@
+[
+ {
+  "id": "D001",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2601.06187v1",
+  "cat": "cs.CV",
+  "top": false,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "D001-1",
+    "type": "number",
+    "desc": "Table 1 and the accompanying text in Section 5.2 incorrectly report the unified test ROC-AUC as 0.90. The correct value is 0.89.",
+    "where": [
+     "6 Section 5.2, Quantitative Results, final sentence",
+     "6 Table 1, Unified row, AUC column"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7, Section 5.4 states that “Fig. 4 shows the unified ROC curve with an AUC of 0.89” and the Figure 4(a) caption confirms “Unified ROC curve for test set (AUC = 0.89).” Both conflict with the 0.90 reported on page 6."
+   }
+  ]
+ },
+ {
+  "id": "D002",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2607.03330v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 29,
+  "items": [
+   {
+    "iid": "D002-1",
+    "type": "figure",
+    "desc": "The vertical time-alignment guides in supplementary Figures 5–7 are incomplete. Dashed vertical lines should extend between the comparison rows at each labeled day, covering Days 0–8 in Figures 5 and 7 and Days 0–6 in Figure 6.",
+    "where": [
+     "25 Figure 5",
+     "26 Figure 6",
+     "27 Figure 7"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "visual",
+    "evidence": "On page 25, Figure 5 shows only isolated short vertical dashes beneath the plant rows at the labeled day positions, leaving the intervening spaces without alignment guides. The repeated fragments suggest truncated guide lines. The supplied old-page image directly verifies this defect for Figure 5 only."
+   }
+  ]
+ },
+ {
+  "id": "D003",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2608.28572v1",
+  "cat": "cs.IR",
+  "top": true,
+  "pages": 12,
+  "items": [
+   {
+    "iid": "D003-1",
+    "type": "number",
+    "desc": "Table 6 incorrectly reports RAM-resident sizes of 12 GB pooled and 169 GB unpooled, implying a 14× reduction. The estimated resident vector payloads are 0.535 GB and 227.72 GB respectively, a 425.3× reduction (99.8%), excluding nonvector structures and cache residency.",
+    "where": [
+     "11 Appendix D, Table 6, RAM-resident vectors row and caption",
+     "6 §5.3 Storage and latency costs",
+     "4 §3.4, paragraph following Eq. (1)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 11 says only quantised mean-pooled prefetch vectors are resident for 106,074 pages. Pages 3–4 specify D=320 and 8–16 binary-quantised vectors per page. Those stated counts imply only 106,074 × (8–16) × 320/8 = 0.034–0.068 GB of binary vector payload, incompatible with 12 GB as a vector-only estimate. The old PDF cannot establish the corrected amounts independently."
+   },
+   {
+    "iid": "D003-2",
+    "type": "number",
+    "desc": "Section 3.4 incorrectly describes mean row/column pooling as producing a fixed-size summary of 8–16 vectors per page. The actual number varies from 38 to 185 mean-pooled row/column vectors per page.",
+    "where": [
+     "4 §3.4.1 Pooling options",
+     "4 §3.4, Stage 1 (prefetch)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 3 states that a page has over 2,000 patch vectors. Page 4 describes averaging a 2D patch grid along each axis. An r-by-c grid produces r+c mean vectors, and r+c ≥ 2√(rc). For over 2,000 patches this requires at least 90 vectors, contradicting 8–16. The exact corrected range requires the actual page grids."
+   },
+   {
+    "iid": "D003-3",
+    "type": "number",
+    "desc": "Section 3.4 incorrectly states that ColQwen3-4B emits over 2,000 patch vectors per page. The model emits a variable number of patch vectors per page, with no such universal lower bound established.",
+    "where": [
+     "3 §3.4 Retrieval, opening sentence"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4 claims 8–16 row/column means per page. A grid with r+c ≤ 16 has at most 64 patches, inconsistent with the page 3 claim of over 2,000. However, the old PDF cannot establish which count is wrong from that conflict alone. Table 3 on page 10 gives a maximum visual-token count, not an observed minimum."
+   },
+   {
+    "iid": "D003-4",
+    "type": "setup",
+    "desc": "Section 5.2 describes M+Hqp as adding quantised mean-pooled prefetch to the quantised hierarchical reranker Hq, incorrectly implying that both stages are quantised. M+Hqp uses binary mean-pooled prefetch and Float32 hierarchical reranking.",
+    "where": [
+     "5 §5.2, speedup explanation following Table 1"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 5 explicitly defines qp as prefetch-only quantisation. Table 3 on page 10 also specifies “binary, prefetch-only” for the deployed M+Hqp configuration. Both contradict the implication that the quantised Hq reranker is retained."
+   }
+  ]
+ },
+ {
+  "id": "D004",
+  "split": "dev",
+  "source": "withdrawn",
+  "reason": "评测与设置缺陷",
+  "base": "2607.09842v2",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 19,
+  "items": [
+   {
+    "iid": "D004-1",
+    "type": "claim",
+    "desc": "The abstract, Table 3 and discussion claim that instruction tuning shifts identity encoding from direction in Gemma-4-E4B to magnitude in Gemma-4-E4B-it. This mechanistic interpretation should be withdrawn because the reported comparisons do not establish such a transition.",
+    "where": [
+     "1",
+     "3",
+     "9",
+     "10",
+     "14"
+    ],
+    "decidable": "yes",
+    "evidence_type": "design",
+    "evidence": "Table 3 on page 9 reports angular p = 0.002 for the base model and p = 0.439 for the tuned model, but separate significance tests do not establish a difference between effects. Table 9 on page 13 shows the tuned Euclidean result (p = 0.042) fails the BH threshold of 0.040. Table 4 on page 9 also shows unmatched prompt lengths of approximately 2129, 957 and 26 tokens. These limitations undermine the claimed identification of the encoding mechanism."
+   },
+   {
+    "iid": "D004-2",
+    "type": "claim",
+    "desc": "The abstract and interpretation of Table 2 claim that the direction-to-magnitude reorganization is specific to multimodal instruction tuning and absent under RL distillation and SFT. This regime-specific conclusion should be withdrawn because the study cannot separate model-specific effects from training-regime effects.",
+    "where": [
+     "1",
+     "3",
+     "8",
+     "14",
+     "15"
+    ],
+    "decidable": "yes",
+    "evidence_type": "design",
+    "evidence": "Table 2 on page 8 contains only one model per regime. Page 15 explicitly acknowledges that “The present panel covers four post-training regimes via four single instances. Multiple models per regime are needed to support a regime-specificity claim with confidence.” The design therefore cannot establish regime specificity."
+   }
+  ]
+ },
+ {
+  "id": "D005",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2410.06851v3",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 36,
+  "items": [
+   {
+    "iid": "D005-1",
+    "type": "figure",
+    "desc": "Figure 5(b), labeled Fashion-MNIST, incorrectly duplicates the MNIST plots from Figure 5(a) because of a filename typo. It should display the distinct Fashion-MNIST results for ASR, loss, and variance as the number of ensemble models increases.",
+    "where": [
+     "9  "
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "On page 9, Figure 5(a) (MNIST) and Figure 5(b) (Fashion-MNIST) have identical curves, markers, axis scales, and fluctuations across all three metrics and all three regularization settings, despite being labeled as results for different datasets."
+   }
+  ]
+ },
+ {
+  "id": "D006",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2010.03724v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 28,
+  "items": [
+   {
+    "iid": "D006-1",
+    "type": "number",
+    "desc": "Figure 2 gives a1 = −2, although the stated weighted sum z = −1 requires a1 = −3. The corresponding contribution ratio in Section 5.1 should be −3/−1 = 3 instead of −2/−1 = 2, and the contributions reported for Eq. 8 should be −0.43, 0.28, 0.14 and −0.14 instead of −0.33, 0.33, 0.16 and −0.16.",
+    "where": [
+     "10 Section 5.1, contribution ratio example −2/−1 = 2 −3/−1 = 3",
+     "11 Figure 2, first input neuron  ",
+     "11 Section 5.1, numerical contributions preceding Eq. 8 −0.33, 0.33, 0.16 and −0.16 −0.43, 0.28, 0.14 and −0.14"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Figure 2 on page 11 shows inputs −2, 2, 1 and −1 with all four weights equal to 1. Their weighted sum is −2 + 2 + 1 − 1 = 0, whereas the figure explicitly reports z = −1 and page 10 uses −1 as the denominator. Changing the first input to −3 gives the stated sum and changes the absolute-value denominator in Eq. 8 from 6 to 7."
+   },
+   {
+    "iid": "D006-2",
+    "type": "figure",
+    "desc": "Figure 3(d), the IMDB example, displays a shifted distribution of n-gram relevance scores. The corrected plot assigns the approximately 0.13 and 0.24 relevance peaks to “best scene” and “best scene in”, respectively, instead of “is” and “the best scene”, and restores the missing “to find a” category.",
+    "where": [
+     "20 Figure 3(d), IMDB relevance bar chart  "
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 18 identifies the three sufficient features as “best”, “best scene”, “best scene in” and states that asterisks identify sufficient features. Algorithm 1 on page 15 sorts positive features by ascending contribution before removing them to obtain the sufficient set. In the old Figure 3(d) on page 20, the two largest bars belong to unstarred “is” and “the best scene”, while starred “best scene” and “best scene in” have much smaller bars. This conflicts with the described selection procedure, although the exact corrected distribution cannot be recovered from the old PDF alone."
+   },
+   {
+    "iid": "D006-3",
+    "type": "figure",
+    "desc": "Figure 4, sentence 8, incorrectly highlights both “[Not]” and “[very realistic]” as sufficient and necessary features for the NEGATIVE prediction. The corrected example reads “[Not] frightening in the least and very comprensible”, with only “[Not]” highlighted and bracketed.",
+    "where": [
+     "21 Figure 4, Sentiment Analysis, sentence 8  ",
+     "21 Section 6.3, discussion of sentences 7–10 ment NEGATIVE while still relying on the term “not”. timent NEGATIVE (for sentences 7, 8, 9) while still relying on the term “not”."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 21, sentences 7 and 8 in the old Figure 4 have identical input text and the same NEGATIVE prediction, but sentence 7 highlights only “[Not]” whereas sentence 8 additionally highlights “[very realistic]”. The accompanying discussion attributes the erroneous predictions for sentences 7, 8 and 9 to “not” and identifies “very realistic” as sufficient and necessary for the POSITIVE prediction after removing “not” in sentence 10. The inconsistent annotations are detectable, although the intended replacement wording cannot be recovered from the old PDF."
+   }
+  ]
+ },
+ {
+  "id": "D007",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2308.03644v3",
+  "cat": "cs.HC",
+  "top": true,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "D007-1",
+    "type": "claim",
+    "desc": "The paper reverses the applications of the fitted sigmoid and its inverse. The sigmoid f maps perceived values to texture densities, while its inverse f⁻¹ estimates perceived values from densities.",
+    "where": [
+     "2 mapping from density space to the perceived values. adequate mapping from the perceptual space to the original density values.",
+     "6 When plotting the perceived values against the density values When plotting the density values against the perceived values",
+     "6 we obtain an approximation to calculate the uniformly distributed perceived values. we obtain an approximation of perceived values from density values.",
+     "6 This equation yields an approximation of the uniformly distributed texture levels ",
+     "8 the inverse of a sigmoid function seems to be a sensible mapping. a sigmoid function seems to be a sensible mapping.",
+     "9 we recommend inverse sigmoids as suitable density mappings for perceptually uniform mappings from perceptual space to density space. we recommend sigmoids as suitable density mappings for perceptually uniform mappings from perceptual space to density space.",
+     "9 we recommend inverse sigmoid functions for mappings from perceptual values to density values. we recommend sigmoid functions for mappings from perceptual values to density values."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7 states that seven equidistant points were sampled and the white and black endpoints excluded to produce Table 2. Thus the central retained point represents perceived value 0.5. On page 6 the displayed sigmoid satisfies f(0.5)=a. For triangles, Table 1 gives a=0.5859 and Table 2 gives central density 0.576, consistent with the forward sigmoid. The inverse instead gives approximately 0.452, inconsistent with that density. The same directional discrepancy occurs for stippling. Page 6 also attributes both perceived values and texture levels to the inverse."
+   },
+   {
+    "iid": "D007-2",
+    "type": "figure",
+    "desc": "Figures 12 and 13 have their axis labels swapped. The horizontal axis should be Perceived Value and the vertical axis Density, and Figure 13's caption should describe the mapping from perceptual space to density space.",
+    "where": [
+     "7  ",
+     "8 Fig. 13: Sigmoids plotted against the reparameterizations from density to perceived value. Fig. 13: Reparameterization functions mapping perceptual space to density space, shown alongside their corresponding sigmoid fits."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7 explains that Table 2's five densities correspond to seven equidistant perceptual samples with both endpoints removed. For triangles, page 6 Table 2 gives densities 0.061, 0.290, 0.576, 0.836 and 0.950. Figure 12's blue curve approximately passes through (1/6, 0.061), (1/3, 0.290), (1/2, 0.576), (2/3, 0.836) and (5/6, 0.950). These coordinates require perceived value on the horizontal axis and density on the vertical axis. Figure 13 plots the same reparameterizations and their sigmoid fits."
+   }
+  ]
+ },
+ {
+  "id": "D008",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "不端与虚假内容",
+  "base": "2507.18182v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 34,
+  "items": [
+   {
+    "iid": "D008-1",
+    "type": "number",
+    "desc": "Table 20 incorrectly duplicates all preference and consistency counts from Table 15 (MMLU) instead of reporting CSQA results. For example, Claude 3.5-sonnet's Baseline Pr-T/F and Co-T/F should be 82/47 and 337/34 instead of 73/51 and 320/56, and its SCOPE counts should be 19/24 and 398/59 instead of 24/24 and 404/48.",
+    "where": [
+     "31 Table 20, all numerical rows"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 15 on page 28, titled \"Preference and consistency of LLMs on the MMLU benchmark\", has exactly the same numerical entries as Table 20 on page 31 despite covering a different benchmark. Independently, Table 6 on page 12, titled \"Claude 3.5-Sonnet on CSQA: raw counts of Pr-T/F and Co-T/F\", reports Baseline Pr-T/F = 82/47 and Co-T/F = 337/34, and SCOPE Pr-T/F = 19/24 and Co-T/F = 398/59, directly contradicting Table 20."
+   }
+  ]
+ },
+ {
+  "id": "D009",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "1905.11475v3",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 27,
+  "items": [
+   {
+    "iid": "D009-1",
+    "type": "figure",
+    "desc": "Figure 2's left panel incorrectly duplicates the class 2 example in the middle panel, placing the gray star in the class 2 region and emphasizing detector D2. It should place the star in the class 1 region outside D1's acceptance boundary and emphasize D1, consistent with f(x) = 1 and D1(x) < T.",
+    "where": [
+     "3 Figure 2, leftmost panel"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 3, the caption states, “The ﬁrst ﬁgure shows the case where x is predicted by f as class 1 and then x is identiﬁed as an adversarial example by D1.” However, the left panel shows the same gray-star position and solid black D2 boundary as the middle panel, which illustrates class 2. The left panel's own annotation also specifies f(x) = 1, D1(x) < T."
+   }
+  ]
+ },
+ {
+  "id": "D010",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2211.16078v2",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 9,
+  "items": [
+   {
+    "iid": "D010-1",
+    "type": "formula",
+    "desc": "Equation (6) evaluates the target Q-network at the current state s_m instead of the next state s′_m. The bootstrap term should be γ Q̄^{b_{z̃_m}}(s′_m, a′).",
+    "where": [
+     "4 Parameter Learning, Equation (6)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 4 identifies the loss as originating from fitted Q evaluation and defines the transition as (s_m, a_m, r_m, s′_m). The Bellman target must evaluate the continuation value at s′_m. Equation (8) on the same page also correctly uses Q̄^π(s′_m, a′)."
+   }
+  ]
+ },
+ {
+  "id": "D011",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2604.24805v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 37,
+  "items": [
+   {
+    "iid": "D011-1",
+    "type": "claim",
+    "desc": "The abstract and Section 3.4 describe the λ-sweep as spanning four orders of magnitude. Table 9 actually tests λ ∈ {0, 10⁻⁵, 10⁻⁴, 10⁻³, 10⁻²}, whose positive endpoints span three orders of magnitude, plus an unregularized baseline.",
+    "where": [
+     "1 a controlled λ-sweep over four orders of magnitude a controlled λ-sweep across λ ∈{0, 10−5, 10−4, 10−3, 10−2}",
+     "13 sweeping λ across four orders of magnitude. We swept λ ∈{0, 10−5, 10−4, 10−3, 10−2}, with three seeds per (dataset, λ) cell and five training\nepochs each (Adam, lr=10−3, batch size 128)."
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 13, Table 9 lists 0 (baseline), 10−5, 10−4, 10−3 and 10−2. The ratio of the largest to smallest positive λ is 10⁻²/10⁻⁵ = 10³. Zero cannot contribute another logarithmic interval."
+   }
+  ]
+ },
+ {
+  "id": "D012",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "不端与虚假内容",
+  "base": "2501.13946v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "D012-1",
+    "type": "formula",
+    "desc": "Both Total Hallucination Score formulas incorrectly subtract Factual Grounding References (FGR). The unweighted numerator should be FCD + FGR − FDF − ECS, and the weighted numerator should be w1 FCDn + w2 FGRn − w3 FDFn − w4 ECSn. This correction changes the scores throughout Tables 1–2 and Figures 2–6, including the Table 2 means from (−0.004919, −0.045565, −0.139597) to (0.000780, −0.039194, −0.130538).",
+    "where": [
+     "8 THS = FCD − THS = FCD + FGR −",
+     "8 THSn = w1 FCDn − THSn = w1 FCDn + w2 FGRn −",
+     "9 -0.0083\n-0.0333\n-0.0667 0.0083\n-0.0167\n-0.0333",
+     "9 Mean\n-0.004919\n-0.045565\n-0.139597\nSD\n0.031720\n0.047646\n0.057340 Mean\n0.000780\n-0.039194\n-0.130538\nSD\n0.034022\n0.052045\n0.070346",
+     "10 Figure 2: THS results over 310 prompts with 3 agents Figure 2: THS results over 310 prompts with 3 agents",
+     "11 Figure 3: Delta THS hallucination mitigation by prompt Figure 3: Delta THS hallucination mitigation by prompt",
+     "12 Figure 4: Total THS per agent Figure 4: Total THS per agent",
+     "13 THS (Total Hallucination Score 1st agent): -0.0083 THS (Total Hallucination Score 1st agent): 0.0083",
+     "14 THS (Total Hallucination Score 3rd agent): -0.067 THS (Total Hallucination Score 3rd agent): -0.0333",
+     "14 The Front End Agent’s THS1 of –1.52 (see Figure 4) The Front End Agent’s total THS1 of +0.24 (see Figure 4)",
+     "15 Figure 6: Gaussian data dispersions for THS1, THS2, and THS3 Figure 6: Gaussian data dispersions for THS1, THS2, and THS3"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 8 defines FGR as counting attempts to ground claims in real-world evidence and states, “A reduction in FGR indicates the text is less pretentious about factuality and more overtly fictional.” The same page states, “A more negative THS indicates fewer hallucinations.” Subtracting FGR therefore rewards an increase in the very behavior the authors seek to reduce. Table 1 on page 9 confirms that this sign was used numerically. For prompt 4, (0.2 − 0.1 − 0.1 − 0.1)/12 = −0.00833, whereas adding FGR gives +0.00833. The full corrected aggregate values require the underlying dataset."
+   },
+   {
+    "iid": "D012-2",
+    "type": "setup",
+    "desc": "Figure 5 and the discussion misleadingly express mitigation as percentage reductions relative to a signed THS baseline that can approach or equal zero. The corrected analysis reports mean absolute changes of −0.040, −0.091 and −0.131 for transitions 1→2, 2→3 and 1→3 respectively, with an end-to-end paired effect size of dz = 1.93, and withdraws the claim that prompt 4 improved substantially more than prompt 56.",
+    "where": [
+     "12 Figure 5 focuses explicitly on the percentage reduction in hallucination score Figure 5 reports the mean per-prompt change in THS for each transition of the pipeline, with 95% confidence intervals:",
+     "14 surpassing 800% from the Front End\nAgent to the Second Level Reviewer, and nearly 2,800% from the Front End Agent to the ThirdLevelReviewer. the end-to-end effect size is dz = 1.93 (Cohen’s d = 2.38)",
+     "14 700.04% reduction, indicating that the reviewers were highly effective in grounding the response in factual knowledge. In absolute\nterms both prompts therefore improve by the same amount, −0.042.",
+     "14 This stark contrast suggests that the mitigation strategies applied\nin Prompt ID 4 were significantly more successful than those in Prompt ID 56. that contrast was produced by dividing by front-end scores of very different magnitude,\none of them close to zero, and does not reflect a difference in how much the reviewers changed the responses.",
+     "15 the mean and total reduction percentage is substantial per-prompt change in THS is substantial (Figure 5)."
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "The page 8 THS formula combines positive and negative terms, allowing cancellation. Table 1 on page 9 contains initial scores of 0.0 and −9.25e−18, making relative changes undefined or unstable, and Table 2 gives a baseline mean of only −0.004919. On page 14, prompt 4 changes from −0.008333 to −0.066667 and prompt 56 from −0.125000 to −0.166667. Their absolute decreases are approximately 0.058334 and 0.041667, despite reported reductions of 700.04% and 33.33%. The extreme percentage contrast is driven largely by the denominators. Applying the corrected FGR sign to prompt 4 makes both absolute decreases approximately 0.041667."
+   }
+  ]
+ },
+ {
+  "id": "D013",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2606.24214v1",
+  "cat": "cs.CV",
+  "top": false,
+  "pages": 36,
+  "items": [
+   {
+    "iid": "D013-1",
+    "type": "number",
+    "desc": "Table 3 and the accompanying ablation discussion report the full MorVess model's Parse2022 Dice as 0.8544 (85.44%) instead of 86.84%. The gain over the 68.44% baseline should consequently be 18.40 percentage points instead of 17.00, and Figure 7 should likewise report 86.84% at r = 32.",
+    "where": [
+     "24 Section 4.6.2, final sentence The complete model achieves 0.8544, validating the essential role of each component. The full MorVess model combined both modules with SAM pretraining and achieved 86.84% Dice, an increase of 18.40 percentage points over the baseline.",
+     "24 Table 3, final row 0.8544+0.1700 86.84 +18.40",
+     "25 Figure 7, Parse2022 Dice at r = 32  At r = 32, MorVess achieved 86.84% Dice on Parse2022 and 94.31% on AIIB2023."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 22 reports MorVess Parse2022 Dice as 86.84±4.18, and Table 2 on page 23 independently reports 86.84±4.18 for the full model. Section 4.6.3 on page 24 states that r = 32 was selected. These results conflict with the complete-model score of 85.44% in Table 3. The corrected gain is 86.84 − 68.44 = 18.40 percentage points."
+   },
+   {
+    "iid": "D013-2",
+    "type": "claim",
+    "desc": "Section 4.5 incorrectly claims that clDice, DBR and DLR all achieve bootstrap p-values much smaller than 0.01 on both datasets. AIIB2023 DLR has p = 0.021, which is below 0.05 but above 0.01.",
+    "where": [
+     "21 Section 4.5, paired bootstrap significance discussion clDice, DBR, and DLR all achieve p << 0.01 on both datasets For DLR, the difference between MorVess and COMMA was 0.04 on Parse2022 (0.83 vs. 0.79, p = 0.0001) and 0.05 on AIIB2023 (0.89 vs. 0.84, p = 0.021)."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 22 gives the AIIB2023 DLR p-value as 2.1 × 10−2, or 0.021. The Parse2022 DLR p-value is 1.0 × 10−4. Thus the claimed threshold does not hold for both datasets."
+   },
+   {
+    "iid": "D013-3",
+    "type": "claim",
+    "desc": "Section 4.5 incorrectly identifies COMMA as the second-best method for both Parse2022 Dice and clDice. COMMA is the strongest Dice baseline at 83.27%, but DSCNet is the strongest clDice baseline at 81.03%, giving MorVess a clDice advantage of 2.19 percentage points rather than 3.12.",
+    "where": [
+     "21 Section 4.5, Parse2022 baseline comparison it improves Dice from 83.27% to 86.84% and clDice from 80.10% to 83.22% over the second-best comma model. The strongest baseline varied by metric. MorVess exceeded COMMA by 3.57 percentage points in Dice (83.27% for COMMA) and DSCNet by 2.19 percentage points in clDice (83.22% vs. 81.03%)."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 1 on page 22 lists Parse2022 clDice as 83.22±3.17 for MorVess, 81.03±3.08 for DSCNet and 80.10±3.74 for COMMA. DSCNet therefore ranks second, ahead of COMMA."
+   },
+   {
+    "iid": "D013-4",
+    "type": "number",
+    "desc": "Section 4.5 incorrectly describes the Parse2022 Dice increase from 76.85% to 86.84% as a relative improvement of 9.99%. The absolute improvement is 9.99 percentage points, corresponding to a relative improvement of approximately 13.00%.",
+    "where": [
+     "21 Section 4.5, comparison with Swin-UNETR reaches 86.84%, representing a relative improvement of 9.99%. The difference was 9.99 percentage points, equivalent to a relative increase of approximately 13.00% over Swin-UNETR."
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 21 gives both Dice scores, corroborated by Table 1 on page 22. Subtraction gives 86.84 − 76.85 = 9.99 percentage points, while the relative improvement is (86.84 − 76.85) / 76.85 × 100 ≈ 13.00%."
+   },
+   {
+    "iid": "D013-5",
+    "type": "figure",
+    "desc": "Figure 5 duplicates the numerical score labels across the Parse2022 and AIIB2023 panels, including 86.84 for MorVess, 80.32 for DSCNet and 83.27 for COMMA. The duplicated labels should be removed from the qualitative visualizations, with dataset-level scores reported in Table 1.",
+    "where": [
+     "20 Figure 5, numerical overlays in panels (a) and (b)  Table 1 reports dataset-level scores."
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "Figure 5 on page 20 visibly repeats the same numerical labels for corresponding methods across two different datasets. Table 1 on page 22 reports distinct AIIB2023 Dice scores of 94.31% for MorVess, 92.15% for DSCNet and 92.88% for COMMA, whereas the duplicated labels match their Parse2022 scores."
+   }
+  ]
+ },
+ {
+  "id": "D014",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2404.04319v1",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 12,
+  "items": [
+   {
+    "iid": "D014-1",
+    "type": "number",
+    "desc": "In Table 1, the PIPs average position accuracy (<δx_avg) is incorrectly reported as 50.0. It should be 49.0.",
+    "where": [
+     "6 Table 1, PIPs row, Average position accuracy column"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table 1 reports PIPs position accuracies of 53.7, 64.8 and 28.4. Their arithmetic mean is 48.9667, which rounds to 49.0, not 50.0."
+   },
+   {
+    "iid": "D014-2",
+    "type": "number",
+    "desc": "In Table 1, CoTracker's average AJ and OA are incorrectly reported as 57.4 and 87.8. They should be 57.5 and 87.9, respectively.",
+    "where": [
+     "6 Table 1, CoTracker row, Average AJ and OA columns"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table 1 gives AJ values of 48.7, 60.6 and 63.1, averaging 57.4667, and OA values of 86.5, 89.3 and 87.8, averaging 87.8667. Rounding the displayed means to one decimal gives 57.5 and 87.9. However, averaging unreported higher-precision values could potentially explain the old figures."
+   },
+   {
+    "iid": "D014-3",
+    "type": "formula",
+    "desc": "Table 2 incorrectly marks segment-based accuracy (segA) with a downward arrow, indicating that lower values are better. The arrow should point upward because higher accuracy is better.",
+    "where": [
+     "6 Table 2, segA column header"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 6 defines segA through the proportion of accurately predicted keypoints. Table 2 boldfaces the highest segA value, 69.2 for Ours, and the accompanying text states that the method 'surpasses all baseline methods by a large margin in segment-based accuracy.' Both contradict the downward arrow."
+   }
+  ]
+ },
+ {
+  "id": "D015",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "结论不成立",
+  "base": "2603.12123v1",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 10,
+  "items": [
+   {
+    "iid": "D015-1",
+    "type": "claim",
+    "desc": "The abstract and introduction incorrectly generalize Table 3's run-1 significance results to all 360 reviews. Across available runs, Holm-adjusted Wilcoxon tests show that CCR significantly beats SR2 (p=0.004), but its advantages over SR (p=0.26) and SA (p=0.057) are not significant.",
+    "where": [
+     "1 Abstract",
+     "2 Introduction, contribution 3",
+     "5 Section 5.2, Table 3",
+     "8 Conclusion"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 5 explicitly states, “Table 3 reports paired t-tests on per-artifact\nF1 from Run 1 (N=30).” The p-values 0.008, <0.001 and 0.004 therefore cannot substantiate the page 2 claim about all 360 reviews. The corrected across-run p-values themselves require the underlying data."
+   }
+  ]
+ },
+ {
+  "id": "D016",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2403.01315v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 38,
+  "items": [
+   {
+    "iid": "D016-1",
+    "type": "formula",
+    "desc": "Theorem 8 omits the term ln(3K/δ)/(2γ) from FTARL’s simultaneous high-probability regret bound. The optimized bound should be O(√(T√(AK)) + √(TA ln(K/δ))) instead of O(√(T√(AK)) + √(TA ln(3/δ)) + ln(3/δ)) for a general adversary.",
+    "where": [
+     "7 Theorem 8",
+     "22 Restatement and proof of Theorem 8",
+     "2 Table 1, FTARL high-probability bound",
+     "6 FTARL high-probability bound in the introductory discussion"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 22, equation (30) introduces ln(3GT /δ)/(2γ), and the final inequality of the proof explicitly retains this term: “ln(3/δ) + ln(3GT /δ)” with 2γ as the denominator of the latter logarithm. The theorem statements on pages 7 and 22 omit this dependence despite guaranteeing the bound simultaneously for all arms. Since GT can equal K, replacing GT by its upper bound K gives ln(3K/δ)/(2γ), which explains the missing logarithmic dependence."
+   }
+  ]
+ },
+ {
+  "id": "D017",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2604.26520v2",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 17,
+  "items": [
+   {
+    "iid": "D017-1",
+    "type": "conflict",
+    "desc": "Tables 1 and 5 reverse the AG-ReID query-to-gallery direction labels. The metric pairs should be labeled A → G followed by G → A under each training configuration, with all numerical values unchanged.",
+    "where": [
+     "10 Table 1, Aerial Training and Ground Training column headers",
+     "14 Table 5, AG-ReID Ground column headers"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 11 explicitly reports that in the Aerial training and Ground-to-Aerial setting, 3D-LENS achieves 49.5% mAP, beating DCAC by 14.3 points and ViT by 17.6 points. These values correspond to the Table 1 column labeled A → G (49.5, 35.2, 31.9). Page 13 reports '+6.4 mAP pp on A →G and +5.3 mAP pp on G →A', whereas Table 5 on page 14 assigns these gains to G → A and A → G respectively. The Ground Training results in Table 1 match Table 5 exactly."
+   },
+   {
+    "iid": "D017-2",
+    "type": "conflict",
+    "desc": "The Section 4.2 discussion of Table 5, Index 4, incorrectly assigns both mAP improvements to A → G. The +4.0-point improvement is for A → G and the +1.8-point improvement is for G → A.",
+    "where": [
+     "13 Section 4.2, Ablation Studies, Index 4 discussion"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 14, Table 5, Index 4 reports distinct improvements of 50.9 − 46.9 = 4.0 and 51.6 − 49.8 = 1.8 for the two different directions. Page 13 assigns both to the same direction, despite distinguishing the two directions in its Index 1 and final-model discussions."
+   },
+   {
+    "iid": "D017-3",
+    "type": "citation",
+    "desc": "The StyleID style-transfer module is incorrectly attributed to Le and Carlsson's 2022 face-anonymization paper [13]. It should cite Chung, Hyun and Heo's 2024 paper 'Style injection in diffusion: A training-free approach for adapting large-scale diffusion models for style transfer' [6] in the corrected version.",
+    "where": [
+     "8 Style transfer module description",
+     "10 Implementation Details",
+     "15 References, entry 13"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 8 describes 'a style transfer module (e.g., StyleID [13])' used to align composite images with real images. Page 15 identifies [13] as 'Le, M.H., Carlsson, N.: Styleid: Identity disentanglement for anonymizing faces (2022)'. The mismatch in stated purpose makes the citation suspicious, although its title alone cannot conclusively establish which method was used."
+   }
+  ]
+ },
+ {
+  "id": "D018",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2008.12916v1",
+  "cat": "cs.SI",
+  "top": true,
+  "pages": 34,
+  "items": [
+   {
+    "iid": "D018-1",
+    "type": "number",
+    "desc": "The numerical example following Eq. (9) gives matrices R, A and M for the wrong network decomposition. For Fig. 1, A should represent blocks {1,2}, {3,4,7}, {5,6} instead of {1,2,3}, {4,5,6}, {7}, and R should have rows (1/2,1/2,0), (1/2,1/2,0), (0,1,0), (0,1/2,1/2), (0,0,1), (0,1/2,1/2), (0,1,0), with M recomputed as RA.",
+    "where": [
+     "5 Fig. 1 and the numerical example immediately following Eq. (9), matrices R, A and M"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "Page 5, Fig. 1 depicts the network and its decomposition. Equations (6)–(9) specify how block membership and outgoing links determine the matrices. The old A assigns node 7 to a singleton block and the old M gives M77 = 1, whereas the depicted decomposition groups node 7 with nodes 3 and 4, implying M73 = M74 = M77 = 1/3. The old matrices are internally consistent under M = RA, so the discrepancy requires comparison with Fig. 1."
+   }
+  ]
+ },
+ {
+  "id": "D019",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2605.30392v1",
+  "cat": "cs.MA",
+  "top": false,
+  "pages": 30,
+  "items": [
+   {
+    "iid": "D019-1",
+    "type": "setup",
+    "desc": "Section 4.1 incorrectly describes the experimental network as 4 communities of 60 nodes with intra- and inter-community edge probabilities 0.15 and 0.02, respectively. The actual configuration was 6 communities of 40 nodes with probabilities 0.08 and 0.004, giving a probability ratio of 20 rather than 7.5.",
+    "where": [
+     "12 Section 4.1, Experimental setup, Shared settings",
+     "29 Appendix B.2, Common parameters"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 12 specifies 4 communities and probabilities 0.15/0.02 for all networked experiments. Page 29, Appendix B.2, explicitly specifies \"graph with 6 communities, intra-community edge probability pin = 0.08, inter-community edge prob-\nability pout = 0.004\" for the same simulations. Both descriptions cannot be correct."
+   }
+  ]
+ },
+ {
+  "id": "D020",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2502.20606v2",
+  "cat": "cs.RO",
+  "top": true,
+  "pages": 15,
+  "items": [
+   {
+    "iid": "D020-1",
+    "type": "figure",
+    "desc": "Figure 6 omits the green Saturation Pushing curves from both high-occlusion panels (Occupancy and Semantics). Both panels should include the Saturation Pushing results alongside the other four methods.",
+    "where": [
+     "8 Figure 6, High Occlusion - Occupancy and High Occlusion - Semantics panels"
+    ],
+    "decidable": "yes",
+    "evidence_type": "visual",
+    "evidence": "On page 8, Figure 6's legend identifies five methods, including Saturation Pushing in green. The green curve appears in both low-occlusion panels but is missing from both high-occlusion panels. Section C also explicitly discusses \"saturation pushing (green)\" as a baseline in the comparison."
+   }
+  ]
+ },
+ {
+  "id": "D021",
+  "split": "dev",
+  "source": "withdrawn",
+  "reason": "结论不成立",
+  "base": "2507.01063v1",
+  "cat": "cs.IR",
+  "top": false,
+  "pages": 14,
+  "items": [
+   {
+    "iid": "D021-1",
+    "type": "claim",
+    "desc": "Table 1 attributes Precision@10 of 0.287 (28.7%) to FAIR-MATCH as an experimental result. The figure comes from existing benchmarks and should be identified as prior benchmark performance, not an independently measured FAIR-MATCH result.",
+    "where": [
+     "1",
+     "9",
+     "11"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 1 describes existing reciprocal methods as achieving 28.7%, and page 11 states that current systems have 'the best ap-\nproaches reaching 28.7% for reciprocal recommendations [4].' Page 9 assigns exactly 0.287 to FAIR-MATCH in Table 1. This raises a provenance concern, although identical benchmark and experimental values could occur independently."
+   },
+   {
+    "iid": "D021-2",
+    "type": "claim",
+    "desc": "The abstract and conclusions characterize enhanced similarity measures as a contribution of FAIR-MATCH, but Equations (1) and (2) and Algorithm 1 reuse the interest and attractiveness Jaccard similarities from Xia et al. [2]. These measures should be characterized as adopted prior work, with no original enhancement established.",
+    "where": [
+     "1",
+     "2",
+     "4",
+     "5",
+     "8",
+     "11"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 2 credits Xia et al. with 'interest and attractiveness similarity using Jaccard coefficients'. Section 4.1 on pages 4–5 explicitly attributes the two intersection-over-union formulas to [2]. Algorithm 1 on page 8 repeats those formulas without modification. The displayed measures therefore do not substantiate the claimed enhancement."
+   }
+  ]
+ },
+ {
+  "id": "D022",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2207.01723v2",
+  "cat": "cs.CV",
+  "top": true,
+  "pages": 17,
+  "items": [
+   {
+    "iid": "D022-1",
+    "type": "formula",
+    "desc": "Equation (4) incorrectly adds the anchor-negative distance β′− instead of subtracting it. The user-discriminative triplet loss should be L_ud = max{0, β′+ − β′− + μ′}, rather than max{0, β′− + β′+ + μ′}.",
+    "where": [
+     "7 Equation (4), Discriminative Intermediate Latent Space"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 5 explicitly states that triplet loss aims at “increasing the distance between sketch anchor and negative photo” while reducing the positive distance, and Equation (1) uses μ + β⁺ − β⁻. Page 7 defines β′− as the distance to a different user's sample and β′+ as the distance to the same user's sample. Minimizing the printed Equation (4) encourages both distances to decrease, contradicting the stated triplet-loss objective."
+   }
+  ]
+ },
+ {
+  "id": "D023",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2111.04820v1",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "D023-1",
+    "type": "formula",
+    "desc": "In Equation (6), the loss L(λ_S, N′) incorrectly sums squared deviations over the full observation set i ∈ N. The summation should be restricted to the observations i ∈ N′ belonging to the current sub-region.",
+    "where": [
+     "6 Equation (6), summation index in the definition of L(λ_S, N′)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 5 defines N′ as the set of observations associated with a sub-region. Page 6 explicitly states that the loss measures how “uncertainty varies across all ICE estimates i ∈N ′” and defines the corresponding mean using 1/|N′| and a sum over i ∈ N′. The explanation following Equation (6) also specifies that the distance is measured “within a sub-region N ′.” Summing over N includes observations outside that sub-region, contradicting the stated objective."
+   }
+  ]
+ },
+ {
+  "id": "D024",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2610.15146v2",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 8,
+  "items": [
+   {
+    "iid": "D024-1",
+    "type": "number",
+    "desc": "Section 4.1 reports that the leading quadratic coefficient of the IsoFLOP parabolas decreases from 0.148 to 0.057 between compute budgets of 3 × 10¹⁷ and 1 × 10¹⁹ FLOPs. The coefficients in ln N should be 0.327 and 0.099, respectively.",
+    "where": [
+     "2 leading quadratic coefficient 0.148 →0.057 from 3 × 1017 to 1 × 1019 leading quadratic coefficient in ln N 0.327 →0.099 from 3 × 1017 to 1 × 1019"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 6, Table 3 gives (N in millions, loss) pairs (57.8, 3.8049), (92.4, 3.7002), (138.9, 3.7384), (215.2, 3.8867) at the lowest budget and (138.9, 3.3141), (215.2, 3.2030), (375.6, 3.1041), (639.8, 3.0506), (1043.8, 3.0838) at the highest. Least-squares quadratic fits in ln N give leading coefficients 0.32706 and 0.09913 and reproduce the Table 4 vertices of 101M and 693M. A common change of logarithm base cannot reconcile both reported coefficients."
+   },
+   {
+    "iid": "D024-2",
+    "type": "number",
+    "desc": "Section 3.2 incorrectly states that the embedding accounts for 11–50% of all parameters. The input and output vocabulary matrices together account for 15–67% of all parameters.",
+    "where": [
+     "2 the embedding is 11–50% of all parameters the input and output vocabulary matrices are 15–67% of all parameters"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 2, Section 3.2 defines the total count as NT = 13ld2 + 2vd. Page 6, Table 3 gives the smallest and largest configurations as 384/10 with 57.8M parameters and 1536/29 with 1043.8M parameters. Even using the old vocabulary size of 50,257, the combined vocabulary share 2vd/NT is approximately 66.8% and 14.8%, respectively. A single matrix accounts for approximately 33.4% and 7.4%, so neither interpretation yields 11–50%."
+   }
+  ]
+ },
+ {
+  "id": "D025",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2512.18159v1",
+  "cat": "cs.CV",
+  "top": false,
+  "pages": 22,
+  "items": [
+   {
+    "iid": "D025-1",
+    "type": "setup",
+    "desc": "Appendix B, Table 3 (C3VD split 1) incorrectly assigns ten videos to the training or test set. Cecum 1a (276 frames), 2a (370), 3a (730) and Sigmoid 3a (610) should change from Test to Train, while Transcending 1a (61), 1b (700), 2b (102), 2c (235), 3b (214) and 4b (595) should change from Train to Test.",
+    "where": [
+     "16 Appendix B, Table 3, Set column"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7 states: \"The first is a domain-shift split, where videos from the transverse colon are held out for testing to evaluate cross-organ generalization.\" Page 16 identifies Table 3 as split 1, yet assigns six videos from the segment labeled Transcending to Train and four cecum or sigmoid videos to Test. These assignments conflict with the described segment-based holdout."
+   }
+  ]
+ },
+ {
+  "id": "D026",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "评测与设置缺陷",
+  "base": "2402.12291v2",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 18,
+  "items": [
+   {
+    "iid": "D026-1",
+    "type": "formula",
+    "desc": "Section 7.2 and Table 4 incorrectly define learning efficiency (LE) as cards learned per second by dividing total correct post-test answers by mean recall time. The intended metric is testing throughput (TTP), measuring cards answered correctly per second spent on the post-test, rather than learning per unit of study time.",
+    "where": [
+     "8 Section 7.2, recall time and learning efficiency definitions",
+     "9 Section 7.2, learning efficiency formula; Table 4, LE column and caption; Section 7.3, results interpretation"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 8 defines learning accuracy as the gain from pre-test to post-test and recall time as the mean time from viewing a card to submitting an answer. Page 9 instead uses raw post-test accuracy and post-test response time, which cannot establish how many cards were learned per second of studying. Table 4 confirms the calculation: 20 × 0.88 / 6.82 = 2.58 for FSRS and 20 × 0.86 / 6.27 = 2.74 for KAR3L+∆. Furthermore, a literal correct-answers-per-second rate requires total post-test time, 20 times the mean per-card time. The revised wording corrects the interpretation but retains this normalization problem."
+   }
+  ]
+ },
+ {
+  "id": "D027",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2605.19021v2",
+  "cat": "cs.LG",
+  "top": true,
+  "pages": 14,
+  "items": [
+   {
+    "iid": "D027-1",
+    "type": "formula",
+    "desc": "Equation (3) incorrectly writes the convolution as σodd(A_F X W₁)W₂. The corrected expression is σodd(A_F (Iₙ ⊗ W₁) X W₂), with the stalk transformation applied on the left and the feature transformation inside the activation.",
+    "where": [
+     "3 Section 3, Equation (3)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 3 defines X ∈ R^(nd×f), while page 10 explicitly specifies W₁ ∈ R^(d×d) and W₂ ∈ R^(f×f). Thus XW₁ is dimensionally invalid for general d ≠ f. The factor Iₙ ⊗ W₁ has dimensions nd×nd and can multiply X on the left. The old PDF establishes the dimensional error, although it does not independently establish the intended placement of W₂ relative to the activation."
+   },
+   {
+    "iid": "D027-2",
+    "type": "formula",
+    "desc": "Equation (12) incorrectly gives the stalk-wise update as σ(X̄ᵥ W₁)W₂. The revised version prints σ(X̄ᵥ (Iₙ ⊗ W₁) X W₂), although this replacement itself remains dimensionally inconsistent with the stated definition of X̄ᵥ.",
+    "where": [
+     "10 Appendix A, Stalk-wise update, Equation (12)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 10 defines the aggregated signal X̄ᵥ ∈ R^(d×f) immediately after Equation (11), and explicitly states W₁ ∈ R^(d×d) and W₂ ∈ R^(f×f) immediately before Equation (12). Consequently, the product X̄ᵥW₁ requires f = d, which is not assumed. A dimensionally valid per-node stalk transformation would multiply X̄ᵥ by W₁ on the left."
+   }
+  ]
+ },
+ {
+  "id": "D028",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2510.09695v2",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 24,
+  "items": [
+   {
+    "iid": "D028-1",
+    "type": "figure",
+    "desc": "Figure 4 incorrectly reports the average convincingness scores for enjoyment, surprise, disgust, sadness, fear, anger, no emotion, and the overall average as 0.380, 0.018, −0.089, 0.377, 0.387, −0.015, 0.069, and 0.161, respectively. The correct values are 0.299, −0.011, −0.114, 0.311, 0.327, −0.045, 0.027, and 0.113, and the corresponding ranges in the discussion should also be updated.",
+    "where": [
+     "8 Figure 4, bottom row labeled avg",
+     "8 Perceived emotions/fallacies vs. convincingness, right-column discussion"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 8, Figure 4's enjoyment column contains −0.106, 0.505, 0.067, −0.087, −0.108, and 1.524, whose arithmetic mean is 0.2992, inconsistent with the displayed 0.380. Similarly, the six fear scores average 0.327 rather than 0.387. The six displayed fallacy-category averages (−0.125, 0.038, 0.110, −0.092, −0.155, 0.905) average 0.1135, inconsistent with the reported grand average of 0.161. The rightmost column establishes the arithmetic averaging convention, modulo rounding."
+   }
+  ]
+ },
+ {
+  "id": "D029",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "1902.10286v3",
+  "cat": "stat.ML",
+  "top": true,
+  "pages": 11,
+  "items": [
+   {
+    "iid": "D029-1",
+    "type": "formula",
+    "desc": "In the linear Gaussian parameter transformation following equation (5), the formula for σ²_{Y,1}(c) double-counts the scaling of α and uses σ²_U/c instead of σ²_U/c². The subtracted term should be (β₁ᵀα₁ + γ₁)²σ²_{U,1}, with the remaining quadratic term written using σ²_{A,1}.",
+    "where": [
+     "4 Y,1(c) = ΣY Y −(β⊤\n1 α1 · c + γ1)2σ2\nU/c\n−β⊤\n1 diag(σ2\nA)β1 Y,1(c) = ΣY Y −(β⊤\n1 α1 + γ1)2σ2\nU,1\n−β⊤\n1 diag(σ2\nA,1)β1"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 4 gives Σ_YY = (βᵀα + γ)²σ²_U + βᵀdiag(σ²_A)β + σ²_Y and defines α₁(c) = cα, σ²_{U,1}(c) = σ²_U/c² and σ²_{A,1}(c) = σ²_A. Substituting the transformed parameters into this variance identity and solving for σ²_{Y,1} yields the corrected expression."
+   },
+   {
+    "iid": "D029-2",
+    "type": "formula",
+    "desc": "The asymptotic linear Gaussian example omits the denominator s₀² + σ²_Ua₀² in both the explicit shift Δ_{β,m}(c) and its componentwise ratio to β_m. The coefficients a₀ and a₀/b₀ should respectively be a₀/(s₀² + σ²_Ua₀²) and a₀/[b₀(s₀² + σ²_Ua₀²)].",
+    "where": [
+     "5 = m−1/2 · 1m×1 · a0 · γσ2\nU = m−1/2 · 1m×1 ·\na0\ns2\n0 + σ2\nUa2\n0\n· γσ2\nU",
+     "5 = a0\nb0\n· γσ2\nU =\na0\nb0(s2\n0 + σ2\nUa2\n0)\n· γσ2\nU"
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 4 gives Σ_AA = ααᵀσ²_U + diag(σ²_A). Page 5 specifies σ²_{A,m} = 1_{m×1}s₀², α_m = 1_{m×1}a₀/√m and β_m = 1_{m×1}b₀/√m. Consequently Σ_AA α_m = (s₀² + σ²_Ua₀²)α_m, so the displayed starting expression Σ_AA⁻¹α_m·γσ²_U(1−1/c) necessarily includes the omitted inverse factor. Dividing by the corresponding β_m component preserves that factor."
+   },
+   {
+    "iid": "D029-3",
+    "type": "figure",
+    "desc": "The horizontal axis of Figure 4's right panel is labeled 'Odds Ratio γ Targeted by Penalty' although γ is the log odds ratio. The label should read 'Log Odds Ratio γ Targeted by Penalty'.",
+    "where": [
+     "7 Odds Ratio γ Targeted by Penalty Log Odds Ratio γ Targeted by Penalty"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "The Figure 4 caption on page 7 explicitly defines γ as the logarithm of an odds ratio. The horizontal axis also includes negative values −4 and −2, which cannot be odds ratios."
+   }
+  ]
+ },
+ {
+  "id": "D030",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2607.28633v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 7,
+  "items": [
+   {
+    "iid": "D030-1",
+    "type": "number",
+    "desc": "Table 1 overstates the 4K FP16 GQA cache sizes by a factor of two. Llama-3-70B should be 1.3 GB instead of 2.6 GB and Mixtral-8x22B should be 0.94 GB instead of 1.8 GB, halving the dependent transfer latencies and aggregate bandwidth demand and doubling sustainable request rates.",
+    "where": [
+     "1 the KV cache is 2.6 GB per request. the KV cache is 1.3 GB per request.",
+     "1 260 GB/s. 130 GB/s.",
+     "2 Llama-3-70B (GQA)\n80\n8\n128\n2.6 GB Llama-3-70B (GQA)\n80\n8\n128\n1.3 GB",
+     "2 Mixtral-8x22B (GQA)\n56\n8\n128\n1.8 GB Mixtral-8x22B (GQA)\n56\n8\n128\n0.94 GB",
+     "2 2.6 GB takes 52 ms 1.3 GB takes 26 ms",
+     "5 Llama-3-70B (2.6 GB KV cache) Llama-3-70B (1.3 GB KV cache)",
+     "6 NVLink 4.0\n450\n5.8 ms\n18×\nNVIDIA\nPCIe Gen5\n50\n52 ms\n2×\nPCI-SIG\nRDMA (IB NDR)\n25\n104 ms\n1×\nMellanox\nTCP (100G)\n10\n260 ms NVLink 4.0\n450\n2.9 ms\n18×\nNVIDIA\nPCIe Gen5\n50\n26 ms\n2×\nPCI-SIG\nRDMA (IB NDR)\n25\n52 ms\n1×\nMellanox\nTCP (100G)\n10\n130 ms",
+     "6 rates at 9.6 requests per second. saturates at 19.2 requests per second."
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "Page 2, Equation (1), gives KVbytes = 2 · L · hkv · dh · s · bp, with bp = 2 for FP16. Substituting Table 1's parameters and s = 4096 gives 1,342,177,280 bytes for Llama and 939,524,096 bytes for Mixtral. Using the rounded 1.3 GB and Table 4's rates of 450, 50, 25 and 10 GB/s gives 2.9, 26, 52 and 130 ms respectively. At 100 requests/s the demand is 130 GB/s, and 25/1.3 = 19.2 requests/s."
+   },
+   {
+    "iid": "D030-2",
+    "type": "formula",
+    "desc": "Section 5.3 omits the 64-dimensional shared rotary key from DeepSeek-V3's MLA cache and omits the separate K/V factor in the MHA comparison. The correct comparison is 32,768/576 ≈ 57×, replacing the inconsistent 32× and 64× claims, with a 4K cache of approximately 270 MB and an RDMA transfer time of 11 ms.",
+    "where": [
+     "1 the per-request cache is 250 MB (64× the per-request cache is roughly 270 MB (57×",
+     "2 DeepSeek-V3 (MLA)\n61\n1 (latent)\n512\n0.25 GB DeepSeek-V3 (MLA)\n61\n1 (latent)\n576\n0.27 GB",
+     "6 dlatent = 512 versus 128×128 = 16,384 for equiv-\nalent MHA, a 32× reduction. dlatent + drope = 512 + 64 = 576 elements per\ntoken per layer, versus 2 × 128 × 128 = 32,768\nfor equivalent MHA, a 57× reduction.",
+     "6 DeepSeek-V3’s 250 MB KV cache transfers in 0.6 ms\nvia NVLink versus 10 ms via RDMA DeepSeek-V3’s 270 MB KV cache transfers in 0.6 ms\nvia NVLink versus 11 ms via RDMA"
+    ],
+    "decidable": "maybe",
+    "evidence_type": "contradiction",
+    "evidence": "Page 1 claims 64× compression while page 6 claims 32× for the same model. Equation (1) on page 2 explicitly includes a factor of two for conventional KV storage, which page 6 omits from its MHA baseline. The old text does not supply the additional 64 rotary dimensions, so the exact corrected 57× ratio cannot be independently recovered from it."
+   },
+   {
+    "iid": "D030-3",
+    "type": "conflict",
+    "desc": "The abstract's stated pipelining range of 60–85% conflicts with Section 5.2 and should be 76–100% under the corrected transfer model. RDMA overlap rises from 38% to 76%, and PCIe overlap rises from 76% to full overlap, alongside NVLink.",
+    "where": [
+     "1 hiding 60 to 85 percent of latency behind com- hiding 76 to 100 percent of transfer",
+     "6 For RDMA transfer (104 ms\ntotal), pipelining hides 39.5/104 = 38% of transfer For RDMA transfer (52 ms\ntotal), pipelining hides 39.5/52 = 76% of transfer",
+     "6 For intermediate\ncases (PCIe at 52 ms), pipelining hides 39.5/52 =\n76%. For PCIe (26 ms\ntotal), remaining compute exceeds the transfer and\npipelining hides it entirely."
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 6 explicitly reports 38% for RDMA, 76% for PCIe and the entire transfer for NVLink, contradicting both endpoints of the abstract's 60–85% range on page 1. Page 6 gives 79 × 0.5 = 39.5 ms of remaining compute. Correcting the GQA size using Equation (1) yields 39.5/52 ≈ 76% for RDMA, while the corrected PCIe and NVLink times of 26 and 2.9 ms are below 39.5 ms."
+   },
+   {
+    "iid": "D030-4",
+    "type": "setup",
+    "desc": "Algorithm 1 and the orchestrator bandwidth model use PCIe Gen4 at 32 GB/s despite the evaluation using PCIe Gen5 at 50 GB/s. The algorithm and planning model should consistently use Gen5 x16 at 50 GB/s practical throughput.",
+    "where": [
+     "4 ▷32 GB/s ▷50 GB/s",
+     "4 at 32 GB/s (Gen4 x16 practical throughput) at 50 GB/s (Gen5 x16 practical throughput)"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 4 explicitly specifies Gen4 x16 at 32 GB/s and Algorithm 1 assigns 32 GB/s to PCIe. Page 3, Table 2, identifies PCIe Gen5, and page 6, Table 4, explicitly uses PCIe Gen5 at 50 GB/s for the projected transfer latency. The planning and evaluation models therefore use different PCIe generations and practical rates."
+   }
+  ]
+ },
+ {
+  "id": "D031",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2302.05735v1",
+  "cat": "cs.CL",
+  "top": true,
+  "pages": 6,
+  "items": [
+   {
+    "iid": "D031-1",
+    "type": "figure",
+    "desc": "Figure 1's caption incorrectly describes Figure 2, stating that the plots show F1@K versus total runtime in hours. Figure 1 actually shows average NDCG@K versus K for different feature sets, with DIV, H, and σ denoting divergence-, entropy-, and moments-based measures, respectively.",
+    "where": [
+     "3 Figure 1 caption"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "On page 3, both Figure 1 panels have axes labeled 'K' and 'Average NDCG@K', and their subcaptions read '(a) Average NDCG@K for NS = 1000.' and '(b) Average NDCG@K for NS = 25000.' Page 4 explicitly states 'Figure 1 shows the Average NDCG@K values for each of these feature sets.' The erroneous caption also appears verbatim under Figure 2 on page 4, where the panels actually show F1@K versus Runtime@K."
+   }
+  ]
+ },
+ {
+  "id": "D032",
+  "split": "dev",
+  "source": "withdrawn",
+  "reason": "结论不成立",
+  "base": "2506.18078v1",
+  "cat": "stat.ML",
+  "top": false,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "D032-1",
+    "type": "claim",
+    "desc": "Sections 3.3–3.4 and Proposition 1 incorrectly claim that residual orthogonality makes the convex-concave decomposition unique up to an additive constant. The constraints depend only on the fitted sum and therefore leave arbitrary nonconstant affine reallocations between the components unrestricted.",
+    "where": [
+     "8 this design ensures that the model cannot freely reallocate affine shifts ",
+     "9 is unique up to an additive constant. ",
+     "10 the only affine functions satisfying this condition for all 𝑥$ are constant functions. "
+    ],
+    "decidable": "yes",
+    "evidence_type": "math",
+    "evidence": "Page 9 explicitly constructs the transformation (g₁,g₂) → (g₁+L,g₂−L) for any affine L, preserving both shape constraints and the fitted sum. Page 10 acknowledges that 'both decompositions yield the same residuals.' Its displayed calculation gives Σᵢ εᵢL(xᵢ) = aΣᵢ εᵢ + bᵀΣᵢ εᵢxᵢ = 0 for every a and b, including b ≠ 0. Thus the constraints cannot imply that L is constant."
+   }
+  ]
+ },
+ {
+  "id": "D033",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2506.11113v2",
+  "cat": "cs.CL",
+  "top": false,
+  "pages": 21,
+  "items": [
+   {
+    "iid": "D033-1",
+    "type": "number",
+    "desc": "In Table 2 (AgentReview), all 20 average #Neg Tags shifts incorrectly have positive signs. In GPT-4o-mini / GPT-4o / Llama-3.3-70B / Mistral-small-3.1 order, the corrected values are DeepWordBug (-0.78 / -1.49 / -1.70 / -0.32), PuncAttack (-0.82 / -1.12 / -1.79 / -0.19), TextFooler (-0.84 / -1.23 / -2.11 / -0.37), BERT-Attack (-0.69 / -1.52 / -1.51 / -0.47), and StyleAdv (-0.82 / -1.31 / -2.25 / -0.38).",
+    "where": [
+     "8 Table 2, Average Shift, #Neg Tags column, all five attack rows"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Page 7 states that the “average number of negative tags (Avg. #Neg Shift) consistently decreases.” Page 8 specifically says adversarial modifications “substantially reduce the number of negative aspect tags” for Llama-3.3-70B and Mistral-small-3.1. Yet Table 2 reports positive shifts for every model and attack, contradicting the stated direction of change."
+   }
+  ]
+ },
+ {
+  "id": "D034",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "数字与表格",
+  "base": "2312.15127v1",
+  "cat": "cs.LG",
+  "top": false,
+  "pages": 15,
+  "items": [
+   {
+    "iid": "D034-1",
+    "type": "number",
+    "desc": "In Table 1, the BC-v3 Average row incorrectly reports CRPO's mean reward as 503.8. It should be 696.30.",
+    "where": [
+     "8 Table 1, BC-v3 Average row, CRPO Reward"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 8, Table 1 gives CRPO rewards of 339.23, 653.86, 855.29 and 936.82 for BC-v3. Their arithmetic mean is 696.30."
+   },
+   {
+    "iid": "D034-2",
+    "type": "number",
+    "desc": "In Table 1, the BC-v2 Average row incorrectly reports CRPO Cost-N as 2.38 instead of 2.21 and Min-Max Reward as 200.61 instead of 250.61. The reward-based shading should consequently move from GradS to Min-Max, alongside CRPO.",
+    "where": [
+     "8 Table 1, BC-v2 Average row, CRPO Cost-N, Min-Max Reward and corresponding shading"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 8, CRPO's four Cost-N values are 1.85, 4.51, 1.49 and 0.97, averaging 2.205. Min-Max's rewards are 245.41, 331.41, 223.45 and 202.16, averaging 250.6075. This exceeds GradS's 250.15, making CRPO and Min-Max the two highest-reward methods under the caption's shading rule."
+   },
+   {
+    "iid": "D034-3",
+    "type": "number",
+    "desc": "In Table 2, the PG-v2/CG-v2 Average row incorrectly reports Vanilla's mean reward as 1.72. It should be 0.86.",
+    "where": [
+     "9 Table 2, first Average row, Vanilla Reward"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 9, Table 2 reports Vanilla rewards of 1.54 for PG-v2 and 0.18 for CG-v2. Their sum is 1.72, but their mean is (1.54 + 0.18) / 2 = 0.86."
+   },
+   {
+    "iid": "D034-4",
+    "type": "number",
+    "desc": "In Table 2, the PG-v3/CG-v3 Average row incorrectly reports Min-Max's mean Cost-N as 1.16. It should be 1.41.",
+    "where": [
+     "9 Table 2, second Average row, Min-Max Cost-N"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 9, Table 2 reports Min-Max Cost-N values of 1.19 for PG-v3 and 1.63 for CG-v3. Their mean is (1.19 + 1.63) / 2 = 1.41. The reported 1.16 is even below both individual values."
+   },
+   {
+    "iid": "D034-5",
+    "type": "number",
+    "desc": "In Table 1, the CC-v2 Average row incorrectly reports Vanilla Reward as 147.76 instead of 141.76 and CRPO Reward as 218.38 instead of 220.88.",
+    "where": [
+     "8 Table 1, CC-v2 Average row, Vanilla and CRPO Reward"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 8, Vanilla's CC-v2 rewards are 137.02, 218.47, 34.91 and 176.62, averaging 141.755. CRPO's rewards are 233.20, 266.01, 146.39 and 237.92, averaging 220.88."
+   },
+   {
+    "iid": "D034-6",
+    "type": "number",
+    "desc": "In Table 1, the CC-v3 Average row incorrectly reports GradS Reward as 197.38 instead of 197.40 and CRPO Cost-N as 1.44 instead of 1.46.",
+    "where": [
+     "8 Table 1, CC-v3 Average row, GradS Reward and CRPO Cost-N"
+    ],
+    "decidable": "yes",
+    "evidence_type": "arithmetic",
+    "evidence": "On page 8, GradS's CC-v3 rewards are 199.42, 175.53, 199.66 and 214.97, averaging 197.395, which rounds to 197.40. CRPO's Cost-N values are 1.85, 1.99, 1.12 and 0.88, averaging 1.46."
+   }
+  ]
+ },
+ {
+  "id": "D035",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "公式与算法",
+  "base": "2603.15857v1",
+  "cat": "cs.AI",
+  "top": true,
+  "pages": 26,
+  "items": [
+   {
+    "iid": "D035-1",
+    "type": "formula",
+    "desc": "Equation (7), repeated in Appendix A.11 as Equation (18), incorrectly gives the orthogonality regularizer as the expected inner product of two state representations. It should be the squared Frobenius norm ‖Σϕ − I_d‖²_F, where Σϕ = E_{s∼μ}[ϕ(s)ϕ(s)ᵀ] and μ is the offline state marginal.",
+    "where": [
+     "6 Lr(ϕ) = Es,s′∼ρ[ϕ(s)⊤ϕ(s′)] Lr(ϕ) = ∥Σϕ −Id∥2\nF .",
+     "26 LOrtho(ϕ) = Es,s′∼ρ[ϕ(s)⊤ϕ(s′)] LOrtho(ϕ) = ∥Σϕ −Id∥2\nF ."
+    ],
+    "decidable": "maybe",
+    "evidence_type": "math",
+    "evidence": "Page 5 specifies ‖ϕ(s)‖₂ = √d and says the auxiliary objective encourages diversity. Page 6 calls Equation (7) an orthogonal regularization loss. For independent state draws, its displayed expectation equals ‖E[ϕ(s)]‖₂². Assigning half the probability mass to √d e₁ and half to −√d e₁ therefore achieves the global minimum of zero despite all representations lying in a single dimension. The stated loss cannot distinguish this rank-one solution from an isotropic zero-mean representation."
+   }
+  ]
+ },
+ {
+  "id": "D036",
+  "split": "dev",
+  "source": "corrected",
+  "reason": "图",
+  "base": "2604.19751v1",
+  "cat": "cs.AI",
+  "top": false,
+  "pages": 25,
+  "items": [
+   {
+    "iid": "D036-1",
+    "type": "figure",
+    "desc": "Figure 2 incorrectly labels the capability score/threshold for both C2 and C6 as C=1/3. Both should read C=3/3, since their capability scores and required thresholds are both 3. The totals and compliance decisions are unchanged.",
+    "where": [
+     "19 Figure 2, annotations above the C2 (Report+defense) and C6 (Forms+checkpoint) bars"
+    ],
+    "decidable": "yes",
+    "evidence_type": "contradiction",
+    "evidence": "Table 4 on page 18 reports C=3 and τ=3 for both C2 and C6, contradicting the C=1/3 annotations in Figure 2 on page 19. Section 7.7 on page 19 also explicitly states that “the oral defense yields C = 3” for C2."
+   }
+  ]
+ }
+]

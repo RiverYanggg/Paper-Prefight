@@ -1,0 +1,902 @@
+[
+ {
+  "id": "R038",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "B.4 声称 WUDI 是 merged approaches 中最高，但同句给出的 Task Arithmetic 61.4% 高于 WUDI 60.2%",
+  "location": "补充材料第 4 页（PDF 第 17 页）B.4 第一段",
+  "verdict": "correct",
+  "why": "Table 10 reports 61.4% versus 60.2%. Recomputed averages are 61.2% versus 60.36%, respectively. Both contradict the quoted claim that WUDI ranks highest."
+ },
+ {
+  "id": "R040",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "图1标注“所有与本文方法比较均 p<0.001”与表I数据不符（GVQ vs Full Communication 约 p≈0.03），且与表I“p 值以 No Communication 为基准”的定义冲突",
+  "location": "第2页 Fig. 1 标注与标题；第3页 Table I 标题",
+  "verdict": "cannot_tell",
+  "why": "Table I is missing. The estimated p≈0.025 assumes independent samples; paired tests could yield p<0.001. Different comparison baselines are not inherently contradictory."
+ },
+ {
+  "id": "R014",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "SwinV2-T 的 authorized 下降被描述为 'slight'，且漏报 CIFAR-10 上的 7.7 点下降",
+  "location": "第8页 §5.1 与 Table 1",
+  "verdict": "correct",
+  "why": "At 20 dB, SwinV2-T loses 7.7 percentage points on CIFAR-10 and 9.2 on ImageNet. The prose omits the former and understates the latter."
+ },
+ {
+  "id": "R035",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "方差函数样本数 60 与 100 前后矛盾",
+  "location": "第26–27页 Appendix A.1；第27页 Figure 10",
+  "verdict": "correct",
+  "why": "Page 27 explicitly links variograms from 100 samples to Figure 10, whose caption reports 60 realizations. The discrepancy is unexplained."
+ },
+ {
+  "id": "R007",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "fp16 复用系数（measured/nominal）在§6.3与表12/图3中不一致：0.82 vs 0.77，且§6.3称二者为“同一个”复用系数",
+  "location": "第13页 §6.3；第14页 Table 12；第15页 Figure 3；第12页 Table 11",
+  "verdict": "cannot_tell",
+  "why": "36.6/44.6 = 0.821 and 1.539/2 = 0.770, but no pages were supplied to verify whether these measurements are directly comparable."
+ },
+ {
+  "id": "R049",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 8 多行三列之和明显小于 1（1−人工评分率）",
+  "location": "第17页 Table 8；对照第15页 Table 3",
+  "verdict": "wrong",
+  "why": "Table 3 reports model-wide manual grading rates, not feature-specific rates. Ungraded answers can concentrate in particular features, so these deficits do not establish an inconsistency."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "附录实例算法的梯度符号约定与更新式方向自相矛盾",
+  "location": "第30页 Algorithm 4 第5、22行；第31页 Algorithm 5 第5、22行；第33页 Algorithm 7 第5、11行（对比 Alg 6/8/9）",
+  "verdict": "cannot_tell",
+  "why": "No pages are provided to verify the minus signs or whether intermediate transformations reverse the gradient direction before subtraction."
+ },
+ {
+  "id": "R038",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "∆t 在问题设定中定义为任务向量 wt−w0，在 5.2 节/附录 C.2 又被定义为合并位移 wmerge−wt",
+  "location": "第 3-4 页 3.1/3.2 节；第 6-7 页 5.2 节；第 15 页（PDF 第 15 页）Table 9；第 21 页（PDF 第 21 页）Appendix C.2",
+  "verdict": "cannot_tell",
+  "why": "Table 9 confirms Δt = wt − w0, but Section 5.2 and Appendix C.2 are unavailable to independently verify the alleged conflicting definition."
+ },
+ {
+  "id": "R035",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "训练时间在 §3.3 与附录A.2 之间相互矛盾（DM 116h vs 4天15h；VAE 10h vs 12h）",
+  "location": "第15页 §3.3；第27页 Appendix A.2",
+  "verdict": "correct",
+  "why": "Four days and 15 hours equals 111 hours, contradicting 116 hours for the same 600 epochs. VAE training times also conflict (10 versus 12 hours)."
+ },
+ {
+  "id": "R008",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Eq. (30)/(35) 漏掉 Eq. (20)/(29) 中的 1/2 系数",
+  "location": "第9页 Eq. (20)(29)；第10页 Eq. (30)(35)",
+  "verdict": "cannot_tell",
+  "why": "The pages are missing. A factor of two may arise from differentiating symmetric pairwise terms, so the quoted expressions alone cannot establish an error."
+ },
+ {
+  "id": "R030",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "深度消融引用的 Tab.2 中不存在 Ours-Synthetic 和 Ours-Real-Full 两组结果",
+  "location": "第9页 4.3节 Depth Estimation；第6页 Table 2",
+  "verdict": "correct",
+  "why": "Table 2 contains seven baseline methods and only one Ours row. Neither Ours-Synthetic nor Ours-Real-Full appears among the reported results."
+ },
+ {
+  "id": "R028",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 2(b) 的 OR-Tools TSP20 结果与 Table 1 同一基准数据矛盾",
+  "location": "Table 2(b)（p.9）与 Table 1（p.8）",
+  "verdict": "correct",
+  "why": "OR-Tools’ TSP20 gap changes from 0.94% to 0.00% without explanation. This discrepancy exceeds rounding, although identical test instances and universal optimality are unconfirmed."
+ },
+ {
+  "id": "R022",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table A1 caption's claim that PMH has the lowest drift at every noise level is contradicted by its own T01 σ=0.20 row",
+  "location": "p.13 Table A1",
+  "verdict": "correct",
+  "why": "At T01 σ=0.20, B0 has lower drift (0.929) than PMH (0.935) by 0.006, contradicting the caption and PMH’s bold formatting."
+ },
+ {
+  "id": "R014",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "VDSR 的引用错误（引成 MatConvNet），且 VDSR 被当作数据集使用",
+  "location": "第9页 §5.3；第20页 Appendix D.2；第13页参考文献",
+  "verdict": "correct",
+  "why": "VDSR is a super-resolution model by Kim et al. (2016). The quoted citation refers to MatConvNet, and Table 7 ambiguously presents VDSR as a dataset."
+ },
+ {
+  "id": "R048",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "数据集环境数前后不一致：贡献部分写 119 个 Gibson 环境，方法与数据集部分写 118 个",
+  "location": "第 2 页 Sec.1 贡献 vi)；第 5 页 Sec.4.1；第 6 页 Sec.4.1",
+  "verdict": "correct",
+  "why": "The quoted contribution reports 119 environments, while the dataset description reports 118, independently confirmed by 100 + 9 + 9 = 118."
+ },
+ {
+  "id": "R003",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "正文声称 GraphGen Uniqueness 全部至少 98%，但 Table 4 Citeseer 只有 95%",
+  "location": "第7页 §4.2；第7页 Table 4",
+  "verdict": "correct",
+  "why": "Table 4 reports GraphGen uniqueness of 95% on Citeseer, three percentage points below the 98% minimum claimed across all datasets in §4.2."
+ },
+ {
+  "id": "R035",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Algorithm 2 的前向加噪公式缺平方根、系数用错",
+  "location": "第35页 Algorithm 2 line 4",
+  "verdict": "cannot_tell",
+  "why": "The alleged formulas are mathematically inconsistent, but no page images or paper text were supplied to verify the checker’s transcription."
+ },
+ {
+  "id": "R013",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 3 中所有方法均出现 AP.3 < AP.5，违反 AP 随 IoU 阈值单调不增的性质",
+  "location": "第8页 Table 3（SketchyCOCO detection fine-grained）",
+  "verdict": "correct",
+  "why": "All 12 rows show AP.3 < AP.7 < AP.5, an unexplained systematic reversal of the expected IoU-threshold ordering that warrants checking column labels or evaluation results."
+ },
+ {
+  "id": "R032",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Algorithm 5 第 23 行按字面会删掉所有与未采样顶点相连的边，并且下标使用 v_j 而非 v_i",
+  "location": "第 30 页 Algorithm 5 第 23 行；对比第 29 页 D.4 节第 3(a) 步",
+  "verdict": "cannot_tell",
+  "why": "No pages were provided to verify the quotations or determine whether surrounding pseudocode binds v_j. The quoted expression alone does not necessarily delete all such edges."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Theorem 5.7 陈述的算法与步长条件同附录证明里分析的算法不是同一个",
+  "location": "第6页 Theorem 5.7 vs 第17–22页 C.3（Eq.(53)(54)、Lemma C.2、Theorem C.4）",
+  "verdict": "cannot_tell",
+  "why": "No paper pages or text were provided to verify the quoted equations, parameter definitions, or possible equivalence between the algorithms."
+ },
+ {
+  "id": "R047",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "稿件首页已带“Accepted at SLT 2026 / © 2026 IEEE”声明与 arXiv 编号，与“投稿前”状态矛盾",
+  "location": "第 1 页脚注与左侧页边",
+  "verdict": "cannot_tell",
+  "why": "No page images or paper text were supplied, and the manuscript’s purported pre-submission status is unverified. The quoted statements are consistent with an accepted paper."
+ },
+ {
+  "id": "R023",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 4 time column is labeled seconds but values are milliseconds",
+  "location": "Page 8 Table 4",
+  "verdict": "correct",
+  "why": "Table 4 repeats Table 1’s millisecond values unchanged. Figure 4(b) confirms 1-NN takes approximately 0.042 seconds at n=500, matching 42.1 milliseconds."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“FedPAC consistently improves”与表12/表13、以及局限章节自述矛盾",
+  "location": "第1页 Abstract；第7页 §6.1；第26页 Table 12；第27页 Table 13；第9页 §8",
+  "verdict": "correct",
+  "why": "Tables 12 and 13 confirm multiple counterexamples. FedPAC Muon loses 1.65 percentage points on IID Tiny-ImageNet and 2.08 on Dir-0.05 CIFAR-100, contradicting consistent improvement."
+ },
+ {
+  "id": "R029",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Eq (11) 丢掉了 forward KL 梯度的负号",
+  "location": "第4页 Eq (10)–(11)",
+  "verdict": "correct",
+  "why": "Since p̃ is independent of ϕ, the forward KL gradient is −∇ϕE_p̃[log q]. Equation (11) drops the minus sign, contradicting both Equation (10) and cross-entropy."
+ },
+ {
+  "id": "R033",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Text-Modulated Sampling 中文本特征维度与注意力矩阵维度自相矛盾",
+  "location": "第4页 Text-Modulated Sampling，Eq.(12)(13)",
+  "verdict": "correct",
+  "why": "Multiplying B×N×D queries by transposed B×N×D text features yields B×N×N, contradicting the stated B×N×C attention shape unless N=C."
+ },
+ {
+  "id": "R031",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "第7页关于“CLT 特征分布”的说法与附录 B.3/B.4 的特征层号矛盾",
+  "location": "第7页 Section 7；第14-15页 B.3/B.4；第19-20页 E.3",
+  "verdict": "cannot_tell",
+  "why": "The appendix may list selected rhyme features rather than the full CLT distribution. No pages were supplied to verify whether the populations match."
+ },
+ {
+  "id": "R022",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Limitations quotes Task 03 MAE numbers (23.62/28.51/25.06) that contradict Table 4/section 7.6 (22.02/26.89/23.66) and cites Table A11, which contains different experiments",
+  "location": "p.11 Limitations; p.8 §7.6(ii) and Table 4; p.22 Table A11",
+  "verdict": "correct",
+  "why": "Limitations reports three unexplained MAE discrepancies against Table 4 and §7.6. Table A11 covers position noise, and its caption incorrectly cites Table 3 twice."
+ },
+ {
+  "id": "R054",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "C.4 的 RMS 帧率算错：hop 1200 @48kHz 是 40 Hz 而非 50 Hz，10 frames/2 frames 的毫秒换算随之错误",
+  "location": "p.20 §C.4 Loudness Relabel",
+  "verdict": "correct",
+  "why": "48,000/1,200 = 40 Hz, or 25 ms per frame. Therefore, 10 and 2 frames correspond to 250 and 50 ms, respectively, contradicting the paper."
+ },
+ {
+  "id": "R022",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Task 04 clean accuracies for the same models differ across tables without explanation (B0: 69.95 / 70.38 / 70.75; PMH: 80.85 / 80.61 / 81.50)",
+  "location": "p.2 table (Task 04); p.6 §7.1; p.8 §7.6(iv); p.9 Table 5; p.17 Table A6",
+  "verdict": "correct",
+  "why": "Appendix I explains Table A6 as a seeded rerun, but the differing clean accuracies between page 2 and Table 5 remain unexplained."
+ },
+ {
+  "id": "R032",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Appendix E.2、Table 4 与 Figure 6 使用了正文未定义的第五个数据集“MBREAD”，与“只用 4 个数据集”矛盾",
+  "location": "第 33 页 Table 4 及其上方文字；第 34 页 Figure 6 说明；对比第 9 页 5.1 节“Datasets”",
+  "verdict": "correct",
+  "why": "Appendix E.2, Table 4, and Figure 6 consistently include MBREAD as a fifth dataset, absent from the four datasets listed in the quoted Section 5.1."
+ },
+ {
+  "id": "R003",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "正文称 GraphGen 在边数规模上始终最优，但 Yeast 的 DeepGMG 更接近 Gold",
+  "location": "第7页 §4.2；第7页 Table 4",
+  "verdict": "correct",
+  "why": "On Yeast, DeepGMG’s absolute edge-count error is 1.86 versus GraphGen’s 3.56, contradicting the claim that GraphGen is consistently best."
+ },
+ {
+  "id": "R051",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“补上 86 m 缺口需约 18g 加速度”与文中的双斜坡 d(T) 公式和 1 s 最佳时刻不一致",
+  "location": "第 8 页 VIII-B；第 8 页式 (11)",
+  "verdict": "correct",
+  "why": "Equation (11) requires about 37.8g without the speed cap. With the 33 m/s cap, even infinite acceleration cannot cover 92.75 m in one second."
+ },
+ {
+  "id": "R009",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Fig. 1 中 LPIPS 曲线的绘制数值与 Table 1 的 LPIPS 数值相差约 3.5 倍",
+  "location": "第 1 页 Fig. 1 与第 5 页 Table 1",
+  "verdict": "correct",
+  "why": "Fig. 1 shows LPIPS ≈0.230 and 0.306 versus Table 1’s 0.067 and 0.089, both approximately 3.44×. The caption gives no specific scaling factor."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“FedPAC Sophia 在 IID/Dir-0.5/Dir-0.1 上优于 Fed-Sophia/FedPM”与前表不符",
+  "location": "第27页 E.2 段落；第26页 Table 12；第27页 Table 13",
+  "verdict": "correct",
+  "why": "Table 12 contradicts the IID improvement claim: FedPAC Sophia scores 49.30 versus 49.86 and 49.63. Table 13 also shows lower accuracy across all three settings."
+ },
+ {
+  "id": "R057",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Appendix D.3 中 Proposition 3.2 的 CE_2 下界漏写平方根",
+  "location": "第22页 Appendix D.3",
+  "verdict": "wrong",
+  "why": "For 0 ≤ x ≤ 1, √x ≥ x. Thus the proof implies the appendix’s weaker bound, and the main-text bound follows by setting ε = 0.01."
+ },
+ {
+  "id": "R055",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Corollary 1 的间距条件从 i=2 开始，漏掉第一个间距 ϑ_1",
+  "location": "p. 8 Corollary 1; repeated on p. 29",
+  "verdict": "correct",
+  "why": "The stated range excludes ϑ₁ = x*₂ − x*₁ and is empty when m = 2, contradicting the requirement that all adjacent change points be sufficiently spaced."
+ },
+ {
+  "id": "R047",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "§IV-G 的“within 0.01”与“0.09–0.20 below”两项差距陈述与 Table III 数值不符",
+  "location": "第 6 页 §IV-G",
+  "verdict": "correct",
+  "why": "CP differs from baseline by 0.016, exceeding 0.01. The per-aetiology gaps are 0.137, 0.209, and 0.198, yielding 0.14–0.21 when rounded."
+ },
+ {
+  "id": "R003",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Enzymes 数据集规模 600 与 Table 3 的 575 不一致",
+  "location": "第6页 §4.1.1；第6页 Table 3；第7页 §4.2",
+  "verdict": "correct",
+  "why": "Section 4.1.1 describes 600 enzymes, while Table 3 reports 575 protein graphs. The supplied pages do not explain the 25-instance discrepancy or any filtering."
+ },
+ {
+  "id": "R041",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "同一配置 ViT-H/14 (JFT-300M, 14 epochs) 的数值在 Table 5 与 Table 6 中不一致，最多相差 0.45",
+  "location": "第 15 页 Table 5（JFT-300M 块 ViT-H/14 行）与 Table 6（ViT-H/14, 14 epochs 行）；对照 Figure 3",
+  "verdict": "correct",
+  "why": "Five ViT-H/14 results differ without explanation, with Pets differing by 97.56−97.11=0.45 percentage points. All four other corresponding ViT configurations match exactly."
+ },
+ {
+  "id": "R023",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 3 swaps RSA and DDS original Mean PC values",
+  "location": "Page 8 Table 3",
+  "verdict": "correct",
+  "why": "Table 3 reverses Table 1’s original RSA (57.3 ± 0.4) and DDS (56.1 ± 0.3) values. Table 4 independently confirms RSA’s original value."
+ },
+ {
+  "id": "R040",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "总损失函数（式15）未包含式(6)的预算约束惩罚项，与“默认使用软约束训练 λ_c=0.01”矛盾",
+  "location": "第3页式(6)；第5页式(15)及 III.F 节；第6页 Default Configuration",
+  "verdict": "cannot_tell",
+  "why": "No pages or paper text were supplied. The alarm’s excerpts alone cannot establish whether the constraint penalty is incorporated into another loss term or explained elsewhere."
+ },
+ {
+  "id": "R013",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“差距在 CC-FGSBIR 上更显著”的结论与 Table 1 相反",
+  "location": "第7页，4.2 Performance Analysis (ii) 与 Table 1",
+  "verdict": "correct",
+  "why": "CL-SBIR’s ratio increases 2.02→3.00 (+48.5%), versus CC-FGSBIR’s 1.37→1.86 (+35.5%). The paper incorrectly reports 4.2 instead of 1.86, reversing the conclusion."
+ },
+ {
+  "id": "R011",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "图1–图5全部重复使用了FinanceBench的图（与图6完全相同），与各自图注内容不符",
+  "location": "第4–7页，Figure 1–5",
+  "verdict": "cannot_tell",
+  "why": "Figures 1, 4, and 5 visibly duplicate Figure 6 and contradict their captions. Page 5 is missing, so Figures 2 and 3 cannot be verified."
+ },
+ {
+  "id": "R025",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Table 3 的主题熵数值（均值 7.88，范围 6.47–9.56）不可能是 9 个簇的 log2 香农熵（理论上限 log2 9 ≈ 3.17）",
+  "location": "第 5 页 §4.2、§4.2.1 与 Eq.(4)；第 6 页 Table 3（topic_entropy 行）",
+  "verdict": "correct",
+  "why": "Nine-cluster Shannon entropy cannot exceed log₂(9) ≈ 3.17 bits. Table 3’s minimum of 6.47 already exceeds this bound, requiring clarification or correction."
+ },
+ {
+  "id": "R061",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 10 脚注自承精确非中心 t 的 MDE 比报告值大约三分之一,这会推翻正文“MDE 0.085 远低于观测 +0.125(所以被检出)”的说法",
+  "location": "第8页 §4.4;第10页 Table 10 脚注",
+  "verdict": "correct",
+  "why": "The exact two-sided noncentral-t MDE is approximately 0.114, only 9% below 0.125. This undermines “comfortably below,” although the alarm overestimates the exact MDE."
+ },
+ {
+  "id": "R026",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "§4.1 称所有评测都用 vLLM 推理引擎，但又包括闭源 API 模型（Gemini 2.5 Pro、Claude Sonnet 4、GPT-4o）",
+  "location": "第 5 页 §4.1 Evaluation Models",
+  "verdict": "correct",
+  "why": "The blanket claim that all evaluations used vLLM conflicts with the inclusion of proprietary API-only models. The authors should clarify their separate inference procedures."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "κ_Θ 的定义在定理与附录中不同（差一个 M²）",
+  "location": "第5页 Theorem 5.6 vs 第15页 Eq.(47)",
+  "verdict": "cannot_tell",
+  "why": "No page images or paper text were supplied to independently verify the conflicting definitions quoted by the checker."
+ },
+ {
+  "id": "R002",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "8B模型OOD准确率写作97.02%，与表2的97.29%矛盾且与11.00%差值不符",
+  "location": "第2页1节(1)及贡献要点第二条",
+  "verdict": "cannot_tell",
+  "why": "Table 2 confirms 97.29−86.29=11.00 percentage points, whereas 97.02−86.29=10.73. However, page 2 is missing, so the alleged quotation cannot be independently verified."
+ },
+ {
+  "id": "R044",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "二项树例子的数值 (Â^{r+1})_{is}=2^{-1}3^{-r} 实际属于一条路径，不是 binary tree",
+  "location": "第 3 页，Section 2.2（Lemma 1 之后）",
+  "verdict": "correct",
+  "why": "For a full binary tree, the normalized path product is 4^{-r}/√6, whereas 3^{-r}/2 corresponds to a simple path with degree-one endpoints."
+ },
+ {
+  "id": "R005",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table III是5折交叉验证结果，表注却称'all models were evaluated on the same held-out test set'",
+  "location": "第8页Table III",
+  "verdict": "cannot_tell",
+  "why": "No page images or paper text were supplied to verify whether the quoted note belongs to Table III or refers to separate held-out evaluations."
+ },
+ {
+  "id": "R059",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "A.5/Table 5 称 boundary-weighted SFT 的 accuracy-loss 取舍“~1:1”，但给出的两例实际为 3.25:1 与约 2:1",
+  "location": "第14–15页 A.5、Table 5",
+  "verdict": "correct",
+  "why": "The reported compression-to-accuracy-loss ratios are 13/4 = 3.25:1 and 49/24 ≈ 2.04:1. Neither supports the stated approximately 1:1 trade-off."
+ },
+ {
+  "id": "R057",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "对数据量 n 求导时把 dn_j/dn 当成 1",
+  "location": "第27页 Appendix D.5 Eq. (31)、(32)",
+  "verdict": "cannot_tell",
+  "why": "No pages were supplied to verify how n and n_j are defined. If n_j=p_j n with fixed p_j, the checker’s derivative is correct."
+ },
+ {
+  "id": "R031",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "附录 G 的 L21:H5 Δ（+0.023）与 Section 6/E.1 同一 suppress+inject 设置的 −0.046 不符；total shift 0.572 也远大于 0.191",
+  "location": "第23页 G.2/G.3；第5页 Section 6；第19页 E.1",
+  "verdict": "cannot_tell",
+  "why": "The quoted values differ, but no paper pages were supplied to verify whether both sections use identical evaluation conditions and routing metrics."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "附录两处段落句子悬空/内容缺失",
+  "location": "第17页 C.2 Step 1；第25页 D.6 “Federated Setup”",
+  "verdict": "cannot_tell",
+  "why": "Page 25 contains only Table 10. Neither cited paragraph is visible, so the alleged omissions and their surrounding context cannot be verified."
+ },
+ {
+  "id": "R031",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“664 changed predictions” 与 Table 2b 的变动数之和 363 不符",
+  "location": "第8页 Section 8；第7页 Table 2b",
+  "verdict": "cannot_tell",
+  "why": "Table 2b totals 363/2384 = 15.2%, but page 8 is missing, so whether 664 refers to the same predictions cannot be verified."
+ },
+ {
+  "id": "R015",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Figure 4’s plotted test-accuracy scale does not match the Table 2 value for the same setting",
+  "location": "p.5 Fig.4; Table 2(a)",
+  "verdict": "wrong",
+  "why": "Figure 4’s vertical axis spans 99–100%, not 90–100%. The point at k=10 is approximately 99.68%, nowhere near the alleged 96%."
+ },
+ {
+  "id": "R018",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "\"Every Valid model has at least one track below .55\" is contradicted by Table 2 (Qwen Coder 480B, minimum track AUROC = .558)",
+  "location": "§3.7 (p. 7); Table 2 (p. 6)",
+  "verdict": "correct",
+  "why": "Qwen Coder 480B is classified Valid, yet its minimum track AUROC is .558, exceeding .55 and contradicting the quoted universal claim."
+ },
+ {
+  "id": "R001",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Adapter-equivalent is claimed to have the 'same training signal' although only the primary loss is used",
+  "location": "p.18 C.6; p.5 §3.1",
+  "verdict": "correct",
+  "why": "The adapter receives gradients only from Lp, while the bicameral system receives gradients from both Lp and La. Claiming identical training signals is misleading."
+ },
+ {
+  "id": "R009",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 5 图注“降低计算成本、指标略降”与表中数据不符",
+  "location": "第 6 页 Table 5 图注",
+  "verdict": "wrong",
+  "why": "检查器颠倒了 Intra 和 Inter 两行。Intra-only 到混合方案，训练时间 103→82 秒，显存 12.82→11.60 GB，PSNR 分别下降 0.07 和 0.02 dB，与图注一致。"
+ },
+ {
+  "id": "R020",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Appendix A.3 假设 K 矩阵单位对角，但 E.1 的核定义在对角线上为 w1+w2 且未规定等于1",
+  "location": "第17页 Appendix A.3 公式(31)前；第31页 E.1 公式(144)",
+  "verdict": "wrong",
+  "why": "Equation (31) assumes unit diagonals for individual Gaussian kernels, each of which equals one on the diagonal. Their weighted sum need not have unit diagonal."
+ },
+ {
+  "id": "R043",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Porto Seguro “七个特征”实际只列出六个",
+  "location": "第10页 Appendix A.1",
+  "verdict": "correct",
+  "why": "The quoted Porto Seguro list contains two ps_ind features and four ps_car features, totaling six despite the stated seven."
+ },
+ {
+  "id": "R039",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "摘要中 o1-preview 的下降幅度与 Table 2/Figure 3 的报告相矛盾",
+  "location": "第1页 Abstract；第7页 Table 2；第8页 Figure 3",
+  "verdict": "cannot_tell",
+  "why": "Table 2 confirms an 8-point decrease (15.7% relative), but the abstract is missing, so its alleged contradictory claim cannot be independently verified."
+ },
+ {
+  "id": "R016",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Example B.2's second bullet wrongly requires the consecutive pair (1,7) to have intersecting balls",
+  "location": "Page 22, Example B.2",
+  "verdict": "correct",
+  "why": "For (1,7), the difference 6 satisfies the stated condition, but the infinity distance is 1 > 0.98, so the balls are disjoint. Both cyclic directions must be excluded."
+ },
+ {
+  "id": "R031",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "正文称 2.5M CLT 定位率为 71%，附录实际为 62.1%",
+  "location": "第4页 Section 5（2.5M CLT 段）；第5页 Table 1；第17页 Appendix D.2；第18页 D.4",
+  "verdict": "cannot_tell",
+  "why": "Page 5 confirms 71%, and 164/264 equals 62.1%, but appendix pages 17–18 are missing, so the alleged discrepancy cannot be independently verified."
+ },
+ {
+  "id": "R007",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "图2标题“同样的图在 int8 或 2-bit 下于任何规模都驻留”与论文自身数据不符（仅测了25.9M和48.5M，且5M ternary 模型为0%驻留）",
+  "location": "第12页 Figure 2 caption；第11页 Table 9；第16页 Table 13",
+  "verdict": "cannot_tell",
+  "why": "No pages were provided to verify the caption’s scope, plotted measurements, or whether the a05 ternary model uses a comparable graph and execution configuration."
+ },
+ {
+  "id": "R011",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "3.5节称FinanceBench“三种题型”，Table 5列出六种，且有两行类别名近似重复",
+  "location": "第4页3.5节；第7页Table 5",
+  "verdict": "correct",
+  "why": "Table 5 lists six categories without explaining their mapping to the three stated types. Two similarly named numerical-logical categories have distinct scores but unclear definitions."
+ },
+ {
+  "id": "R014",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Theorem 2 证明中的 |σ1,i−σ2,i| ≤ ε 与 ε 的定义方向相反，推导不成立",
+  "location": "第6页，Theorem 2 证明",
+  "verdict": "correct",
+  "why": "The minimum over all pairs guarantees |σ₁,ᵢ−σ₂,ᵢ| ≥ ε, not ≤ ε. Descending order cannot reverse this inequality, so the stated bound is unjustified."
+ },
+ {
+  "id": "R060",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "第4节广播参数的下标与 Eq.(8)/Algorithm 2 矛盾（r 与 r+1）",
+  "location": "第5页第4节(1)段；第4页 Eq.(8)、Algorithm 2 第17行",
+  "verdict": "cannot_tell",
+  "why": "No pages were supplied. The quoted broadcasts could refer to different round boundaries; verifying the inconsistency requires Algorithm 2’s loop indexing and surrounding context."
+ },
+ {
+  "id": "R042",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "λ 被称作 “data consistency weight”，但 eq (38) 中 λ 乘的是先验/自动编码重建项 D(E(x0))，真正的高斯似然梯度 ∇_{x0}ℓ 没有 λ；且“(cf. Section 2.3)”处并未定义 λ",
+  "location": "第 10 页附录 C Implementation；第 11 页 eq (38) 与 Algorithm 1 输入行",
+  "verdict": "cannot_tell",
+  "why": "No pages were provided. The quoted equation supports the weighting concern, but Section 2.3 and the paper’s definition of λ cannot be independently verified."
+ },
+ {
+  "id": "R056",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "把“共适应/采样旋律代理”的结果错标为 Figure 4，实际在 Figure 6(a)",
+  "location": "第9页 §5 “Co-adaptation with Melody Jamming Agent”段；第8页 Figure 4 图注",
+  "verdict": "correct",
+  "why": "Section 5 incorrectly cites Figure 4 for co-adaptation. Figure 4 presents fixed-melody results, while Figure 6(a) explicitly shows the Melody Jamming Agent evaluation."
+ },
+ {
+  "id": "R039",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Figure 10 的 ground truth 最终答案指数和符号与递推关系不符",
+  "location": "第23页 Figure 10 蓝色 Final Answer 行",
+  "verdict": "correct",
+  "why": "The recurrence gives x_n = 2^(n−1)F_(2n+3), so x_2007 = 2^2006(φ^4017 + φ^−4017)/√5. Figure 10 has both the wrong exponent and sign."
+ },
+ {
+  "id": "R022",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "The definition of TDI (eq. 5) is incompatible with the reported TDI values, the 'σ→0+ limit' and the 'squared distortion' language",
+  "location": "p.6 eq. (5); p.2 Contribution 3; p.25 Corollary 4 Step 4; Table 2; Fig. A3(a) (p.15)",
+  "verdict": "correct",
+  "why": "Equation (5) implies TDI approaches zero as σ→0, contradicting the reported 1.093 and claimed <0.1% approximation error. Table 2 shows only an 11.16% increase."
+ },
+ {
+  "id": "R011",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“精确数值抽取靠树导航”与4.3节“数值lookup靠向量相似度”自相矛盾",
+  "location": "第8页5.1节；第5页4.3节",
+  "verdict": "wrong",
+  "why": "Tree navigation excelling at precise numerical extraction does not preclude Vector RAG leading overall in finance. Neither statement establishes opposite comparative rankings for identical queries."
+ },
+ {
+  "id": "R039",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "4.1 节报告的最陡下降百分比与 Table 2 的分数不一致且分母不统一",
+  "location": "第7页 4.1 节；第14页 Table 2",
+  "verdict": "correct",
+  "why": "Relative declines are 27.3%, 26.7%, and 15.7%. Using variation denominators gives 37.5%, 36.4%, and 18.6%. Neither calculation supports all reported percentages, and other models declined more."
+ },
+ {
+  "id": "R015",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "The text repeatedly cites a nonexistent Table 3; CIFAR-10 results are in Table 2(b)",
+  "location": "pp.5–9, §4, §5.2, §5.6, Fig.7",
+  "verdict": "cannot_tell",
+  "why": "Page 5 cites Table 3, but the supplied pages show only Table 1. The actual numbering and contents of subsequent tables cannot be verified."
+ },
+ {
+  "id": "R014",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 3 把 ResNet-20 的 FHE 结果填在 ResNet-50 行",
+  "location": "第8–9页 §5.2 与 Table 3",
+  "verdict": "correct",
+  "why": "Section 5.2 explicitly identifies the FHE result as ResNet-20, but Table 3 places 87.8% in the ResNet-50 row. Footnote 3 omits the architecture mismatch."
+ },
+ {
+  "id": "R030",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "eGpos 的定义出现循环依赖",
+  "location": "第5页 3.2节 2D and 3D Embeddings",
+  "verdict": "cannot_tell",
+  "why": "未提供第5页原文或图片，无法独立核实警报引文是否准确，以及上下文是否解释了该符号。"
+ },
+ {
+  "id": "R012",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "正文称 IVON ensemble 在所有方法中最好并在 ECE/NLL/Brier 上与 LA/SWAG 相当，但 Table 1 显示 IVON 的 ECE、NLL 明显更差",
+  "location": "p.2 Section 3 第二段；p.3 Table 1",
+  "verdict": "correct",
+  "why": "IVON’s average ECE (10.6) and NLL (1.11) substantially exceed LA-KFAC’s (7.3, 0.65) and SWAG’s (8.1, 0.60). Both metrics favor lower values, contradicting the claim."
+ },
+ {
+  "id": "R003",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 1 将 GraphGen 复杂度写成 O(n)，与正文 O(|E|) 矛盾",
+  "location": "第1页 Table 1；第5页 §3.2.6；第8页 §4.3",
+  "verdict": "correct",
+  "why": "Table 1 specifies O(n), whereas the quoted sections specify O(m). Connected graphs can have Θ(n²) edges, so these bounds are not generally equivalent."
+ },
+ {
+  "id": "R017",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "VinDr-Mammo：§3.6 称该 AUC“describes 11,965”张图，但 Table 3 的 n analysed 是 11,404 张",
+  "location": "第17页 §3.6；第7页 Table 3",
+  "verdict": "cannot_tell",
+  "why": "Table 3 confirms 11,404 analysed versus 11,965 available, a difference of 561. Page 17 is missing, so the alleged AUC misstatement cannot be independently verified."
+ },
+ {
+  "id": "R020",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "§3.4 称凸 Frank-Wolfe 与 LP 特例可取 r(x)=0，但按 Algorithm 1 的 f+g=E+r+δX 这些特例的 r 应为非零离散常值项",
+  "location": "第4页 Algorithm 1 Step 1；第5页 §3.4 Vanilla Frank-Wolfe 段；第19页 Table 4",
+  "verdict": "correct",
+  "why": "Table 4 gives g=δX, so Algorithm 1 requires r=f−E. The convex correction and LP regularizers generally remain nonzero on the relaxed domain, contradicting r=0."
+ },
+ {
+  "id": "R015",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Claim that CIFAR-10 MSCR=0 is achieved “only with εtrain=0.07” contradicts Table 2(b)",
+  "location": "p.8 §5.3; Table 2(b)",
+  "verdict": "cannot_tell",
+  "why": "Section 5.3 confirms the quoted claim, but Table 2(b) is absent from the supplied pages, so its reported values cannot be independently verified."
+ },
+ {
+  "id": "R059",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 5 称 plain SFT “no change in length”，但 A.5 与 Table 11 都报告 imitation/SFT 明显变长",
+  "location": "第14页 A.5；第15页 Table 5；第20页 Table 11",
+  "verdict": "correct",
+  "why": "A.5 reports a 10.3% increase and Table 11 a 15.1% increase. Table 5’s “no change in length” is misleading and should say “no compression.”"
+ },
+ {
+  "id": "R028",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Table 1 的 gap 与所列 Concorde/LKH 基准及正文'gap 基于 Concorde/LKH 计算'的说法不一致",
+  "location": "Section 5.1 与 Table 1（p.8）",
+  "verdict": "wrong",
+  "why": "Section 5.1 adopts original baselines’ results. Footnote ‡ explicitly explains that random instances yield different Concorde/LKH references, including POMO’s 5.69 versus DACT’s 5.70."
+ },
+ {
+  "id": "R013",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Eq. (6) 精化损失缺少负号，且求和下标 c 与项中上标 j 不一致",
+  "location": "第4页 Eq. (6)",
+  "verdict": "cannot_tell",
+  "why": "The quoted equation appears inconsistent, but no paper pages or independent text were provided to verify the transcription or surrounding definitions."
+ },
+ {
+  "id": "R004",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "‘SEED-KD 在 2020 年 hashtag 上改进’与 Table 5 数值不符",
+  "location": "第8页 §4.3 / Table 5",
+  "verdict": "correct",
+  "why": "SEED-KD’s 2020 hashtag score (59.71) is 0.16 below Task-Specific (Latest) and 0.14 below Sequential PT, contradicting the claimed improvement."
+ },
+ {
+  "id": "R023",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "Table 12 lists 39 crowd-sourced models, not 33; total source models should be 71 not 65",
+  "location": "Page 9 Sec. 6.1 and Table 5; Page 19 Table 12",
+  "verdict": "correct",
+  "why": "Table 12 lists 26 Detectron v2 models and 13 VISSL models, totaling 39. Adding the original 32 gives 71, contradicting the quoted counts."
+ },
+ {
+  "id": "R008",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "投影头是否共享在正文与附录 C.1 中相互矛盾",
+  "location": "第3页 Sec. 3.1；第7页 Appendix C.1；另见第14页 Table 3/D.2",
+  "verdict": "cannot_tell",
+  "why": "The quotations describe opposite sharing choices, but without surrounding text it is unclear whether Appendix C.1 describes the original LoVT baseline or the proposed method."
+ },
+ {
+  "id": "R047",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“five corpora and seven languages”与表内仅列出的五种语言不符",
+  "location": "第 2 页 §II 末段；第 3 页 Table II 标题",
+  "verdict": "cannot_tell",
+  "why": "The quoted list contains five languages and totals 1,181 speakers, but no paper pages or text were supplied to independently verify the alarm."
+ },
+ {
+  "id": "R052",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "式(30)对非中心卡方分布矩母函数(MGF)的符号代入有误，与(29)的 e^{−t·} 形式及(31)的结果不一致",
+  "location": "第4页，第(29)–(31)式及其证明(b)",
+  "verdict": "cannot_tell",
+  "why": "The Laplace transform yields (31), but no pages are provided to verify whether (30) actually applies the MGF with the wrong sign."
+ },
+ {
+  "id": "R016",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Corollary 4.2 concludes V′ ∈ E where E is the maximal-clique hyperedge set of C^ε, which is false for non-maximal cliques",
+  "location": "Page 7, Corollary 4.2; Page 21, proof of Corollary 4.2",
+  "verdict": "cannot_tell",
+  "why": "The counterexample is mathematically valid under the quoted definition, but page 16 does not contain Definition 4.1, Corollary 4.2, or its proof."
+ },
+ {
+  "id": "R040",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "首页同时出现 arXiv 水印与“已被 ICRA 2026 录用”的 IEEE 版权声明，与“即将投稿”状态冲突，属可疑/无关文字",
+  "location": "第1页首页脚注与左侧水印",
+  "verdict": "cannot_tell",
+  "why": "No page images or text were supplied to verify the markings or submission status. An arXiv preprint and IEEE acceptance notice can legitimately coexist."
+ },
+ {
+  "id": "R032",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "“softmax walk”的正文定义是对当前顶点邻居 N(u) 采样，而 Algorithm 4 是在 candidates 集合上采样",
+  "location": "第 5 页第 4 节；第 29 页 Algorithm 4 第 7 行",
+  "verdict": "cannot_tell",
+  "why": "The quoted denominators differ, but without the algorithm’s initialization and update rules, we cannot determine whether candidates equals N(u) at sampling time."
+ },
+ {
+  "id": "R019",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "贡献/摘要中的检测与分割提升数值与 Table 6 不一致",
+  "location": "Page 3 Summary of contributions, Page 1 Abstract, Page 7 Table 6",
+  "verdict": "correct",
+  "why": "Table 6 yields detection gains of 0.6, 0.3, 0.7 and segmentation gains of 1.3, 1.4, 1.3, inconsistent with the quoted ranges and ResNet-50 claim."
+ },
+ {
+  "id": "R004",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "关于 D3、D4 上 CL 算法不优于 Sequential Pretraining 的说法与 Table 2 数值矛盾",
+  "location": "第6页 §4.2 / Table 2；第8页 §4.3",
+  "verdict": "cannot_tell",
+  "why": "Table 2 confirms the numerical gains, but neither quoted statement appears on the supplied pages. Missing context could distinguish individual task gains from overall domain improvements."
+ },
+ {
+  "id": "R027",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "式(46)的 standard free energy 结果多出一个不存在的 E[ln p(y_t|u_t,D_k)] 项",
+  "location": "第10页 Eq.(45)-(46)",
+  "verdict": "cannot_tell",
+  "why": "No paper pages or original equations are provided. Verifying the claimed cancellation requires the actual variational and generative factorizations."
+ },
+ {
+  "id": "R010",
+  "check": "direct",
+  "severity": "HIGH",
+  "title": "公式(4)和(6)的目标函数符号自相矛盾：正则项与加权残差都以正号出现在argmax中",
+  "location": "第4页公式(4)、(6)及III-C/III-D正文",
+  "verdict": "correct",
+  "why": "式(4)在正权重下会奖励偏离初始位姿和增大形变，式(6)最大化加权残差平方，与正文所述最小二乘优化直接矛盾。"
+ },
+ {
+  "id": "R053",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "正文称 RL 带来“consistent intelligibility improvement”，但 Table 1 中 test-other 的 STOI 从 0.85 降到 0.83",
+  "location": "第4页 Sec.4.1 与 Table 1",
+  "verdict": "correct",
+  "why": "Section 3.2 defines STOI as an intelligibility metric. Although WER improves on both subsets, STOI remains unchanged on test-clean and declines from 0.85 to 0.83 on test-other."
+ },
+ {
+  "id": "R002",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "整体Acc与表1的测试集构成无法对上（隐含decision权重约14%/16%，而非23.6%/28.4%）",
+  "location": "第3页表1；第5页表2、第17页表13/14",
+  "verdict": "correct",
+  "why": "Table 1 weights yield Qwen2.5-7B accuracies of 95.86% OOD and 98.80% ID, inconsistent with reported 96.51% and 98.94%. Tables 13/14 were unavailable."
+ },
+ {
+  "id": "R001",
+  "check": "direct",
+  "severity": "MEDIUM",
+  "title": "Table 6 misclassifies clue types with indirect references under 'Direct (19 types)'",
+  "location": "p.17 Table 6",
+  "verdict": "correct",
+  "why": "Row 17 is double-indirect, rows 12–13 are mixed, and rows 11 and 14 are indirect. All contradict their placement under Direct."
+ }
+]

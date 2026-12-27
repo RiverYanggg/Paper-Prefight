@@ -1,0 +1,162 @@
+[
+ {
+  "id": "B005",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.11273",
+  "field": "cs",
+  "pages": 33,
+  "items": []
+ },
+ {
+  "id": "B010",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2406.02507v3",
+  "field": "cs",
+  "pages": 19,
+  "items": []
+ },
+ {
+  "id": "B024",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2305.16264v5",
+  "field": "cs",
+  "pages": 50,
+  "items": []
+ },
+ {
+  "id": "B037",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.01601",
+  "field": "cs",
+  "pages": 31,
+  "items": []
+ },
+ {
+  "id": "B053",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.10032",
+  "field": "cs",
+  "pages": 4,
+  "items": []
+ },
+ {
+  "id": "B054",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2404.02905v2",
+  "field": "cs",
+  "pages": 19,
+  "items": []
+ },
+ {
+  "id": "B081",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.14136",
+  "field": "cs",
+  "pages": 11,
+  "items": []
+ },
+ {
+  "id": "B082",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2206.07682v2",
+  "field": "cs",
+  "pages": 30,
+  "items": []
+ },
+ {
+  "id": "B086",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2305.08846v1",
+  "field": "cs",
+  "pages": 46,
+  "items": []
+ },
+ {
+  "id": "B097",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.14118",
+  "field": "cs",
+  "pages": 27,
+  "items": []
+ },
+ {
+  "id": "B099",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2412.00088v2",
+  "field": "cs",
+  "pages": 31,
+  "items": []
+ },
+ {
+  "id": "B105",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2310.02557v3",
+  "field": "cs",
+  "pages": 25,
+  "items": []
+ },
+ {
+  "id": "B111",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.01594",
+  "field": "cs",
+  "pages": 19,
+  "items": []
+ },
+ {
+  "id": "B112",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.14608",
+  "field": "cs",
+  "pages": 16,
+  "items": []
+ },
+ {
+  "id": "B120",
+  "split": "clean",
+  "source": "clean_award",
+  "group": "clean",
+  "base": "2404.07965v4",
+  "field": "cs",
+  "pages": 28,
+  "items": []
+ },
+ {
+  "id": "B130",
+  "split": "clean",
+  "source": "clean_arxiv",
+  "group": "clean",
+  "base": "2611.14046",
+  "field": "cs",
+  "pages": 20,
+  "items": []
+ }
+]

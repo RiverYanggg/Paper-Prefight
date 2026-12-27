@@ -1,0 +1,23 @@
+# 真实存在、但主流数据库常不收录的高频引用：第一作者姓氏<TAB>题名<TAB>说明
+tieleman	Lecture 6.5-rmsprop: Divide the gradient by a running average of its recent magnitude	COURSERA 课程讲义，2012
+hinton	Neural networks for machine learning lecture 6a overview of mini-batch gradient descent	COURSERA 课程讲义，2012
+radford	Improving language understanding by generative pre-training	OpenAI 技术报告（GPT-1），2018
+radford	Language models are unsupervised multitask learners	OpenAI 技术报告（GPT-2），2019
+krizhevsky	Learning multiple layers of features from tiny images	多伦多大学技术报告（CIFAR），2009
+maclaurin	Autograd: Effortless gradients in numpy	ICML AutoML 研讨会，2015
+maclaurin	Autograd: Reverse-mode differentiation of native Python	ICML AutoML 研讨会，2015
+krause	Collecting a large-scale dataset of fine-grained cars	FGVC 研讨会，2013
+netzer	Reading digits in natural images with unsupervised feature learning	NIPS 深度学习研讨会（SVHN），2011
+wah	The Caltech-UCSD Birds-200-2011 dataset	Caltech 技术报告，2011
+lecun	The MNIST database of handwritten digits	数据集主页，1998
+le	Tiny ImageNet visual recognition challenge	CS231n 课程报告，2015
+paszke	Automatic differentiation in PyTorch	NIPS Autodiff 研讨会，2017
+settles	Active learning literature survey	威斯康星大学技术报告，2009
+maaten	Visualizing data using t-SNE	JMLR 9:2579–2605，2008（JMLR 无 DOI）
+van der maaten	Visualizing data using t-SNE	JMLR 9:2579–2605，2008（JMLR 无 DOI）
+watkins	Learning from delayed rewards	剑桥大学博士论文，1989
+bellman	Dynamic programming	Princeton University Press，1957
+kahneman	Thinking, fast and slow	Farrar, Straus and Giroux，2011
+elo	The proposed USCF rating system, its development, theory, and applications	Chess Life，1967
+lecun	A theoretical framework for back-propagation	Connectionist Models Summer School，1988
+lin	ROUGE: A package for automatic evaluation of summaries	ACL 2004 研讨会论文

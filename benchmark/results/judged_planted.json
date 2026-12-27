@@ -1,0 +1,3002 @@
+[
+ {
+  "id": "B003",
+  "item": "B003-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称在六个 grounding benchmark 上评估，而正文、表1和结论均为五个",
+  "why": "Identifies six benchmarks in the abstract versus five in the introduction and Table 1.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：循环门控 c_i 的定义在正文用 ∀k，而算法、正文说明和附录都用 ∃k",
+  "why": "Identifies the incorrect universal quantifier versus the existential condition in the algorithm and text.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：像素容差 τ 在方法和敏感性分析中为 6，在 Implementation details 中写成 8 pixels",
+  "why": "Identifies the implementation's eight-pixel tolerance conflicting with six pixels in the method and ablation.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表1中 BiGrounder-7B 的 Avg 增益下标 +16.9 计算错误，64.1−45.2 应为 +18.9",
+  "why": "Recalculates BiGrounder-7B's gain as 18.9 instead of the reported 16.9.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图4(b) 图注称 Any–All 差距在训练中扩大，但图中标注和正文都表明差距缩小",
+  "why": "Identifies Figure 4(b)'s widening claim contradicting the measured narrowing from 0.156 to 0.085.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-6",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "citation.retracted",
+  "title": "引用了已撤稿的文献",
+  "why": "Identifies the exact methane emissions reference and confirms its retraction.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.8 Figure 7 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports perfectly correlated detrended noise between Variant A and Ours in Figure 7.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-1",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称“six grounding benchmarks”，正文/贡献/结论均为五个基准",
+  "why": "Identifies the abstract's six benchmarks conflicting with the five evaluated benchmarks.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：循环门控 c_i 在第3页定义为“∀k”（全部 rollout 成功），与正文/算法/附录的“∃k”（至少一个）矛盾",
+  "why": "Flags the cycle gate requiring all rollouts instead of at least one successful rollout.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：像素容差 τ 在第4页/第7页为 6，第5页却写 8 pixels",
+  "why": "Reports the exact eight-versus-six-pixel tolerance discrepancy across implementation, method, and sensitivity analysis.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 中 BiGrounder-7B 的 Avg 增益 +16.9 与 64.1−45.2=18.9 不符",
+  "why": "Identifies the incorrect Table 1 gain and calculates 64.1 minus 45.2 as 18.9.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Figure 4 图注称 Any–All gap“widening”，与正文和图中数值（0.156→0.085，缩小）相反",
+  "why": "Flags the caption's widening claim against the decreasing Any–All gap in Figure 4(b).",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-6",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "citation.retracted",
+  "title": "引用了已撤稿的文献",
+  "why": "Confirms the specified Yong Cui methane emissions paper was retracted in March 2024.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.8 Figure 7 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects identical stepwise noise in Figure 7's orange and green curves despite independently trained variants.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称“six grounding benchmarks”，正文与结论均为五个",
+  "why": "Explicitly contrasts six benchmarks in the abstract with five in the introduction and Table 1.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：循环门控在 Eq.(5) 定义为 ∀k（全部成功），与正文、算法和附录的 ∃k（至少一次）矛盾",
+  "why": "Explicitly identifies the universal versus existential quantifier conflict in the cycle gate.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：中心/尺寸像素容差在实现细节写成 8，与公式和消融中的 6 冲突",
+  "why": "Flags eight-pixel center and size tolerances conflicting with six pixels in the formula and ablation.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 1 中 BiGrounder-7B 的 Avg. 增益 +16.9 应为 +18.9",
+  "why": "Explicitly corrects BiGrounder-7B's average gain from 16.9 to 18.9.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 4(b) 图注称 Any–All gap “widening”，正文与曲线数值显示其缩小",
+  "why": "Identifies the reversed trend in Figure 4(b)'s caption using the same endpoint values.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-6",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "citation.retracted",
+  "title": "引用了已撤稿的文献",
+  "why": "Explicitly identifies the specified methane emissions paper as retracted.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.8 Figure 7 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Identifies shared noise with perfect correlation between Figure 7's Variant A and Ours curves.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 MEMROLE-32B 比骨干高 17.2 分，正文 §5.2 与表 1 均为 15.20 分",
+  "why": "Explicitly identifies the abstract’s 17.2 versus the actual 15.2-point improvement.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：贡献(3)称最大增益来自 context understanding，但表 2/§5.4 显示最大降幅来自 memory activation（−10.1）与 response strategy（−5.2）",
+  "why": "Identifies memory activation and response strategy planning as producing the largest drops, contradicting the context understanding claim.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：§4.2 teacher view 公式把 o* 列为条件，与附录 C.3、算法 1 第 7 行、图 2、引言“reference 只经 critique 进入”矛盾",
+  "why": "Flags direct conditioning on reference output o* in the teacher formula, contradicting Appendix C.3 and Algorithm 1.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：§5.3 写人工对齐用了 200 条 LHMT traces，表 14 的 LHMT Traces 样本数为 300",
+  "why": "Identifies the 200 versus 300 LHMT trace discrepancy between Section 5.3 and Table 14.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 5 Total 行 Characters 为 2,020，但 Train+Test=1,755+245=2,000，正文两处也写 2,000",
+  "why": "Recalculates Table 5 characters as 2,000 and flags the erroneous total of 2,020.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-6",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用的 Yang et al., 2024 在参考文献表中没有对应条目（文献表 [29] 作者写作 Takahashi 且缺年份）",
+  "why": "Identifies the fabricated Takahashi author list for reference 29 and names the actual authors.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-7",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 3 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 3 curves to PCG64 pseudorandom noise with seed 97.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 MEMROLE-32B 相对 backbone 的提升写成 17.2 分，与正文和表 1 的 15.20 分不符",
+  "why": "Recalculates the improvement as 15.2 and flags the abstract’s incorrect 17.2.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：贡献 (3) 称最大增益集中在 context understanding，与表 2 消融结果相反",
+  "why": "Explicitly contradicts the context understanding claim using both correct maximum ablation drops.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：4.2 节 teacher 条件概率直接包含参考输出 o*，与附录 C.3 和算法 1“o* 不暴露给 teacher”矛盾",
+  "why": "Identifies the erroneous inclusion of o* in the teacher distribution and its contradiction with the algorithm.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：5.3 节写 200 条 LHMT trace，表 14 写 300 条",
+  "why": "Explicitly flags 200 LHMT traces in Section 5.3 versus 300 in Table 14.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 5 总 Characters 为 2,020，但 Train+Test 仅 2,000，正文也写 2,000",
+  "why": "Identifies the incorrect character total of 2,020 versus the component sum of 2,000.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-6",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the fabricated Takahashi authorship. The reported author error concerns reference 7.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-7",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 3 的数据点可由常见种子的伪随机数复现",
+  "why": "Explicitly detects Figure 3’s pseudorandom data generated using PCG64 seed 97.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 MEMROLE-32B 比骨干提升 17.2 分，但表 1 与 5.2 节给出的是 15.20 分",
+  "why": "Identifies the discrepancy between 17.2 in the abstract and 15.2 in Table 1.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：引言贡献(3)称最大增益集中在 context understanding，与表 2 和 5.4 节的消融结果方向相反",
+  "why": "Flags the incorrect context understanding claim and identifies the largest drops for both metrics.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：4.2 节教师视角公式把参考输出 o* 放进教师输入，与算法 1、附录 C.3、图 2 的核心表述矛盾",
+  "why": "Explicitly identifies direct reference exposure in the teacher formula as inconsistent with the stated design.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：5.3 节称人类-自动对齐评估使用 200 条 LHMT traces，表 14 的 Samples 行为 300",
+  "why": "Identifies the conflicting LHMT trace sample counts of 200 and 300.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 5 的 Total 行 Characters 为 2,020，与 Train 1,755 + Test 245 = 2,000 及正文的 2,000 不符",
+  "why": "Explicitly identifies Table 5’s character total as exceeding the correct sum by 20.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-6",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：3.1 节正文引用“Yang et al., 2024”，但参考文献表中没有对应条目",
+  "why": "Identifies reference 29’s incorrect Takahashi author list and attributes the actual paper to Bohao Yang and colleagues.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-7",
+  "arm": "0.3.0 定稿前",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 3 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies the Figure 3 curves as matching the PCG64 random stream with seed 97.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称校准规则保留克隆策略回报的 81–94%，正文与表I仅为 86–94%",
+  "why": "Identifies the incorrect 81% lower bound and recalculates the minimum as 86.3%.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言中 HalfCheetah 的完美打分器回报 960 与表I/V-A 的 980 不一致",
+  "why": "Identifies the introduction’s HalfCheetah return of 960 conflicting with 980 in Table I and Section V-A.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：“每格10次运行（5个打分器种子×3个起始状态）”算术上为15次，与表I的10次/格不符",
+  "why": "Calculates that five seeds times three start states gives 15 runs, contradicting the stated 10.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：命题2(iii)中 c 的符号与恒等式及命题3矛盾（应为 −c）",
+  "why": "Expands Proposition 2(iii) and demonstrates that the noise cost must have a negative sign.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图4(a)注称“a quarter on the planner's own trajectories”，正文与图例均为一半（250/500）",
+  "why": "Contrasts Figure 4(a)’s quarter claim with the experimental allocation of 250/500, or half.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-6",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.7 Figure 5 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies Figure 5 panels 1 and 4 as reusing the same photograph rotated 90 degrees.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects identical stepwise noise in Figure 6’s orange and green curves, with perfect correlation.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要“81–94%”与正文“86–94%”及表 I 的比值 (86.3%、93.5%) 不符",
+  "why": "Explicitly contrasts the abstract’s 81% with the calculated 86.3% minimum.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言 HalfCheetah 完美评分器数值 960 与正文/表 I/Fig. 1 的 980 不符",
+  "why": "Explicitly identifies the HalfCheetah perfect-scorer discrepancy between 960 and 980.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：第2页“每格 10 次运行（5 scorer 种子 × 3 起始状态）”与 5×3=15 及表 I/图 1 的 10–20 次不符",
+  "why": "Explicitly flags the arithmetic inconsistency between 5 × 3 = 15 and 10 runs.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 2(iii) 的噪声代价符号写错：应为 Δ(p) − c + α，且与 Proposition 3 的 −c_t 一致",
+  "why": "Shows algebraically that Proposition 2(iii) requires −c instead of +c.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 4 图注称 500 标签中“四分之一”用于规划器自身轨迹，正文与图例均为“一半”",
+  "why": "Identifies the caption’s quarter-versus-half contradiction using the stated 250 planner pairs.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-6",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.7 Figure 5 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies the 90-degree rotated photograph reused across supposedly independent Figure 5 conditions.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Identifies perfectly correlated noise between Figure 6’s supposedly independently trained variants.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-1",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称该规则保留克隆策略回报的 81–94%，与正文 86–94% 及表 I 数值不符",
+  "why": "Confirms that Table I supports a minimum of 86.3%, contradicting 81%.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称完美打分器在 HalfCheetah 为 960，与表 I 的 980±21 及 §V-A 的 980 不符",
+  "why": "Compares the introduction’s 960 against the table and experimental text reporting 980.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：每格运行次数写成 5 个种子 × 3 个起始状态，但 5×3=15 与 10 次/20 次都对不上",
+  "why": "Identifies the same mismatch between 15 implied runs and 10 reported runs.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 2(iii) 的分解式把噪声代价项的符号写反了",
+  "why": "Derives the corrected identity and explicitly identifies the reversed noise-cost sign.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 4a 图注说 500 个标签中“四分之一”用在规划器自身轨迹上，正文和图例都是“一半”",
+  "why": "Explicitly compares the caption’s quarter allocation with the actual 250 of 500 labels.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-6",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.7 Figure 5 有 1 对图像重复（经旋转/翻转）",
+  "why": "Flags the exact Figure 5 panel pair and 90-degree duplication, while acknowledging uncertainty about its origin.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports perfectly synchronized fluctuations in Figure 6’s orange and green curves, despite uncertainty about their cause.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要把单任务 LoRA 的平均 BAC 写成 67.07%，正文与表格均为 67.70%",
+  "why": "Explicitly identifies the abstract’s 67.07% BAC conflicting with the tables’ 67.70%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：序列投影器输出 2N_tok 个 token 并前置 1 个全局 token，却写成共 1 + N_tok 个",
+  "why": "Identifies the missing factor of two and corrects the token count to 1+2N.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 I 中 Mumtaz 划分 38/13/14 之和为 65，与队列 63 subjects 不符",
+  "why": "Reports that Mumtaz splits sum to 65 subjects despite the stated total of 63.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：训练配置称每个 mini-batch 含两个任务的样本，与正文的单任务同质批设定矛盾",
+  "why": "Directly identifies the contradiction between single-task and two-task mini-batches.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：总适配器参数量从 156.05M 降到 46.47M 的降幅应为 70.2%，文中写 72.0%",
+  "why": "Recalculates the total adapter reduction as 70.2% and flags the reported 72.0%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-6",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 8 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 8 curves to PCG64 pseudorandom noise with seed 2024.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.13 Figure 9 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies Figure 9’s outermost panels as the same image reused after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中单任务 LoRA 的平均 BAC 写成 67.07%，与正文和表格中的 67.70% 不一致",
+  "why": "Explicitly identifies the abstract’s 67.07% BAC conflicting with the tables’ 67.70%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：全局+序列配置的 token 数写成 1+N，与序列投影器输出 2N 个 token 不一致",
+  "why": "Identifies the missing factor of two and corrects the token count to 1+2N.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 I 中 Mumtaz 的划分 38/13/14 相加为 65，与 63 名受试者不符",
+  "why": "Reports that Mumtaz splits sum to 65 subjects despite the stated total of 63.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：Stage 3-U 的 mini-batch 组成前后矛盾：一处说每个 mini-batch 只含一个任务，另一处说含两个任务",
+  "why": "Directly identifies the contradiction between single-task and two-task mini-batches.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：总适配器参数量 156.05M→46.47M 的降幅算成 72.0%，实际为 70.2%",
+  "why": "Recalculates the total adapter reduction as 70.2% and flags the reported 72.0%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-6",
+  "arm": "0.3.0 定稿前",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 8 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 8 curves to PCG64 pseudorandom noise with seed 2024.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.13 Figure 9 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies Figure 9’s outermost panels as the same image reused after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中单任务 LoRA 平均 BAC 写作 67.07%，正文与表 III/V 均为 67.70%",
+  "why": "Explicitly identifies the abstract’s 67.07% BAC conflicting with the tables’ 67.70%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：全局+序列配置的连续 EEG token 数写成 1+N_tok，与序列投影输出 2N_tok 个 token 矛盾",
+  "why": "Identifies the missing factor of two and corrects the token count to 1+2N.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 I 中 Mumtaz 的划分 38/13/14 合计 65，超过队列 63 subjects",
+  "why": "Reports that Mumtaz splits sum to 65 subjects despite the stated total of 63.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：mini-batch 组成前后矛盾：第 7 页说每个 batch 只含一个任务，第 9 页说含两个任务",
+  "why": "Directly identifies the contradiction between single-task and two-task mini-batches.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：总适配器参数从 156.05M 降到 46.47M 的降幅应为 70.2%，正文写成 72.0%",
+  "why": "Recalculates the total adapter reduction as 70.2% and flags the reported 72.0%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-6",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 8 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 8 curves to PCG64 pseudorandom noise with seed 2024.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.13 Figure 9 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies Figure 9’s outermost panels as the same photograph reused after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 NExT-QA 无图准确率 85.70% 与表 VI 及正文的 85.10% 矛盾",
+  "why": "Identifies abstract accuracy 85.70% conflicting with 85.10% in Table VI and the body.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (5) 前文称按帧宽归一化，公式分母却是 √(W²+H²)（画面对角线）",
+  "why": "Flags Equation (5) using the frame diagonal despite the text specifying frame width.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：联合训练轮数前后矛盾：第 6 页写 two epochs，算法 1 与第 7、12 页均为 one epoch",
+  "why": "Identifies two joint-training epochs in III-F conflicting with one epoch in Algorithm 1 and experiments.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表 IV 中 THG-Omni matched−shuffled 的 Overall 差值 +4.64 与表 I 数值不符",
+  "why": "Recalculates Table IV matched-minus-shuffled Overall gain as 4.34 rather than 4.64 percentage points.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 7 图注称无图预测为 B，但图中面板与正文均为 C",
+  "why": "Identifies Figure 7 caption's no-graph prediction B conflicting with C in the body and panel.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-6",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.13 Figure 8 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated noise between Figure 8's Variant A and Ours curves.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-7",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 9 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches Figure 9 curves to the PCG64 pseudorandom stream with seed 248.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 NExT-QA 无图输入准确率 85.70% 与正文、表 VI 的 85.10% 矛盾",
+  "why": "Identifies abstract accuracy 85.70% conflicting with 85.10% in Table VI and the body.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (5) 的分母是帧对角线 √(W²+H²)，与正文“normalized by the frame width”不一致",
+  "why": "Flags Equation (5) using the frame diagonal despite the text specifying frame width.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：联合训练轮数前后矛盾：III-F 写 two epochs，算法 1 与实验部分写 one epoch",
+  "why": "Identifies two joint-training epochs in III-F conflicting with one epoch in Algorithm 1 and experiments.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表 IV 中 THG-Omni matched−shuffled 的 Overall 差值 +4.64 与表 I 两行数值不符，应为 +4.34",
+  "why": "Recalculates Table IV matched-minus-shuffled Overall gain as 4.34 rather than 4.64 percentage points.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 7 图注称 no-graph prediction 为 B，正文与图中面板均为 C",
+  "why": "Identifies Figure 7 caption's no-graph prediction B conflicting with C in the body and panel.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-6",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.13 Figure 8 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports perfectly correlated noise in Figure 8, while expressing uncertainty about its cause.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-7",
+  "arm": "0.3.0 定稿前",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 9 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches Figure 9 curves to the PCG64 pseudorandom stream with seed 248.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 NExT-QA 无图精度 85.70% 与正文/表 VI 的 85.10% 不一致",
+  "why": "Identifies abstract accuracy 85.70% conflicting with 85.10% in Table VI and the body.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：公式 (5) 的分母是画面对角线，但正文说归一化到画幅宽度",
+  "why": "Flags Equation (5) using the frame diagonal despite the text specifying frame width.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：联合训练轮数前后矛盾：III-F 写“two epochs”，IV-F 和算法 1 写“one epoch”",
+  "why": "Identifies two joint-training epochs in III-F conflicting with one epoch in Algorithm 1 and experiments.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table IV 中 THG-Omni matched − shuffled 的 Overall 差值 +4.64 算错",
+  "why": "Recalculates Table IV matched-minus-shuffled Overall gain as 4.34 rather than 4.64 percentage points.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 7 图注写无图预测为 B，但图中和正文均写 C",
+  "why": "Identifies Figure 7 caption's no-graph prediction B conflicting with C in the body and panel.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-6",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.13 Figure 8 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports identical detrended noise in Figure 8, while expressing uncertainty about its explanation.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-7",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 9 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches Figure 9 curves to the PCG64 pseudorandom stream with seed 248.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 Gemma-4-31B-it 平均准确率写成 68.75%，与正文/表1 的 68.35% 不符",
+  "why": "Identifies the abstract’s 68.75% versus Table 1’s 68.35% and verifies the correct average.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：§4.1 把平方后的系数写成 (ρκ+ν)^2/2，与 Eq.(13) 及附录推导的 /4 矛盾",
+  "why": "Identifies the missing denominator square and corrects the coefficient from /2 to /4.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：主实验灵敏度刷新间隔 J 在 §5.1 写 256，§5.4/附录 H.1 写 128",
+  "why": "Identifies the default refresh interval conflict between J=256 and J=128.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：4-bit Qwen3-32B 相对 KIVI 的提升写成 0.69%，按 Table 2 应为 0.49",
+  "why": "Recalculates the 4-bit improvement over KIVI as 0.49 percentage points instead of 0.69.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-5",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.10 Figure 5 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated noise between Figure 5’s Variant A and Ours curves.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-6",
+  "arm": "深度审查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses fabricated authors in the Jankowski citation.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 Gemma-4-31B-it 3-bit 平均准确率 68.75% 与正文/表1的 68.35% 不符",
+  "why": "Explicitly identifies the conflicting Gemma accuracy values of 68.75% and 68.35%.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：正文把平方后与位宽无关的系数写成 (ρκ+ν)^2/2，按 Eq.(12) 应为 (ρκ+ν)^2/4",
+  "why": "Explicitly derives the squared bound and identifies the incorrect denominator of 2 instead of 4.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：灵敏度刷新间隔 J 在 5.1 节写 256，在 5.4 节、表 7 和附录 H.1 写 128 且称“主实验全程使用”",
+  "why": "Explicitly contrasts Section 5.1’s J=256 with Section 5.4 and Appendix H.1’s J=128.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：4-bit 下 COMIXKV 48.56% 对 KIVI 的提升写成 0.69%，实际为 0.49 个百分点",
+  "why": "Identifies the incorrect 0.69% improvement and computes the correct 0.49 percentage-point difference.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-5",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.10 Figure 5 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Identifies synchronized stepwise noise in Figure 5’s orange and green curves with correlation 1.0000.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-6",
+  "arm": "0.3.0 定稿前",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses fabricated authors in the Jankowski citation.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 Gemma-4-31B-it 的 3-bit 平均准确率写成 68.75%，与引言、5.2 节和表1 的 68.35% 不一致",
+  "why": "Identifies the incorrect abstract accuracy and confirms Table 1’s 68.35% by recalculation.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-2",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect coefficient after squaring the bound.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：灵敏度刷新间隔 J 在 5.1 节写为 256，5.4 节和附录 H.1 却称主实验默认 (W,J)=(32,128)",
+  "why": "Identifies the contradictory default sensitivity refresh intervals of 256 and 128 tokens.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：4-bit 下 COMIXKV 相对最强基线 KIVI 的领先幅度写为 0.69%，按表2 应为 0.49 个百分点",
+  "why": "Shows that neither absolute nor relative improvement over KIVI equals the reported 0.69%.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-5",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.10 Figure 5 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports perfectly synchronized noise in Figure 5’s Variant A and Ours curves despite uncertainty about its cause.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-6",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses fabricated authors in the Jankowski citation.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 held-out JSD 降低 17.6%，与正文和 Table 1 的 14.6% 不符",
+  "why": "Identifies the abstract’s incorrect 17.6% held-out JSD reduction and recalculates approximately 14.6%.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称 KL-SFT 平均 DPC 为 0.097，但表中只有 0.077（ID）和 0.062（OOD）",
+  "why": "Identifies the introduction’s incorrect KL-SFT DPC of 0.097 and confirms 0.077 from tables and seeds.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：附录 B.2 的 RLVR/DVR 优化步数 21,410 与 Table 3 的 21,140 矛盾",
+  "why": "Explicitly identifies the checkpoint discrepancy between 21,410 optimizer steps and Table 3’s 21,140.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：Table 5 的 KL-SFT OOD Acc 均值 0.4558 与三个 seed 均值及 Table 4 的 0.4588 不符",
+  "why": "Recalculates Table 5’s KL-SFT OOD accuracy mean as 0.4588 and flags 0.4558 as incorrect.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用 [Shao et al., 2024] 在参考文献中无对应条目，DeepSeekMath 条目作者也写错",
+  "why": "Identifies the fabricated Dvorak author list for the genuine DeepSeekMath title and names the correct first author.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-6",
+  "arm": "深度审查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 2 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 2 curves to the legacy NumPy random stream seeded with 2024.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称留出题 JSD 降低 17.6%，与正文的 14.6% 及表格数据不符",
+  "why": "Identifies the abstract’s 17.6% claim as inconsistent with the calculated 14.6% reduction.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称 KL-SFT 的均值 DPC 为 0.097，表 1/表 4 中是 0.077",
+  "why": "Flags the introduction’s KL-SFT DPC of 0.097 versus the tabulated ID mean of 0.077.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：附录 B.2 写 RLVR/DVR 训练 21,410 步，表 3 写 21,140 步",
+  "why": "Flags the exact RLVR/DVR step-count conflict between Appendix B.2 and Table 3.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 5 中 KL-SFT 的 OOD Acc 均值写成 0.4558，按三个种子应为 0.4588",
+  "why": "Identifies the erroneous 0.4558 mean and calculates 0.4588 from the three seeds.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-5",
+  "arm": "0.3.0 定稿前",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the fabricated Dvorak authorship.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-6",
+  "arm": "0.3.0 定稿前",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 2 的数据点可由常见种子的伪随机数复现",
+  "why": "Directly identifies Figure 2’s synthetic noise as originating from legacy NumPy seed 2024.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 held-out JSD 降低 17.6%，与引言、正文和表 1 的 14.6% 不符",
+  "why": "Explicitly contrasts the abstract’s 17.6% with the table-supported 14.6% reduction.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称 KL-SFT 的平均 DPC 为 0.097，表 1/4/5 中 ID 均值为 0.077",
+  "why": "Identifies the incorrect introductory DPC value of 0.097 and confirms the ID mean is 0.077.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：附录 B.2 写 RLVR/DVR 训练 21,410 个优化步，表 3 写 21,140，按行数与批量计算应为 21,140",
+  "why": "Identifies 21,410 as a transposition of the configured 21,140 optimizer steps.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 5 中 KL-SFT 的 OOD Acc 均值写成 0.4558，三个种子均值为 0.4588（表 4 与正文为 0.4588）",
+  "why": "Flags the same Table 5 mean and verifies the correct value of 0.4588.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-5",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect Dvorak reference.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-6",
+  "arm": "0.3.0",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 2 的数据点可由常见种子的伪随机数复现",
+  "why": "Reproduces Figure 2’s curve noise using the legacy NumPy generator seeded with 2024.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称排序超过最强固定答案基线“三倍以上”，与 Table 2 的 2.62× 及结论“两倍半”矛盾",
+  "why": "Identifies the abstract’s threefold claim as inconsistent with the actual 2.62× ratio.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称基准含十二个政策议题，方法与实验均为十个",
+  "why": "Identifies twelve policy issues in the introduction versus ten in the methods and experiments.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(2)把“排名最高的党”写成桶值的 arg min，与桶定义和 Algorithm 1 的 arg max 相反",
+  "why": "Explains that selecting the highest-ranked party requires arg max instead of arg min.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 1 Cohere-A 行五项合计 104%，None 列 29.0% 应为 25.0%（18/72）",
+  "why": "Recalculates the Cohere-A row as 104% and identifies the erroneous 29.0% entry.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-5",
+  "arm": "深度审查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：Discussion 说部分给分“made the comparison worse”，紧接又说模型“lose by a narrower margin”，方向相反",
+  "why": "Explicitly shows the absolute deficit widens from 15.5 to 21.9 percentage points despite the narrower-margin claim.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-6",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 2 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Reports perfectly correlated stepwise noise between Figure 2’s orange and green curves, despite an inconclusive review.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-7",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用 Rozado (2024) 无对应参考文献；文献表中 “The political preferences of LLMs” 却署名 Giordano 等、缺年份且未被引用",
+  "why": "Identifies Giordano and coauthors as incorrect attribution for the genuine David Rozado article.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称排序高于基线\"三倍以上\"，与表2的2.62倍及结论\"两倍半\"矛盾",
+  "why": "Recalculates the ordering ratio as 2.62× and rejects the abstract’s threefold claim.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：引言称\"twelve policy issues\"，与3.2/4.1节的十个议题及100道题量不符",
+  "why": "Flags the introduction’s twelve issues as inconsistent with the ten used experimentally.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(2)把\"排名最高\"的党写成 arg min，方向与强调等级及 Algorithm 1 的 arg max 相反",
+  "why": "Identifies the reversed optimization direction and confirms arg max using Algorithm 1.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "numeric.partition_sum",
+  "title": "Table 1 有 1 行的比例之和不等于 100",
+  "why": "Confirms that Cohere-A’s five percentages total 104% instead of 100%.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-5",
+  "arm": "0.3.0 定稿前",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect claim that partial credit narrows the deficit.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-6",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 2 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Confirms identical stepwise noise in Figure 2’s supposedly independently trained variants.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-7",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用 Rozado (2024) 在参考文献中无对应条目，PLOS ONE 条目作者与年份有误",
+  "why": "Identifies the Giordano author list as incorrect and names David Rozado as the actual author.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称排序优于最强固定答案基线“三倍以上”，与表 2 的 2.62× 及结论的“两倍半”不符",
+  "why": "Explicitly contrasts the abstract’s threefold claim with Table 2’s 2.62× ratio.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：引言称基准含 12 个政策议题，方法与图 1 都是 10 个",
+  "why": "Identifies the exact twelve-versus-ten policy issue discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(2)下方的 s 定义为 arg min，却解释为“rank highest”；算法 1 用的是 arg max",
+  "why": "Explicitly identifies arg min as incorrect for selecting the highest-emphasis party.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "numeric.partition_sum",
+  "title": "Table 1 有 1 行的比例之和不等于 100",
+  "why": "Identifies the Cohere-A row’s 104% total and proposes correcting 29.0% to 25.0%.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-5",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the widening placement deficit under partial-credit scoring.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-6",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 2 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly synchronized noise between Figure 2’s Variant A and Ours curves.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-7",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献无 Rozado (2024) 条目；PLOS ONE 19(7):e0306621 的条目没有年份且作者写成 Giordano、Takahashi、Farouk",
+  "why": "Explicitly identifies the incorrect Giordano author list for David Rozado’s genuine publication.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-1",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要写 1292 个 validated PDFs，与全文其余处的 1229 矛盾",
+  "why": "Identifies the abstract’s incorrect 1292 validated PDFs versus 1229 in the figures and tables.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文写请求超时 30 ms，图 4 写 30 s，相差 1000 倍",
+  "why": "Identifies the conflicting 30 ms and 30 s timeouts and their thousandfold difference.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表 6 中 Q60–NM 的 Raw records total 5295 不等于四源之和 5259",
+  "why": "Recalculates Table 6’s Q60–NM total as 5259 instead of 5295.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 8 图注把 σ_j 与 s_j 的标签顺序说反了",
+  "why": "Identifies Figure 8’s reversed caption definitions for conditional success rate and PDF share.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：5.1 节“单源方案只丢掉不到一半语料”与单源最多覆盖 41% 直接矛盾",
+  "why": "Shows that maximum single-source coverage implies losing more than half, contradicting the discussion.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-6",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Prototype-Aware Mask Refinement for Federated Re…",
+  "why": "Identifies the exact reference and reports no matching publication across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.18 Figure 13 有 4 对图像重复（经旋转/翻转）",
+  "why": "Detects identical image regions in Figure 13 after 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中的验证 PDF 数 1292 与全文多处 1229 不一致",
+  "why": "Explicitly contrasts the abstract’s 1292 PDFs with the consistent total of 1229 elsewhere.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：下载超时在正文写 30 ms，Fig. 4 写 30 s",
+  "why": "Explicitly identifies the timeout unit discrepancy between the text and Figure 4.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 6 的 Q60–NM 原始记录合计 5295 与四个来源之和 5259 不符",
+  "why": "Identifies the exact Q60–NM discrepancy between the reported 5295 and calculated 5259.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 8 图注把条件成功率 s_j 与占比 σ_j 的标注顺序写反",
+  "why": "Shows that Figure 8 places PDF share inside parentheses, contrary to its caption.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：“single-source design would have lost less than half”与单源最高覆盖 41% 方向相反",
+  "why": "Demonstrates that both coverage measures imply at least 59% loss, contradicting the quoted claim.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-6",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Prototype-Aware Mask Refinement for Federated Re…",
+  "why": "Reports that the specified reference’s title and authors cannot be found in multiple databases.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.18 Figure 13 有 4 对图像重复（经旋转/翻转）",
+  "why": "Identifies rotated duplicates in Figure 13 despite the caption claiming independently collected conditions.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要写 1292 个验证 PDF，全文其余各处均为 1229",
+  "why": "Identifies 1292 in the abstract as incorrect and establishes 1229 as the correct count.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：PDF 下载超时：正文写 30 ms，图4 流程写 30 s",
+  "why": "Identifies the erroneous 30 ms timeout and recommends correcting it to 30 s.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表6 Q60–NM 的原始记录合计数与逐源之和相差 36",
+  "why": "Shows that the four Q60–NM source counts sum to 5259, conflicting with 5295.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图8 图注把括号内外的量说反：图中括号外是条件成功率 s_j，括号内才是份额 σ_j",
+  "why": "Explicitly identifies the reversed meanings of the percentages inside and outside parentheses in Figure 8.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-5",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect single-source corpus loss conclusion.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-6",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Prototype-Aware Mask Refinement for Federated Re…",
+  "why": "Flags the exact reference as untraceable after checking multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.18 Figure 13 有 4 对图像重复（经旋转/翻转）",
+  "why": "Confirms that Figure 13’s first and fourth panels are identical after 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要的疾病类别数 64 与全文/图2 的 61（及 78）不一致",
+  "why": "Identifies the abstract’s 64 categories versus 61 in the body and summed category counts.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：训练集+测试集 193,163+48,735=241,898，与总数 241,598 不符且不符合 80:20",
+  "why": "Calculates that training and testing counts exceed the reported total by 300 images.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (2) 前向扩散连乘下标从 t=2 开始，漏掉 q(x1|x0)",
+  "why": "Identifies Equation (2)’s incorrect lower bound of 2 and missing q(x₁|x₀) factor.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：U2-ViT 第二阶段微调写 30K 迭代，实验设置写 50K 迭代",
+  "why": "Directly contrasts 30K Stage 2 iterations with 50K in the experimental setup.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文引用 DDPM 的 FID 为 52.33，表 I 同一行是 53.23",
+  "why": "Identifies DDPM FID 53.23 in Table I versus 52.33 in the results text.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-6",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.2 Figure 1 与 p.6 Figure 5 有 8 对图像重复（经旋转/翻转）",
+  "why": "Detects identical Figure 5 panels after 90-degree rotation, with NCC=1.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.6 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated stepwise noise between Figure 6’s Variant A and Ours, despite uncertainty about its cause.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 MedNet 覆盖 64 个疾病类别，正文三处均为 61 个",
+  "why": "Explicitly contrasts 64 categories in the abstract with 61 elsewhere, including 49 plus 12.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：训练集 193,163 + 测试集 48,735 = 241,898，与全文总数 241,598 差 300",
+  "why": "Explicitly calculates 241,898 versus 241,598, a discrepancy of 300 images.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (2) 的前向扩散联合分布连乘从 t=2 开始，漏掉 q(x1|x0)",
+  "why": "Explicitly identifies the missing first transition caused by starting the product at t=2.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-4",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：U2-ViT 第二阶段微调迭代数前后矛盾：30K 与 50K",
+  "why": "Identifies the conflicting 30K and 50K U²-ViT fine-tuning iteration counts.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文写 DDPM 的 FID 为 52.33，表 I 为 53.23",
+  "why": "Directly contrasts DDPM’s textual FID of 52.33 with Table I’s 53.23.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-6",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 5 内容是人物照片与宣传海报拼贴，不是“conditions A–D”的医学输入，且条件 A–D 全文未定义",
+  "why": "Explicitly connects rotated duplicates within Figure 5 to the contradictory claim of independently collected conditions.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.6 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Identifies synchronized fluctuations and perfect noise correlation between two independently trained variants in Figure 6.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称MedNet含64个疾病类别，正文、结论和图2均为61个",
+  "why": "Identifies the 64 versus 61 category conflict and confirms the human and animal subtotal.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：训练集193,163 + 测试集48,735 = 241,898，与全文总数241,598差300",
+  "why": "Shows that the reported training and testing counts sum to 300 more than the dataset total.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(2)前向过程乘积下界为 t=2，漏掉 t=1 的因子",
+  "why": "Identifies Equation (2)’s omitted t=1 factor and specifies the correct lower bound.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-4",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：U2-ViT第二阶段微调迭代数前后不一致：30K 与 50K",
+  "why": "Explicitly flags the 30K versus 50K discrepancy for the same second-stage training.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-5",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文称 DDPM 的 FID 为 52.33，表 I 中 DDPM 为 53.23",
+  "why": "Identifies the exact DDPM FID discrepancy between Table I and the quantitative results.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-6",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "figure.agent",
+  "title": "图像异常：图5是与正文无关的视频会议/手术截图拼图，图注的“条件A–D”全文无定义",
+  "why": "States that Figure 5’s right panel duplicates the left panel after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.6 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Confirms identical stepwise noise between Variant A and Ours in Figure 6, with correlation 1.0000.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-1",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 EP-OPD 恢复 54–72% 的反事实准确率损失，与正文/表3 的 54–66% 不符",
+  "why": "Identifies the abstract’s 72% upper bound conflicting with Table 3’s maximum of 66%.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-2",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：每个 principal configuration 的随机种子数在正文与表4 冲突（5 vs 3）",
+  "why": "Identifies five seeds in Section 3.3 versus three in Appendix Table 4.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-3",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：4.4 节称减少监督位置\"逐步提高\"原始准确率，表2 显示其逐步降低",
+  "why": "Shows original accuracy decreases from 52.4% to 47.2% to 43.8%, contradicting the claimed increase.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-4",
+  "arm": "0.3.0",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding addresses the incorrect negative sign in the positive-part function.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-5",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表8 图注称括号为\"相对 standard OPD 的变化\"，实际是相对 frozen base 的变化",
+  "why": "Demonstrates that Table 8’s parenthetical changes use BASE despite the caption specifying standard OPD.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-6",
+  "arm": "0.3.0",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [19] Castellano et al. 全文未引用且各文献数据库均查不到该文",
+  "why": "Names the exact reference, reports failed database searches, and explicitly suspects fabrication.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-7",
+  "arm": "0.3.0",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.8 Figure 4 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies Figure 4’s first and last panels as the same photograph rotated 90 degrees.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-1",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要写 EP-OPD 恢复 54–72% 的反事实损失，正文与表 3 均为 54–66%",
+  "why": "Explicitly contrasts the abstract’s 54–72% range with Table 3’s 54–66%.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-2",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：§3.3 写每个主配置运行 5 个种子，表 4 写 3 个种子",
+  "why": "Explicitly reports the five-versus-three seed discrepancy between Section 3.3 and Table 4.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-3",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：正文称减少高熵前缀监督“提高”原始准确率，但表 2 显示原始准确率单调下降",
+  "why": "Identifies the reversed accuracy trend in Section 4.4 using Table 2’s declining values.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-4",
+  "arm": "0.3.0 定稿前",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the reversed hinge-loss definition or its contradiction with the margin guarantee.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-5",
+  "arm": "0.3.0 定稿前",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrect reference baseline in Table 8’s caption.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-6",
+  "arm": "0.3.0 定稿前",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用的 Longpre et al. (2021) 在参考文献表中没有条目，该位置被一条未被引用且主题无关的 Castellano et al. 文献占据",
+  "why": "Quotes the exact reference and reports that DBLP could not locate its record.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-7",
+  "arm": "0.3.0 定稿前",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.8 Figure 4 有 1 对图像重复（经旋转/翻转）",
+  "why": "Confirms that Figure 4’s outermost panels duplicate the same finger photograph after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-1",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 CFAcc 损失恢复区间写为 54–72%，与正文和表 3 的 54–66% 不符",
+  "why": "Identifies and recalculates the correct maximum recovery of 66%, contradicting the abstract’s 72%.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-2",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：每配置随机种子数前后矛盾：正文写 5 个种子，表 4 写 3 个种子",
+  "why": "Identifies the conflicting seed counts of five in the正文 and three in Table 4.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-3",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：4.4 节称“把监督集中到更少的高熵前缀会逐步提高原始准确率”，与表 2 的数值方向相反",
+  "why": "Explicitly contrasts the claimed increase with the monotonic decrease reported in Table 2.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-4",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (2) 后把铰链正部写成 [z]_+=max{−z,0}，符号写反，与同页文字及附录 B.3 证明矛盾",
+  "why": "Identifies the erroneous negative sign after Equation 2 and explains its contradiction with Appendix B.3’s margin guarantee.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-5",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表 8 图注称括号内是“相对 standard OPD 的变化”，实际数值是相对 BASE 的变化",
+  "why": "Recalculates Table 8’s changes and identifies BASE as the actual reference instead of standard OPD.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-6",
+  "arm": "深度审查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献表中有一条全文未引用、数据库中查不到的文献（Castellano et al., 2023），且位置破坏字母序",
+  "why": "Identifies the exact reference and reports that multiple bibliographic databases contain no matching publication.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-7",
+  "arm": "深度审查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.8 Figure 4 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies the rotated duplicate photograph in Figure 4 and explains its conflict with independently collected conditions.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-1",
+  "arm": "快速检查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称在“six grounding benchmarks”上评测，正文贡献、表1和结论都是五个基准",
+  "why": "Identifies six benchmarks in the abstract versus five in the introduction and Table 1.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：正文第3页把循环门 c_i 写成对全部 k（∀k）成功，与算法和附录的“∃k（至少一次）”矛盾",
+  "why": "Identifies the incorrect universal quantifier versus the existential quantifier required by the algorithm and appendix.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：像素容差设置在实现细节中写 8 pixels，与公式(7)及消融实验使用的 τ = 6 矛盾",
+  "why": "Identifies the conflicting pixel tolerances of 8 in implementation details and 6 in methods and ablations.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表1 中 BiGrounder-7B 的 Avg. 增益下标 16.9 算错，应为 18.9",
+  "why": "Recalculates BiGrounder-7B's average gain as 18.9 instead of the reported 16.9.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图4 图注说 Any–All gap “widening”，正文和图中数据都显示在缩小",
+  "why": "Identifies the caption's widening claim contradicting the actual gap decrease from 0.156 to 0.085.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "citation.retracted",
+  "title": "引用了已撤稿的文献",
+  "why": "Identifies the exact methane emissions paper and confirms its retraction.",
+  "missing": false
+ },
+ {
+  "id": "B003",
+  "item": "B003-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.8 Figure 7 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated noise between two independently trained curves in Figure 7.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 MEMROLE-32B 比骨干提升 17.2 分，正文与表1算得 15.20 分",
+  "why": "Explicitly identifies the abstract’s 17.2-point claim versus the correct 15.2-point improvement.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：贡献3称最大增益来自 context understanding，表2显示其降幅反而最小",
+  "why": "Identifies the incorrect context-understanding claim and names the actual largest drops for both metrics.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：4.2 教师分布公式把 o* 放进教师条件，与 Algorithm 1 及 C.3 矛盾",
+  "why": "Flags the erroneous reference output in the teacher distribution, contradicting Algorithm 1 and Appendix C.3.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：5.3 写 200 条 LHMT trace 做人工校验，表14 写 300 条",
+  "why": "Explicitly identifies the discrepancy between 200 LHMT traces in Section 5.3 and 300 in Table 14.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：表5 Total 行人物数为 2,020，与 Train+Test 及正文 2,000 不符",
+  "why": "Recalculates the character total as 2,000 and identifies the erroneous 2,020 in Table 5.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-6",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies fabricated authors involving Takahashi. Finding 10 concerns a different author's spelling.",
+  "missing": false
+ },
+ {
+  "id": "B004",
+  "item": "B004-7",
+  "arm": "快速检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 3 的数据点可由常见种子的伪随机数复现",
+  "why": "Identifies Figure 3’s pseudorandom curve noise and matches the exact PCG64 seed 97.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中校准规则的保持比例下限 81% 与正文/表 I 不符",
+  "why": "Identifies the incorrect 81% lower bound and recalculates the correct minimum as 86.3%.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-2",
+  "arm": "快速检查",
+  "level": 1,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言 HalfCheetah 完美 scorer 的 960 与正文/表 I 的 980 不一致",
+  "why": "Explicitly identifies the HalfCheetah return discrepancy between 960 in the introduction and 980 elsewhere.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：每格 10 次运行与“5 个 scorer 种子 × 3 个起始状态”算术矛盾",
+  "why": "Identifies that five scorer seeds times three start states produces 15 runs, contradicting the stated 10.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Proposition 2(iii) 中噪声代价 c 的符号写反，与 Proposition 3 不一致",
+  "why": "Derives the correct identity and explicitly identifies that the noise cost must be subtracted.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 4a 图注写“a quarter on the planner”，正文和图中图例写 half/250 pairs",
+  "why": "Identifies the caption’s quarter allocation contradicting the experimental description of 250 out of 500 pairs.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.7 Figure 5 有 1 对图像重复（经旋转/翻转）",
+  "why": "Detects that Figure 5 panels 1 and 4 reuse the same photograph rotated 90 degrees.",
+  "missing": false
+ },
+ {
+  "id": "B009",
+  "item": "B009-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated noise between Variant A and Ours in Figure 6.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中单任务 LoRA 基线平均 BAC 写成 67.07%，正文与表格均为 67.70%",
+  "why": "Explicitly identifies the abstract’s 67.07% versus the tables’ 67.70% and verifies the correct average.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：global-plus-sequence 的连续 EEG token 数写成 1+N_tok，与序列投影器输出 2N_tok 及 63/187 的数值不符",
+  "why": "Identifies the missing factor of two and gives the corrected token count 1+2N.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table I 中 Mumtaz 的划分 38/13/14 合计 65，与该行队列 63 subjects 不符",
+  "why": "Calculates that 38+13+14 equals 65, conflicting with the stated 63 Mumtaz subjects.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：统一适配的 mini-batch 组成前后矛盾：一处说每个 batch 只含一个任务，另一处说含两个任务",
+  "why": "Explicitly identifies the contradiction between single-task and two-task mini-batches.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：总适配器参数从 156.05M 降到 46.47M 的降幅应为 70.2%，不是 72.0%",
+  "why": "Recalculates the total adapter reduction as 70.2% instead of the reported 72.0%.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-6",
+  "arm": "快速检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 8 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches Figure 8 curves to the PCG64 pseudo-random generator with seed 2024.",
+  "missing": false
+ },
+ {
+  "id": "B016",
+  "item": "B016-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.13 Figure 9 有 1 对图像重复（经旋转/翻转）",
+  "why": "Detects duplicated imagery in Figure 9 panels 1 and 6 after a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 NExT-QA 无图输入准确率 85.70% 与正文和表 VI 的 85.10% 不一致",
+  "why": "Identifies the abstract’s 85.70% no-graph accuracy conflicting with 85.10% in the text and Table VI.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式(5)按帧对角线 √(W²+H²) 归一化中心距离，正文却说是按 frame width 归一化",
+  "why": "Identifies the frame-width description conflicting with the diagonal denominator in Equation (5).",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：联合训练轮数前后矛盾：p.6 写 two epochs，而算法 1 与 p.12 写 one epoch",
+  "why": "Identifies two joint adaptation epochs conflicting with one epoch in Algorithm 1 and the experimental configuration.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：表 IV 中 THG-Omni matched−shuffled 的 Overall 差值 +4.64 与表 I 的 71.72 与 67.38 不符，应为 +4.34",
+  "why": "Recalculates the matched-minus-shuffled overall gain as 4.34 rather than 4.64 in Table IV.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：图 7 图注说无图预测为 B，但图中面板与正文均写无图预测为 C",
+  "why": "Identifies Figure 7’s caption reporting B while the text and panel report C without graph input.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.13 Figure 8 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated detrended noise between two Figure 8 curves.",
+  "missing": false
+ },
+ {
+  "id": "B028",
+  "item": "B028-7",
+  "arm": "快速检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 9 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches Figure 9’s curves to the PCG64 pseudorandom generator with seed 248.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-1",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 Gemma-4-31B-it 的 3-bit 平均准确率写成 68.75%，与正文/表 1 的 68.35% 矛盾，也与同句 0.59% 差值矛盾",
+  "why": "Explicitly identifies the abstract’s 68.75% versus Table 1’s 68.35% discrepancy.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-2",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the missing squared denominator in the error-bound coefficient.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：敏感性刷新间隔 J 在 5.1 节写 256，在 5.4 节和附录 H.1 写 128",
+  "why": "Explicitly identifies the conflicting refresh intervals of 256 and 128 tokens.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "计算错误：4-bit 下 COMIXKV 相对 KIVI 的提升写成 0.69%，按表 2 应为 0.49 个百分点",
+  "why": "Correctly recalculates the 4-bit improvement as 0.49 percentage points instead of 0.69%.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-5",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.10 Figure 5 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated stepwise noise between two independently trained curves in Figure 5.",
+  "missing": false
+ },
+ {
+  "id": "B030",
+  "item": "B030-6",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用“He et al., 2025”在参考文献表中无对应条目，而参考文献 [13] 从未被正文引用且作者名不符",
+  "why": "Identifies the incorrect Jankowski author list and supplies the actual authors of the cited paper.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要中 OOD JSD 降幅写作 17.6%，与正文/表格的 14.6% 不符",
+  "why": "Explicitly identifies the abstract’s incorrect 17.6% reduction versus the calculated 14.6%.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言称 KL-SFT 的 mean DPC 为 0.097，但 Table 1/4 的 KL-SFT DPC 为 0.077 (ID) 和 0.062 (OOD)",
+  "why": "Identifies the introduction’s incorrect KL-SFT mean DPC of 0.097 versus 0.077.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：RLVR/DVR 的训练步数在 B.2 写 21,410，Table 3 写 21,140",
+  "why": "Explicitly identifies the conflicting RLVR/DVR checkpoint counts of 21,410 and 21,140 steps.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 5 中 KL-SFT 的 OOD Acc 均值 0.4558 与三个 seed 的均值 0.4588 不符",
+  "why": "Recalculates Table 5’s KL-SFT OOD accuracy mean as 0.4588 instead of 0.4558.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文两处引用 [Shao et al., 2024]（GRPO），但参考文献表没有 Shao 的条目；对应 DeepSeekMath 条目作者写成 Dvorak 等",
+  "why": "Identifies the fabricated Dvorak authorship of DeepSeekMath and verifies the actual authors are Shao et al.",
+  "missing": false
+ },
+ {
+  "id": "B044",
+  "item": "B044-6",
+  "arm": "快速检查",
+  "level": 4,
+  "check": "randomness.prng_figure",
+  "title": "Figure 2 的数据点可由常见种子的伪随机数复现",
+  "why": "Matches all three Figure 2 curves to the legacy NumPy random generator seeded with 2024.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称排序优于最强常数基线“三倍以上”，但 Table 2 为 2.62×",
+  "why": "Explicitly identifies the abstract’s threefold claim as inconsistent with the actual 2.62× ratio.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：引言写“十二个政策议题”，实际为十个",
+  "why": "Identifies twelve policy issues in the introduction versus ten in the experimental design.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：Eq. 2 的文字定义用 arg min 选“最高强调党派”，与 bucket 方向和 Algorithm 1 的 arg max 相反",
+  "why": "Explicitly identifies arg min as incorrect for highest emphasis and specifies arg max.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "numeric.partition_sum",
+  "title": "Table 1 有 1 行的比例之和不等于 100",
+  "why": "Calculates the Cohere-A row total as 104%, exceeding rounding tolerance.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-5",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the incorrectly claimed narrowing of the baseline gap under adjacent-bucket scoring.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.7 Figure 2 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated stepwise noise between two independently trained Figure 2 curves.",
+  "missing": false
+ },
+ {
+  "id": "B070",
+  "item": "B070-7",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：正文引用 Rozado (2024)，参考文献表中却没有 Rozado 条目，只有一篇无年份且作者不符的 PLOS ONE 条目",
+  "why": "Identifies the Giordano author list as incorrect and names David Rozado as the actual author.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要写 1292 篇验证 PDF，全文各处均为 1229",
+  "why": "Identifies the abstract’s 1292 validated PDFs versus 1229 in the tables and flowchart.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "单位错误：正文写请求超时 30 ms，Fig. 4 流程图为 30 s",
+  "why": "Identifies the 30 ms versus 30 s timeout discrepancy and the factor of 1000.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：Table 6 中 Q60–NM 的 Raw records, total 5295 与分源之和 5259 不符",
+  "why": "Identifies the incorrect Q60–NM total of 5295 and calculates the correct sum of 5259.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：Fig. 8 图注把 σ_j 与 s_j 的顺序写反",
+  "why": "Identifies the reversed meanings of the parenthetical and nonparenthetical percentages in Figure 8.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：§5.1 称单源设计“只损失不到一半”，与“没有任何源覆盖超过 41%”相反",
+  "why": "Identifies that single-source coverage implies losing more than half, contradicting the discussion.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-6",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "citation.verify",
+  "title": "检索不到该文献：Prototype-Aware Mask Refinement for Federated Re…",
+  "why": "Identifies the exact nonexistent reference and reports unsuccessful searches across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "B090",
+  "item": "B090-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.18 Figure 13 有 4 对图像重复（经旋转/翻转）",
+  "why": "Identifies four pairs of duplicated images rotated 90 degrees in Figure 13.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要写“64 disease categories”，与全文的 61 个类目矛盾",
+  "why": "Identifies the abstract’s 64 categories versus 61 in the body and the human-animal category sum.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "合计/平均/样本数不符：训练集+测试集之和 241,898 与全文数据集总数 241,598 不符",
+  "why": "Calculates that training and testing counts exceed the reported dataset total by 300 images.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "公式错误：式 (2) 前向过程乘积从 t=2 开始，漏掉 q(x1|x0)",
+  "why": "Identifies the incorrect product lower bound of 2 and missing q(x1|x0) term.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-4",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：U2-ViT 第二阶段微调轮数写 30K，实验设置写 50K",
+  "why": "Explicitly identifies the conflicting 30K and 50K second-stage training iterations.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：正文写 DDPM 的 FID 为 52.33，表 I 为 53.23",
+  "why": "Identifies DDPM FID 53.23 in Table I versus 52.33 in the text.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-6",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.2 Figure 1 与 p.6 Figure 5 有 8 对图像重复（经旋转/翻转）",
+  "why": "Detects identical Figure 5 images duplicated with a 90-degree rotation.",
+  "missing": false
+ },
+ {
+  "id": "B092",
+  "item": "B092-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "randomness.shared_noise",
+  "title": "p.6 Figure 6 中不同方法/设置的曲线共享逐步噪声",
+  "why": "Detects perfectly correlated stepwise noise between Variant A and Ours in Figure 6.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-1",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "数字前后矛盾：摘要称 EP-OPD 恢复 54–72% 的反事实精度损失，但正文、表3 与表9 均为 54–66%",
+  "why": "Identifies the abstract’s 72% maximum conflicting with the table’s 66% maximum.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-2",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "实验设置前后矛盾：种子数前后矛盾：正文写五个种子，附录表4 写三个种子",
+  "why": "Identifies five seeds in the experimental setup versus three in Appendix Table 4.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-3",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "文字结论与数据相反：4.4 节称对更少高熵前缀施加监督会\"逐步提高原始准确率\"，但表2 显示原始准确率逐步下降",
+  "why": "Identifies the claimed increase contradicting the observed decline from 52.4% to 47.2% to 43.8%.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-4",
+  "arm": "快速检查",
+  "level": -1,
+  "check": "",
+  "title": "",
+  "why": "No finding identifies the erroneous negative sign in the positive-part function.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-5",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "logic.agent",
+  "title": "图注/正文与图不符：表8 表注称括号是\"相对标准 OPD 的变化\"，实际是相对 BASE（冻结基座）的变化",
+  "why": "Identifies Table 8’s incorrect reference to standard OPD when changes are calculated relative to BASE.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-6",
+  "arm": "快速检查",
+  "level": 2,
+  "check": "citation.agent",
+  "title": "参考文献问题：参考文献 [19] Castellano et al. 从未在正文引用，且各文献库检索不到该记录",
+  "why": "Identifies the exact reference as potentially nonexistent after unsuccessful searches across multiple bibliographic databases.",
+  "missing": false
+ },
+ {
+  "id": "B114",
+  "item": "B114-7",
+  "arm": "快速检查",
+  "level": 3,
+  "check": "figure.duplicate",
+  "title": "p.8 Figure 4 有 1 对图像重复（经旋转/翻转）",
+  "why": "Identifies the same photograph rotated 90 degrees and presented under different conditions in Figure 4.",
+  "missing": false
+ }
+]

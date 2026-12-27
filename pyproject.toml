@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preflight-integrity"
+version = "0.4.2"
+description = "投稿前科研诚信审核：自动检查 + 一作自查清单 + 签名放行"
+requires-python = ">=3.10"
+dependencies = ["pymupdf>=1.24", "numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.8", "pillow", "rapidfuzz>=3", "requests", "pyyaml", "openpyxl"]
+
+[project.optional-dependencies]
+agent = ["mcp>=2"]
+ocr = ["rapidocr-onnxruntime"]
+anthropic = ["anthropic"]
+web = ["fastapi>=0.110", "uvicorn", "python-multipart", "openai>=1.40", "rapidocr-onnxruntime"]
+dev = ["httpx", "pytest", "matplotlib"]
+
+[project.scripts]
+preflight = "preflight.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["preflight*"]
+
+[tool.setuptools.package-data]
+preflight = ["data/*", "templates/*", "agent/*.md", "web/static/*", "web/static/js/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

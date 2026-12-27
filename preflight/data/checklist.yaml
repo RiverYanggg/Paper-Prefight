@@ -1,0 +1,55 @@
+# 一作自查清单。level: L0 红线（必须为“是”） / L1 必须（“是”，或“不适用”+理由） / L2 建议
+# evidence: 勾选时必须填写的凭证；auto: 与之对应的自动检查，结果会并排显示，勾选与机器结论冲突时闸门会提示
+version: 1
+tiers:
+  quick: {name: 快速（内部草稿 / 组会）, levels: [L0]}
+  standard: {name: 标准（会议 / 期刊 / arXiv 投稿）, levels: [L0, L1]}
+  full: {name: 完整（重点论文 / 开源发布 / 有实验材料或人类受试者）, levels: [L0, L1, L2]}
+sections:
+  - id: A
+    name: 原始数据与存档确认
+    items:
+      - {id: A1, level: L0, text: 所有正文与附录的图、表都有对应的原始实验数据，并已只读归档, evidence: 归档路径（或 preflight archive 清单）, auto: [trace.archive, trace.numbers]}
+      - {id: A2, level: L0, text: 不存在“先用模拟/占位数据顶上、后来忘了换掉”的内容；确有仿真数据的，已在图注或正文显著标注, auto: [randomness, code.random_to_result, code.placeholder]}
+      - {id: A3, level: L0, text: 没有人为剔除不利样本、失败运行或不好看的随机种子；所有排除都有事先确定的标准并写进论文, auto: [code.cherry_pick]}
+      - {id: A4, level: L0, text: 表中每个数字都来自真实运行或有引用的他人论文，没有手工改动、凑数或“预期结果”, evidence: 结果汇总脚本或日志路径, auto: [trace.numbers, numeric, code.hardcoded]}
+      - {id: A5, level: L1, text: 报告的种子数、重复次数、误差棒含义（标准差/标准误/置信区间）与实际运行一致, auto: [logic.code_match]}
+      - {id: A6, level: L1, text: 基线结果要么亲自复现（同等调参预算），要么注明引自哪篇论文的哪张表}
+      - {id: A7, level: L2, text: 合作者中至少一人（非一作）独立打开过原始数据并抽查了 3 个以上数字, evidence: 抽查人与抽查的数字}
+  - id: B
+    name: 图片与文字原创性确认
+    items:
+      - {id: B1, level: L0, text: 所有实验结果图均由数据生成；没有用 AI 生成或编辑实验结果图、显微图、电泳图、照片, auto: [figure.metadata, figure.garbled_text]}
+      - {id: B2, level: L0, text: 没有未声明的图片复用、裁剪、拼接、翻转，也没有误贴其他论文/其他条件的图, auto: [figure.duplicate, figure.gallery, randomness.shared_noise]}
+      - {id: B3, level: L0, text: 没有未加引号/未注明出处的他人文字，也没有未声明的自我重复发表或一稿多投, auto: [text.overlap, text.tortured]}
+      - {id: B4, level: L1, text: 对图像做过的亮度/对比度/平滑等处理均匀作用于整张图，且已在图注或方法中说明}
+      - {id: B5, level: L1, text: 示意图中的 AI 成分（若有）符合目标会议/期刊政策并已声明, auto: [figure.metadata, figure.garbled_text]}
+      - {id: B6, level: L1, text: 已用正式查重工具（iThenticate/CrossCheck 等）检查全文, evidence: 相似度与报告位置}
+  - id: C
+    name: 代码与可复现性确认
+    items:
+      - {id: C1, level: L0, text: 训练/评测/作图代码已归档到固定版本，与产生论文结果的版本一致, evidence: 仓库地址 + commit / 归档路径}
+      - {id: C2, level: L0, text: 不存在测试集泄露（划分前归一化/选特征、用测试集挑模型或超参、训练集含测试样本）, auto: [code.leakage]}
+      - {id: C3, level: L0, text: 核心图与核心指标可由脚本从原始日志一键重现，没有手工改表, evidence: 复现命令, auto: [code.hardcoded, code.random_to_result]}
+      - {id: C4, level: L1, text: 论文描述的方法、损失、超参数与代码实际执行的一致, auto: [code.paper_match, logic.code_match]}
+      - {id: C5, level: L1, text: 用到 LLM 裁判或人工评测时，提示词/标注指南/评分原始记录已归档，且未在看到结果后更换评测协议}
+      - {id: C6, level: L2, text: 组内另一位同学在干净环境按 README 复现过至少一个主要结果, evidence: 复现人与结果}
+  - id: D
+    name: AI 使用与数据安全声明
+    items:
+      - {id: D1, level: L0, text: 下方“AI 参与环节”已如实勾选，AI 参与的核心代码、数据处理和文字均经本人逐项复核, auto: [text.llm_residue, text.ai_disclosure]}
+      - {id: D2, level: L0, text: 没有把 AI 编造的数字、引用、实验现象写进论文；Agent 自动跑的实验，本人看过原始日志, auto: [citation, logic.consistency]}
+      - {id: D3, level: L0, text: 没有把保密数据、他人未公开稿件、个人隐私数据上传给未经许可的外部 AI 服务}
+      - {id: D4, level: L0, text: 论文、附件、网页中没有针对审稿人或审稿 AI 的隐藏指令, auto: [text.hidden]}
+      - {id: D5, level: L1, text: 已按目标会议/期刊政策写明 AI 使用声明, auto: [text.ai_disclosure]}
+      - {id: D6, level: L1, text: 代码、数据、日志中没有泄露密钥、内网地址或个人信息, auto: [code.secrets]}
+  - id: E
+    name: 引用与学术规范
+    items:
+      - {id: E1, level: L0, text: 每条参考文献我都确认真实存在，且支持文中对它的表述, auto: [citation.verify, citation.placeholder]}
+      - {id: E2, level: L0, text: 没有引用已撤稿论文；确需引用的已注明撤稿状态, auto: [citation.retracted]}
+      - {id: E3, level: L1, text: 摘要、正文、表格、结论中的数字与结论互相一致, auto: [logic.consistency, numeric.abstract_trace]}
+      - {id: E4, level: L1, text: 所有作者都有实质贡献、知情并同意投稿；资助与利益冲突已披露}
+      - {id: E5, level: L1, text: 涉及人类受试者、动物、医疗或受限数据的，已取得伦理审批与数据使用许可, evidence: 批件号 / 许可说明}
+      - {id: E6, level: L2, text: 已写明局限性与负面结果}
+ai_stages: [文献检索, 想法讨论, 代码编写, 实验运行（Agent 自动执行）, 数据分析/统计, 作图脚本, 示意图生成, 初稿写作, 润色/翻译, 公式推导, 参考文献整理, 投稿前检查, 未使用 AI]

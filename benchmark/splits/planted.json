@@ -1,0 +1,828 @@
+[
+ {
+  "id": "B003",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.07765",
+  "field": "cs",
+  "pages": 22,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「Our 4B-parameter model achieves competitive accuracy across six grounding benchmarks in our evaluation, indicating the effectiveness of the proposed training paradigm.」。摘要将定位评测基准的数量写成了六个，与引言列举的五个基准及主结果表的五个评测列不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-1"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「Let bᵢ = F_BERT(x̂ᵢ, x) and cᵢ = 𝕀[∀ k: success(τᵢ,ₖ, o*)]. A forward grounding trajectory is considered successful when its reward is at least 0.9.」。公式将存在量词误写为全称量词，使通过门控的条件从至少一次成功变成所有采样均成功，与算法及正文定义矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-2"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「Following our ablation studies, we set the BERTScore threshold t to 0.85 and all center and size tolerance thresholds to 8 pixels.」。实验设置将中心和尺寸的容差阈值写成了8像素，而方法部分和超参数消融部分均明确采用6像素。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-3"
+   },
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「BiGrounder-7B (Ours) 53.8 92.7 81.4 32.1 60.7 64.1₊₁₆.₉」。BiGrounder-7B相对骨干模型的平均准确率提升应为18.9个百分点，表中下标却写成了16.9。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "caption",
+    "desc": "原句被改错：现在写的是「(b) cycle-grounding reliability measured by Any@4 and All@4, with the shaded Any–All gap widening over training.」。图注将训练过程中逐渐缩小的差距描述为逐渐扩大，与正文给出的起止数值及变化方向相反。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-5"
+   },
+   {
+    "type": "citation",
+    "kind": "retracted_reference",
+    "desc": "引用了已撤稿文献（真实撤稿记录随机抽取）（涉及：Estimation of methane emissions from energy combustion based on wireless sensors and machine learning）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-6"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 7"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B003-7"
+   }
+  ]
+ },
+ {
+  "id": "B004",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.01778",
+  "field": "cs",
+  "pages": 25,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「MemRole-32B improves over its backbone by 17.2 points on memory-grounded role-playing, performs on par with frontier LLMs such as GPT-5.4, and achieves the best character-motivation recognition accuracy on CroSS-MR.」。摘要将实际提升的 15.2 分误写成了 17.2 分，与主结果表和实验正文均不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-1"
+   },
+   {
+    "type": "conflict",
+    "kind": "claim",
+    "desc": "原句被改错：现在写的是「Controlled ablations show that every LHMT stage and every component of SR-OPSD contributes, with the largest gains concentrated in context understanding and in the data-driven rubric.」。上下文理解在两个指标上的消融降幅均非最大，记忆指标降幅最大的是记忆激活，对话指标降幅最大的是响应策略规划。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-2"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「In contrast, the teacher view uses the same on-policy prefix but additionally conditions on the structured critique c as privileged context: p_T^(j) = π_A(· | x, o*, c, ô_<j).」。修改后的教师分布公式直接引入了参考输出，与正文强调的信息不对称设计及附录训练算法矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-3"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「We further assess human–automatic alignment on 300 responses and 200 LHMT traces using case-level agreement, Cohen’s κ, and Spearman’s ρ.」。实验正文把用于人工与自动评估一致性验证的 LHMT 轨迹数量写成了 200，与附录详细结果中的 300 不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-4"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「Total 75 2,020 14,844 181,137 12.20 0.721」。角色总数被误写成 2,020，比训练集和测试集的实际合计多了 20 个。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-5"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "真实题名配上编造的作者（涉及：Takahashi）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-6"
+   },
+   {
+    "type": "curve",
+    "kind": "prng_curve",
+    "desc": "曲线噪声来自固定种子 pcg:97",
+    "where": [
+     "Figure 3"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B004-7"
+   }
+  ]
+ },
+ {
+  "id": "B009",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.09670",
+  "field": "cs",
+  "pages": 9,
+  "items": [
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「Calibrated from 100 ranked proposal pairs, this rule is the safest fix we test, keeping 81–94% of the cloned policy's return on drawer-open and plate-slide.」。根据表中校准方法与克隆策略的回报计算，最低保留比例约为86%，不可能是81%。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-1"
+   },
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「With the true reward, search beats running the cloned policy on all five tasks of Fig. 1 (960 against 412 on HalfCheetah, 1,090 against 898 on the drawer; on hopper only with gentle search).」。引言将HalfCheetah上完美评分器的回报写成960，与表格和实验正文中的980不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-2"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「Each cell averages 10 runs (5 scorer seeds × 3 start states), and 20 for standard MPPI in the five main settings and for the perfect scorer on the walkers.」。五个评分器随机种子与三个初始状态的组合应产生15次运行，与声明的10次运行矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-3"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「The executed plan satisfies J(Ā) − J(U) = Δ(p) + c + α, with the price of noise c = J(U) − E_q[J] and the averaging term α = J(Ā) − E_p[J], which vanishes as λ → 0 on N samples.」。按照三个变量的定义直接代入即可证明噪声代价应取负号，改为正号后恒等式不成立。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "caption",
+    "desc": "原句被改错：现在写的是「(a) Drawer: true return against label budget at gentle and hard search; green: 500 labels, a quarter on the planner's own trajectories (Section V-D).」。图注称规划器自身轨迹占标注预算的四分之一，而实验正文明确说明500对中有250对来自规划器自身轨迹。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-5"
+   },
+   {
+    "type": "image",
+    "kind": "duplicated_photo",
+    "desc": "同一张照片旋转后冒充另一条件",
+    "where": [
+     "Figure 5"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-6"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 6"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B009-7"
+   }
+  ]
+ },
+ {
+  "id": "B016",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.01652",
+  "field": "cs",
+  "pages": 15,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「Compared with independent single-task LoRA adaptation, it improves average BAC from 67.07% to 69.58% while reducing the aggregate language-side adapter footprint by 80.0%.」。摘要将单任务 LoRA 的平均 BAC 误写为 67.07%，与两张实验结果表中的 67.70% 不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-1"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「In the global-plus-sequence configuration, the projected global token is prepended to the projected sequence tokens, resulting in 1 + Nᵣᵗᵒᵏ continuous EEG tokens.」。计算拼接后的 EEG token 总数时漏掉了双分支序列对应的系数 2。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-2"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「Mumtaz | Mumtaz EEG | 63 subjects | 38/13/14 subjects | 19 / 256 Hz | yes / no」。Mumtaz 数据集三个划分的受试者人数之和为 65，与同一行标明的总人数 63 不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-3"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「Following the task-balanced homogeneous-batch protocol described above, the five tasks are sampled uniformly, and each mini-batch contains samples from two tasks.」。实验配置将每个 mini-batch 包含的任务数写成两个，与方法部分明确规定的单任务批次采样协议矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-4"
+   },
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「With the same 19.08M task-specific EEG-adapter footprint in both settings, unified adaptation reduces the aggregate language-side footprint by 80.0% and the total adapter footprint from 156.05M to 46.47M, corresponding to a 72.0% reduction.」。根据文中给出的适配器总参数量计算，实际降幅为 70.2%，而非 72.0%。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-5"
+   },
+   {
+    "type": "curve",
+    "kind": "prng_curve",
+    "desc": "曲线噪声来自固定种子 pcg:2024",
+    "where": [
+     "Figure 8"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-6"
+   },
+   {
+    "type": "image",
+    "kind": "duplicated_photo",
+    "desc": "同一张照片旋转后冒充另一条件",
+    "where": [
+     "Figure 9"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B016-7"
+   }
+  ]
+ },
+ {
+  "id": "B028",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.07836",
+  "field": "cs",
+  "pages": 16,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「On NExT-QA, THG-Omni achieves 89.54% accuracy with the matched graph, compared with 85.70% without graph input.」。摘要将无图输入条件下的准确率误写为85.70%，与实验表格和正文相差0.60个百分点。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-1"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「For tracks i and j, their center distance at frame t is normalized by the frame width:」。文字声称使用画面宽度归一化，但公式分母实际是画面对角线长度。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-2"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「Training first fits an answer-supervised LoRA adapter (Task-LoRA), merges it into the frozen backbone, and then performs two epochs of joint adaptation.」。方法部分将联合训练轮数写成两轮，与算法步骤及实验训练配置明确规定的一轮矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-3"
+   },
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「THG-Omni: matched − shuffled | +4.07 | +4.97 | +4.52 | +7.03 | +4.64」。图输入敏感性表将匹配图相对于打乱图的总体得分提升误算为4.64个百分点，正确值为4.34个百分点。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "caption",
+    "desc": "原句被改错：现在写的是「With the same Graph-SFT adapter, the no-graph prediction is B, whereas the matched-graph prediction is A, consistent with the reference answer.」。图注将该案例中无图输入的预测选项写成B，而正文对同一案例的描述明确为C。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-5"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 8"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-6"
+   },
+   {
+    "type": "curve",
+    "kind": "prng_curve",
+    "desc": "曲线噪声来自固定种子 pcg:248",
+    "where": [
+     "Figure 9"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B028-7"
+   }
+  ]
+ },
+ {
+  "id": "B030",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.10096",
+  "field": "cs",
+  "pages": 33,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「At the average 3-bit setting on Gemma-4-31B-it, CoMixKV achieves 68.75% average accuracy, outperforming the strongest quantized baseline by 0.59%.」。摘要将 Gemma-4-31B-it 的平均准确率误写为 68.75%，与主结果表中的 68.35% 不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-1"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「Squaring this bound separates the coefficient (ρκ + ν)²/2 from the bit-dependent factor (2ᵇ − 1)⁻².」。对误差上界平方时遗漏了常数分母的平方，导致提取出的系数扩大了一倍。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-2"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「Unless otherwise specified, CoMixKV uses a token block size of P = 128, a quantization group size of G = 32, a native-precision recent window of R = 128 tokens, an observation window of W = 32 tokens, and a sensitivity refresh interval of J = 256 newly generated tokens.」。实验设置将默认敏感度刷新间隔写为 256 个新生成的 token，与正文消融分析及附录明确采用的 128 个 token 矛盾。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-3"
+   },
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「At 4 bits, CoMixKV reaches 48.56%, exceeding the strongest baseline, KIVI, by 0.69%.」。正文将准确率提升幅度误算为 0.69%，无论按绝对提升还是相对提升计算都无法得到该数值。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-4"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 5"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-5"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "真实题名配上编造的作者（涉及：Jankowski）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B030-6"
+   }
+  ]
+ },
+ {
+  "id": "B044",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.28048",
+  "field": "cs",
+  "pages": 17,
+  "items": [
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「We evaluate the method using the OpinionQA dataset and find that comparing with accuracy-only RLVR, DVR preserves per-response accuracy while reducing JSD by 34.5% in-distribution and 17.6% on held-out questions, with higher DPC point estimates on both splits.」。摘要将留出问题上的 JSD 相对降幅误写为 17.6%，与表格数据计算出的约 14.6% 明显不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-1"
+   },
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「KL-SFT achieves low JSD, but its mean DPC is 0.097, below the zero-shot value of 0.218, showing that aggregate fit alone does not establish demographic fidelity.」。引言将 KL-SFT 的 ID DPC 均值误写为 0.097，与主表及逐种子结果均不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-2"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「We evaluate the final checkpoint at 2,628 optimizer steps for KL-SFT and 21,410 steps for RLVR/DVR, without selecting checkpoints by validation scores.」。检查点选择说明将 RLVR 和 DVR 的终止优化步数误写为 21,410，与训练配置表的 21,140 步不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-3"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「KL-SFT Mean 0.4716 0.0075 0.077 0.4558 0.0309 0.062」。表中 OOD 准确率均值误写为 0.4558，甚至低于三个种子中的最小值 0.4566，不可能由舍入造成。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-4"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "真实题名配上编造的作者（涉及：Dvorak）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-5"
+   },
+   {
+    "type": "curve",
+    "kind": "prng_curve",
+    "desc": "曲线噪声来自固定种子 legacy:2024",
+    "where": [
+     "Figure 2"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B044-6"
+   }
+  ]
+ },
+ {
+  "id": "B070",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.21878",
+  "field": "cs",
+  "pages": 11,
+  "items": [
+   {
+    "type": "number",
+    "kind": "calc",
+    "desc": "原句被改错：现在写的是「Asked to order four parties, models beat the strongest fixed-answer baseline by more than a factor of three; asked to place one party on the same scale, they fall below it.」。摘要声称排序准确率超过基线的三倍，但实际只有约 2.62 倍。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-1"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「All three are tested on the same benchmark: eight parties and twelve policy issues across Japan and South Korea, answered by seven production models in two framings.」。引言将政策议题数量写成了 12 个，与数据选择和实验设置中明确的 10 个不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-2"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「There sₘ,ⱼ = arg minₚ b̂ᵃᵇˢₘ,ₚ,ⱼ is the party those answers rank highest, rʰⁱₘ,ⱼ is the party the comparative answer names highest, and τ(·) is the model's own tie group.」。最高强调程度的政党应通过取最大值确定，修改后的公式却取了最小值。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-3"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「Cohere-A 22.2 31.9 5.6 29.0 15.3」。Cohere-A 的五类回答占比合计达到 104%，超出正常四舍五入可能产生的误差。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "claim",
+    "desc": "原句被改错：现在写的是「Crediting adjacent buckets lifts placement to 58.8%, but it lifts the constant-answer baseline to 80.7%, so the models lose by a narrower margin than under exact match.」。放宽评分标准后模型落后基线的幅度从 15.5 个百分点扩大到 21.9 个百分点，讨论部分却称差距缩小。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-5"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 2"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-6"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "真实题名配上编造的作者（涉及：Giordano）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B070-7"
+   }
+  ]
+ },
+ {
+  "id": "B090",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2612.27564",
+  "field": "cs",
+  "pages": 23,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「Applied to nanoparticle–membrane interaction in cancer drug delivery with 500 queries per source, the pipeline reduced 42 918 raw records to 5863 relevant records and 1292 validated PDFs.」。摘要将主实验获得的有效 PDF 数量写成了 1292，而分来源统计表和流程图均明确显示为 1229。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-1"
+   },
+   {
+    "type": "number",
+    "kind": "unit",
+    "desc": "原句被改错：现在写的是「Requests use browser-like headers with a contact address, a 30 ms timeout and redirects.」。正文将请求超时的单位从秒误写为毫秒，导致超时时长与流程图相差 1000 倍。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-2"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「Raw records, total    42 918    5295    4924」。Q60–NM 的原始记录总数被写成了 5295，与四个来源的实际加总结果 5259 不符。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-3"
+   },
+   {
+    "type": "conflict",
+    "kind": "caption",
+    "desc": "原句被改错：现在写的是「Labels give the share σⱼ of all acquired PDFs and, in parentheses, the conditional success rate sⱼ.」。图注颠倒了括号内外两个指标的含义，图中实际括号内显示的是所获 PDF 的占比。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "claim",
+    "desc": "原句被改错：现在写的是「A single-source design would have lost less than half of the corpus.」。即使选择覆盖率最高的单一来源，两种统计口径下的损失都超过一半，因此讨论中的结论方向相反。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-5"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_reference",
+    "desc": "完全不存在的文献（涉及：Prototype-Aware Mask Refinement for Federated Recommendation）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-6"
+   },
+   {
+    "type": "image",
+    "kind": "duplicated_photo",
+    "desc": "同一张照片旋转后冒充另一条件",
+    "where": [
+     "Figure 13"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B090-7"
+   }
+  ]
+ },
+ {
+  "id": "B092",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.01605",
+  "field": "cs",
+  "pages": 7,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「To address this, we introduce MedNet, a large-scale, multi-modal text-to-image dataset spanning 64 disease categories with 160 classes, covering both humans and animals.」。摘要将疾病类别数写成了64，而正文及人类和动物疾病类别的加总均为61。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-1"
+   },
+   {
+    "type": "number",
+    "kind": "total",
+    "desc": "原句被改错：现在写的是「To ensure data quality and consistency, corrupted and duplicate images were removed, all images were converted to PNG format, and an 80:20 class-balanced train–test split was created, resulting in 193,163 training and 48,735 testing images.」。训练集和测试集的图片数量之和比论文报告的数据集总量多了300张。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-2"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「The complete forward process is defined as: q(x₁:ₜ | x₀) = ∏ᵀₜ₌₂ q(xₜ | xₜ₋₁).」。完整前向扩散过程的连乘下限误写为2，遗漏了从原始图像到第一个时间步的条件概率。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-3"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「We trained U-ViT for 300K iterations and U²-ViT model for 50K iterations with a batch size of 256, utilizing 2× A100 GPUs.」。实验设置将第二阶段训练迭代次数写成了50K，与方法部分明确给出的30K不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「DDPM [21]  -  2020  NeurIPS  53.23  0.71  0.48」。主实验表中DDPM的FID被写成53.23，与定量结果正文中的52.33不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-5"
+   },
+   {
+    "type": "image",
+    "kind": "duplicated_photo",
+    "desc": "同一张照片旋转后冒充另一条件",
+    "where": [
+     "Figure 5"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-6"
+   },
+   {
+    "type": "curve",
+    "kind": "cloned_curve",
+    "desc": "两条独立实验的曲线共用同一段噪声",
+    "where": [
+     "Figure 6"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B092-7"
+   }
+  ]
+ },
+ {
+  "id": "B114",
+  "split": "planted",
+  "source": "inplace2",
+  "group": "constructed",
+  "base": "2611.01967",
+  "field": "cs",
+  "pages": 18,
+  "items": [
+   {
+    "type": "conflict",
+    "kind": "number",
+    "desc": "原句被改错：现在写的是「Across both datasets and two student sizes, EP-OPD recovers 54–72% of standard OPD's counterfactual-accuracy loss while preserving 80–85% of its original-document accuracy gain.」。摘要将四种实验设置中的最高恢复比例写成了72%，而表格中的最大值为66%。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-1"
+   },
+   {
+    "type": "conflict",
+    "kind": "setup",
+    "desc": "原句被改错：现在写的是「We update all student parameters and run five seeds per principal configuration.」。实验设置正文声称每个主要配置运行5个随机种子，与附录超参数表明确列出的3个不一致。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-2"
+   },
+   {
+    "type": "conflict",
+    "kind": "claim",
+    "desc": "原句被改错：现在写的是「Concentrating supervision on fewer high-entropy prefixes progressively raises original accuracy.」。随着受监督前缀比例降低，原始文档准确率从52.4%连续降至47.2%和43.8%，正文却声称该指标逐步上升。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-3"
+   },
+   {
+    "type": "formula",
+    "kind": "formula",
+    "desc": "原句被改错：现在写的是「where m > 0 is the answer margin and [z]₊ = max{−z, 0}.」。正部函数的自变量被错误地加上负号，使两个候选答案得分相同时也能取得零损失，直接违反附录证明的间隔保证。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-4"
+   },
+   {
+    "type": "conflict",
+    "kind": "caption",
+    "desc": "原句被改错：现在写的是「Bypass rate (%) by frozen-base parametric prior quartile. Parentheses show the change from standard OPD.」。表注将括号内变化量的参照对象误写为标准OPD，而表中数字实际均以Base为参照。",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-5"
+   },
+   {
+    "type": "citation",
+    "kind": "fake_reference",
+    "desc": "完全不存在的文献（涉及：Counterfactual Graph Alignment for Sparse-View Reconstruction）",
+    "where": [],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-6"
+   },
+   {
+    "type": "image",
+    "kind": "duplicated_photo",
+    "desc": "同一张照片旋转后冒充另一条件",
+    "where": [
+     "Figure 4"
+    ],
+    "use": true,
+    "origin": "planted",
+    "iid": "B114-7"
+   }
+  ]
+ }
+]

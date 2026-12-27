@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.preflight/
+.env
+*.env
+# 演示项目，由 examples/make_demo.py 生成
+/demo/
+# 评测用的论文有版权，不进仓库
+/benchmark/pdf/
+/benchmark/scripts/judge_cache/
+/out/

@@ -1,0 +1,592 @@
+[
+ {
+  "id": "F001",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.01438",
+  "pages": 19,
+  "refs": 29,
+  "items": [
+   {
+    "iid": "F001-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: {EgoTrace}: Learning temporal correspondence for long-form egocentric video reasoning. (Vardell)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: {EgoSchema}: A diagnostic benchmark for very long-form video language understanding."
+   },
+   {
+    "iid": "F001-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Visual instruction tuning. (Luo)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Visual instruction tuning."
+   },
+   {
+    "iid": "F001-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Estimating image motion by spatial regularization. (Horn)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Determining optical flow."
+   },
+   {
+    "iid": "F001-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: {Qwen2-VL}: Enhancing vision-language model's perception of the world at any resolution. (Wang)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: {Qwen2-VL}: Enhancing vision-language model's perception of the world at any resolution."
+   }
+  ]
+ },
+ {
+  "id": "F002",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.21925",
+  "pages": 23,
+  "refs": 41,
+  "items": [
+   {
+    "iid": "F002-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Adaptive token buffering for latency-aware transformer inference (Vardell)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Efficiently scaling transformer inference"
+   },
+   {
+    "iid": "F002-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Fast inference from transformers via speculative decoding (Brenfeld)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Fast inference from transformers via speculative decoding"
+   },
+   {
+    "iid": "F002-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Learning adaptive masking schedules for discrete diffusion language models (Sahoo)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Simple and effective masked diffusion language models"
+   },
+   {
+    "iid": "F002-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Non-autoregressive neural machine translation (Gu)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Non-autoregressive neural machine translation"
+   }
+  ]
+ },
+ {
+  "id": "F003",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.07941",
+  "pages": 18,
+  "refs": 52,
+  "items": [
+   {
+    "iid": "F003-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Learning pose-invariant face representations through attribute transfer (Qiao)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Deep learning face attributes in the wild"
+   },
+   {
+    "iid": "F003-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Adaface: Quality adaptive margin for face recognition (Kwon)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Adaface: Quality adaptive margin for face recognition"
+   },
+   {
+    "iid": "F003-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Generative modeling through multiscale stochastic denoising (Ho)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Denoising diffusion probabilistic models"
+   },
+   {
+    "iid": "F003-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Ip-adapter: Text compatible image prompt adapter for text-to-image diffusion models (Ye)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Ip-adapter: Text compatible image prompt adapter for text-to-image diffusion models"
+   }
+  ]
+ },
+ {
+  "id": "F004",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.22009",
+  "pages": 12,
+  "refs": 28,
+  "items": [
+   {
+    "iid": "F004-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Adaptive symptom elicitation for medical LLMs through uncertainty-guided patient dialogue (Liao)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Interactive evaluation for medical LLMs via task-oriented dialogue system"
+   },
+   {
+    "iid": "F004-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Towards conversational diagnostic artificial intelligence (Vardell)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Towards conversational diagnostic artificial intelligence"
+   },
+   {
+    "iid": "F004-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: MediQ: Learning to ask informative questions with LLMs for uncertainty-aware clinical diagnosis (Li)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: MediQ: Question-asking LLMs and a benchmark for reliable interactive clinical reasoning"
+   },
+   {
+    "iid": "F004-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Evaluating large language models in dynamic clinical decision-making with standardized patient cases (Liang)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Evaluating large language models in dynamic clinical decision-making with standardized patient cases"
+   }
+  ]
+ },
+ {
+  "id": "F005",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.12930",
+  "pages": 16,
+  "refs": 38,
+  "items": [
+   {
+    "iid": "F005-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Adaptive block decomposition for hexahedral meshing using volumetric feature graphs (Veldran)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Block-structured hexahedral meshes for cad models using 3d frame fields"
+   },
+   {
+    "iid": "F005-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Deepcad: A deep generative network for computer-aided design models (Fenwicke)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Deepcad: A deep generative network for computer-aided design models"
+   },
+   {
+    "iid": "F005-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Learning hierarchical face embeddings for parametric solid models (Lambourne)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Brepnet: A topological message passing system for solid models"
+   },
+   {
+    "iid": "F005-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Continuous control with deep reinforcement learning (Lillicrap)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Continuous control with deep reinforcement learning"
+   }
+  ]
+ },
+ {
+  "id": "F006",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.01519",
+  "pages": 17,
+  "refs": 27,
+  "items": [
+   {
+    "iid": "F006-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Tracing factual dependencies through residual pathways in transformers (Veldorin)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Mass-editing memory in a transformer"
+   },
+   {
+    "iid": "F006-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Locating and editing factual associations in {GPT} (Halverin)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Locating and editing factual associations in {GPT}"
+   },
+   {
+    "iid": "F006-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: {LoRA}: Learning task-specific subspaces for efficient language model adaptation (Hu)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: {LoRA}: Low-rank adaptation of large language models"
+   },
+   {
+    "iid": "F006-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: {AlphaEdit}: Null-space constrained knowledge editing for language models (Fang)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: {AlphaEdit}: Null-space constrained knowledge editing for language models"
+   }
+  ]
+ },
+ {
+  "id": "F007",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.18715",
+  "pages": 38,
+  "refs": 25,
+  "items": [
+   {
+    "iid": "F007-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: ScreenAnchor: Learning Contextual Visual Representations for GUI Action Grounding (Qiao)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents"
+   },
+   {
+    "iid": "F007-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Navigating the Digital World as Humans Do: Universal Visual Grounding for GUI Agents (Fang)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Navigating the Digital World as Humans Do: Universal Visual Grounding for GUI Agents"
+   },
+   {
+    "iid": "F007-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: ShowUI: Learning Cross-Platform GUI Navigation through Adaptive Visual Token Selection (Lin)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: ShowUI: One Vision-Language-Action Model for GUI Visual Agent"
+   },
+   {
+    "iid": "F007-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling (Chen)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling"
+   }
+  ]
+ },
+ {
+  "id": "F008",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.01370",
+  "pages": 27,
+  "refs": 67,
+  "items": [
+   {
+    "iid": "F008-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Measuring lexical interference in multilingual sentence encoders (Vardescu)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Translation artifacts in cross-lingual transfer learning"
+   },
+   {
+    "iid": "F008-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Selective classification for deep neural networks (Kesslert)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Selective classification for deep neural networks"
+   },
+   {
+    "iid": "F008-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Evaluating genre sensitivity in neural models of textual entailment (Williams)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: A broad-coverage challenge corpus for sentence understanding through inference"
+   },
+   {
+    "iid": "F008-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Holistic evaluation of language models (Liang)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Holistic evaluation of language models"
+   }
+  ]
+ },
+ {
+  "id": "F009",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.21545",
+  "pages": 21,
+  "refs": 95,
+  "items": [
+   {
+    "iid": "F009-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Tracing predictive evidence: How do contrastive explanations affect human judgments of neural text classifiers? (Vardell)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Evaluating explainable AI: Which algorithmic explanations help users predict model behavior?"
+   },
+   {
+    "iid": "F009-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Explaining machine learning classifiers through diverse counterfactual explanations (Velankar)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Explaining machine learning classifiers through diverse counterfactual explanations"
+   },
+   {
+    "iid": "F009-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Beyond plausible rationales: Can input perturbations reveal the causal structure of neural NLP predictions? (Jacovi)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness?"
+   },
+   {
+    "iid": "F009-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Measuring faithfulness in chain-of-thought reasoning (Lanham)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Measuring faithfulness in chain-of-thought reasoning"
+   }
+  ]
+ },
+ {
+  "id": "F010",
+  "split": "fake_refs",
+  "source": "ref_planted",
+  "reason": "假引用（自造）",
+  "base": "2611.09652",
+  "pages": 22,
+  "refs": 62,
+  "items": [
+   {
+    "iid": "F010-1",
+    "type": "citation",
+    "kind": "nonexistent",
+    "desc": "This reference does not exist at all: Estimating local dimensionality from projected neighborhood volumes (Ellswick)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Maximum likelihood estimation of intrinsic dimension"
+   },
+   {
+    "iid": "F010-2",
+    "type": "citation",
+    "kind": "fake_authors",
+    "desc": "Real title but the authors are invented: Quantifying attention flow in transformers (Verdan)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Quantifying attention flow in transformers"
+   },
+   {
+    "iid": "F010-3",
+    "type": "citation",
+    "kind": "altered_title",
+    "desc": "Real authors but this title does not exist: Learning distributed representations through recursive error correction (Rumelhart)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Learning representations by back-propagating errors"
+   },
+   {
+    "iid": "F010-4",
+    "type": "citation",
+    "kind": "wrong_id",
+    "desc": "The arXiv number belongs to a different paper: Progressive growing of gans for improved quality, stability, and variation (Karras)",
+    "where": [
+     "References"
+    ],
+    "decidable": "yes",
+    "evidence_type": "external",
+    "evidence": "original: Progressive growing of gans for improved quality, stability, and variation"
+   }
+  ]
+ }
+]
